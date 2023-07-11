@@ -1,8 +1,3 @@
-asdf
-
-![images/updatesites2.png](images/updatesites2.png "Failed to load the image: images/updatesites2.png")
-
-
 ## Introduction
 
 This page explains how to configure MoMA.
@@ -68,8 +63,11 @@ This section explains the setting in `mm.properties` in detail. The settings can
 
 #### `GUI_SHOW_GROUND_TRUTH_EXPORT_FUNCTIONALITY`
 
-* This setting controls if the export functionality exporting ground-truth masks is shown in the GUI. When this setting is enabled, the GUI will look like this:
+* This setting controls, if the export functionality for exporting ground-truth masks is shown in the GUI. When this setting is enabled, the GUI will look like this:
 * Options:
+  | `GUI_SHOW_GROUND_TRUTH_EXPORT_FUNCTIONALITY=0` hides checkboxes to select frames for ground-truth export | Setting `GUI_SHOW_GROUND_TRUTH_EXPORT_FUNCTIONALITY=1` shows checkboxes to select frames for ground-truth export (see the 3 checkboxes with green outline) |
+  |---|---|
+  |!["images/moma_gui/GUI_SHOW_GROUND_TRUTH_EXPORT_FUNCTIONALITY__FALSE.png"](images/moma_gui/GUI_SHOW_GROUND_TRUTH_EXPORT_FUNCTIONALITY__FALSE.png) | !["images/moma_gui/GUI_SHOW_GROUND_TRUTH_EXPORT_FUNCTIONALITY__FALSE.png"](images/moma_gui/GUI_SHOW_GROUND_TRUTH_EXPORT_FUNCTIONALITY__TRUE.png)|
 
 ### OLD EXPLANATION
 
