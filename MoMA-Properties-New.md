@@ -65,9 +65,50 @@ This section explains the setting in `mm.properties` in detail. The settings can
 
 * This setting controls, if the export functionality for exporting ground-truth masks is shown in the GUI. When this setting is enabled, the GUI will look like this:
 * Options:
-  | `GUI_SHOW_GROUND_TRUTH_EXPORT_FUNCTIONALITY=0` hides checkboxes to select frames for ground-truth export | Setting `GUI_SHOW_GROUND_TRUTH_EXPORT_FUNCTIONALITY=1` shows checkboxes to select frames for ground-truth export (see the 3 checkboxes with green outline) |
+  | `GUI_SHOW_GROUND_TRUTH_EXPORT_FUNCTIONALITY=0` hides checkboxes to select frames for ground-truth export | `GUI_SHOW_GROUND_TRUTH_EXPORT_FUNCTIONALITY=1` shows checkboxes to select frames for ground-truth export (note the 3 checkboxes with green outline) |
   |---|---|
   |!["images/moma_gui/GUI_SHOW_GROUND_TRUTH_EXPORT_FUNCTIONALITY__FALSE.png"](images/moma_gui/GUI_SHOW_GROUND_TRUTH_EXPORT_FUNCTIONALITY__FALSE.png) | !["images/moma_gui/GUI_SHOW_GROUND_TRUTH_EXPORT_FUNCTIONALITY__FALSE.png"](images/moma_gui/GUI_SHOW_GROUND_TRUTH_EXPORT_FUNCTIONALITY__TRUE.png)|
+
+#### `CELL_LABELS`
+
+* This setting controls the labels that are available with the Label Editor (accessible by clicking: `Ctrl+Shift+Right-Click` on a cell).
+* The following characters **must not be used** in a label: `whitespace`, `tab`, `;`, `,`, `/`, `:`
+* Each label will create a column with binary indicator values in the export file: `CellStats__*.csv`, where `1` indicates that the cell was selected and `0` indicates that the cell was not selected. The column name will consist of the label name prepended with `label:`, e.g.:
+  * For these labels (also used in the screenshot below):\
+  `CELL_LABELS=curation;termination;dying;fading;shrinking;dividing`  
+  The column header names in the CSV file are:\
+  `label:curation,label:termination,label:dying,label:fading,label:shrinking,label:dividing`
+* Example configuration and how it affects the Label Editor inside the GUI:
+  | Screenshot of the Label Editor with the following labels defined in `mm.properties`: `CELL_LABELS=curation;termination;dying;fading;shrinking;dividing` |
+  | --- |
+  | !["images/moma_gui/GUI_SHOW_GROUND_TRUTH_EXPORT_FUNCTIONALITY__label_editor.png"](images/moma_gui/GUI_SHOW_GROUND_TRUTH_EXPORT_FUNCTIONALITY__label_editor.png) |
+
+#### `GL_WIDTH_IN_PIXELS`
+
+* This setting controls the width of the GL views. It allows you to adjust the width of the GL view to the width of the GL being shown.
+* The unit is in pixels of the image itself.
+* Example comparing the width of `20` and `40` with `GUI_NUMBER_OF_SHOWN_TIMESTEPS=11`. The GL view on the right are twice as wide, showing more of the image:
+  | `GL_WIDTH_IN_PIXELS=20` | `GL_WIDTH_IN_PIXELS=40` |
+  | --- | --- |
+  | !["images/moma_gui/GL_WIDTH_IN_PIXELS__20.png"](images/moma_gui/GL_WIDTH_IN_PIXELS__20.png) | !["images/moma_gui/GL_WIDTH_IN_PIXELS__40.png"](images/moma_gui/GL_WIDTH_IN_PIXELS__40.png) |
+
+#### GUI settings that should not be modified
+
+* These settings store the GUI state. They are overwritten by MoMA and should not be modified manually within `mm.properties`:
+
+  ```sh
+  GUI_CONSOLE_WIDTH=600  # width of MoMA console window
+  GUI_HEIGHT=1173        # MoMA window height
+  GUI_WIDTH=1920         # MoMA window width
+  GUI_POS_X=0            # x-position of top left corner of MoMA window
+  GUI_POS_Y=27           # y-position of top left corner of MoMA window
+  ```
+
+<!--
+|  |
+| --- |
+| !["images/moma_gui/"](images/moma_gui/) |
+-->
 
 ### OLD EXPLANATION
 
