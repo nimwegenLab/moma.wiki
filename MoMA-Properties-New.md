@@ -33,7 +33,7 @@ Furthermore, MoMA creates a copy of the `mm.properties` file in the export folde
 This section explains the setting in `mm.properties` in detail. The settings can be categorized into settings that affect:
 
 * the graphical user interface (GUI)
-* the generation of components/segmentation
+* the image processing and generation of the tracking problem
 * the optimization of the tracking problem
 * the export of results
 
@@ -103,6 +103,41 @@ This section explains the setting in `mm.properties` in detail. The settings can
   GUI_POS_X=0            # x-position of top left corner of MoMA window
   GUI_POS_Y=27           # y-position of top left corner of MoMA window
   ```
+
+### Settings controlling the image processing and generation of the tracking problem
+
+#### Input settings
+
+##### `IMPORT_PATH`
+
+* WARNING: This value is set by MoMA and should not be changed.
+* This is the path that was passed to MoMA with the option `-i`; e.g.:
+
+    ```sh
+    moma -i /path/to/image_file.tiff
+    ```
+
+* This path is used to read the image file when loading of a saved tracking result.
+
+##### `TIME_RANGE_START`
+
+* WARNING: This value is set by MoMA and should not be changed.
+* Index of the first time-step of the TIFF file in the tracking.
+* Corresponds to the value that was passed to MoMA with the option `-tmin`; e.g.:
+
+    ```sh
+    moma -tmin 10 -i /path/to/image_file.tiff
+    ```
+
+##### `TIME_RANGE_END`
+
+* WARNING: This value is set by MoMA and should not be changed.
+* Index of the last time-step of the TIFF file used in the tracking.
+* Corresponds to the value that was passed to MoMA with the option `-tmax`; e.g.:
+
+    ```sh
+    moma -tmax 480 -i /path/to/image_file.tiff
+    ```
 
 <!--
 |  |
