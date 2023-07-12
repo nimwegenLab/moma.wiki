@@ -194,28 +194,119 @@ The algorithm for merging adjacent components is run on the probability map and 
 
 * This value sets the maximal allowed component width. Components with larger width are removed.
 * Default value \[pixel\]: 50
-* Usage remarks:
+* Usage:
   * This threshold was added for debugging purposes. It serves to remove components, which have an unreasonably large width. The default value of 50 pixels is ~5x larger than the width of growth-lanes, so that this threshold is never applied, if the U-Net if performing correctly.
 
 ##### `SIZE_MINIMUM_FOR_ROOT_COMPONENTS`
 
 * This sets the threshold value for the minimal area of root components in the component-tree. Root components with area smaller than this are removed.
 * Default value \[pixel\]: 10
-* Usage remarks:
+* Usage:
   * This setting can be helpful when facing datasets with fragmenting cells and there exists a minimal expected size for viable cells that you want to track. In this situation, the setting allows you to ignore fragments that are smaller than the minimal expected cell size.
 
 ##### `SIZE_MINIMUM_FOR_LEAF_COMPONENTS`
 
 * This sets the threshold value for the minimal area of leaf components in the component-tree. Components with area smaller than this value will not be generated.
-* Default value \[pixel\]: 10
-* Usage remarks:
+* Usage:
   * This setting allows you to remove unnecessary components in situations, where there is known minimal cell-size. In this situation any components with an area smaller than the minimal cell-size are due to over-segmentation and increase the size of the tracking problem unnecessarily.
+* Default value \[pixel\]: 10
+
+#### Tracking problem generation
+
+##### `MAXIMUM_GROWTH_RATE`
+
+* Description:
+  * This sets the threshold for the maximum allowed growth rate. Assignments will only be generated, when the size of source- and target-components fulfill the criterion:\
+  `totalTargetComponentLength / sourceComponentLength <= MAXIMUM_GROWTH_RATE`,\
+  where `sourceComponentLength` is the length of the source-component and `totalTargetComponentLength` is the total length of the target-components. For the mapping-assignments `totalTargetComponentLength` is the length of the single target. For division-assignments it is the summed length of the two target-components. The length is determined using the best-fit ellipse.
+  * Assignments that do not fulfill the criterion are not added to the tracking problem.
+* Usage:
+  * This setting can reduce the size of the tracking problem by removing assignments that are infeasible based on the expected maximal growth rate of cells in the experiment.
+* Default value: 1.5
+
+##### FEATURE_FLAG_MIGRATION_COSTS
+
+* Description:
+  * This feature-flag determines, if the relative position of source- and target-components will be used in the calculation of the assignment cost.
+* Usage:
+  * By default, the cost-function used by MoMA penalizes the movement of cells within the growth-lane. This can cause tracking errors, when cells move up/down significantly during the experiment. Setting this feature flag to `0` deactivates the cost for cell movement, which can improve tracking performance in this situation.
+* Options:
+  * `0`: Do not use migration cost.
+  * `1`: Use migration cost.
+* Default value: `1`
+
+##### Settings for filtering assignments by component intensity
+
+* Description:
+  * MoMA can use the fluorescence (FL) intensity of source- and target-components to automatically disable (i.e. force-ignore) assignments, if the difference in average intensities are above/below user-defined thresholds. This section describes the settings for this feature. We refer to it as "assignment filtering".
+  * The average intensity of a component is defined as the sum of pixel values in the FL channel (set by `FEATURE_FLUORESCENCE_ASSIGNMENT_FILTERING_CHANNEL_NUMBER`) within the component mask, divided by the number of pixels in the component (i.e. the component area).
+* Usage:
+  * The FL-based assignment filter is particularly helpful in experiments where cells lyse and lose their FL signal in the process. Lysing cells will often leave cell cadavers and fragments in the growth-lane, which are detected by U-Net in the phase contrast image. Using the FL signal to filter assignments disables most of the assignments between viable cells (with FL signal) and cell cadavers and fragments and significantly reduces curation effort.
+
+###### `FEATURE_FLAG_FLUORESCENCE_ASSIGNMENT_FILTERING`
+
+* Description:
+  * This feature flag enable/disables the fluorescence-based filtering.
+* Options:
+  * `0`: Filtering is disabled.
+  * `1`: Filtering is enabled.
+* Default value: `1`
+
+###### `FEATURE_FLUORESCENCE_ASSIGNMENT_FILTERING_CHANNEL_NUMBER`
+
+* Description:
+  * This is the (0-based) index of the channel within the TIFF-stack, that will is for calculating the fluorescence intensity.
+* Default value: `1`
+
+###### `FEATURE_FLUORESCENCE_ASSIGNMENT_FILTERING_INTENSITY_RATIO_THRESHOLD_LOWER`
+
+* Description:
+  * This is the lower threshold for the ratio of the average intensities of source- and target-components. An assignment will be automatically disabled, if:\
+  `targetComponentIntensityMean/sourceComponentIntensityMean < FEATURE_FLUORESCENCE_ASSIGNMENT_FILTERING_INTENSITY_RATIO_THRESHOLD_LOWER`
+  where:
+    * `targetComponentIntensityMean`: average intensity of the source component
+    * `sourceComponentIntensityMean`: average intensity of the target component
+  * This condition is tested separately for both target-components for division-assignments.
+* Default value: `0.5`
+
+###### `FEATURE_FLUORESCENCE_ASSIGNMENT_FILTERING_INTENSITY_RATIO_THRESHOLD_UPPER`
+
+* Description:
+  * This is the upper threshold for the ratio of the average intensities of source- and target-components. An assignment will be automatically disabled, if:\
+  `targetComponentIntensityMean/sourceComponentIntensityMean > FEATURE_FLUORESCENCE_ASSIGNMENT_FILTERING_INTENSITY_RATIO_THRESHOLD_UPPER`
+  where:
+    * `targetComponentIntensityMean`: average intensity of the source component
+    * `sourceComponentIntensityMean`: average intensity of the target component
+  * This condition is tested separately for both target-components for division-assignments.
+* Default value: `2.0`
+
+##### `LYSIS_ASSIGNMENT_COST`
+
+* Description:
+  * This sets the assignment cost for lysis-assignments.
+* Usage:
+  * Lysis assignments are added to the linear program in the same way as other assignment-types (i.e. mapping-assignments, division-assignments, exit-assignments). However, by default their assignment cost is set `10.0`, which ensures that they are never selected by the optimizer as part the optimal solution. Thus, the user must force lysis assignments manually during curation.
+  * Manual selection of lysis assignments is enforced by default, because allowing for automatic selection of lysis assignments (by e.g. setting `LYSIS_ASSIGNMENT_COST=0.0`) causes many tracking errors (also in the absence of lysis). Moreover, these tracking errors can be hard to detect visually.
+* Default value: `10.0`
+
+##### `FEATURE_FLAG_CROSSING_CONSTRAINTS`
+
+* Description:
+  * This setting disables/enables the use of crossing constraints in the tracking problem.
+* Options:
+  * `0`: enabled
+  * `1`: disabled
+* Usage:
+  * When this setting is enabled, the constraints are added to the ILP to prohibit that assignments can cross each other. This enforces the physical reality, that cells can never pass each other within growth-lanes.
+  * This setting is disabled by default, because it can increase optimization times significantly, while it only marginally improving tracking performance.
+* Default values: `0`
 
 <!--
 |  |
 | --- |
 | !["images/moma_gui/"](images/moma_gui/) |
 -->
+
 
 ### OLD EXPLANATION
 
