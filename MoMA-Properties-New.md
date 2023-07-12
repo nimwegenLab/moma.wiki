@@ -104,7 +104,7 @@ This section explains the setting in `mm.properties` in detail. The settings can
   GUI_POS_Y=27           # y-position of top left corner of MoMA window
   ```
 
-### Settings controlling the image processing and generation of the tracking problem
+### Settings that control the image processing and generation of tracking problem
 
 #### Input settings
 
@@ -138,6 +138,78 @@ This section explains the setting in `mm.properties` in detail. The settings can
     ```sh
     moma -tmax 480 -i /path/to/image_file.tiff
     ```
+
+#### U-Net settings
+
+##### `SEGMENTATION_MODEL_PATH`
+
+* Path to the ZIP-file of the TensorFlow model.
+
+##### `CELL_DETECTION_ROI_OFFSET_TOP`
+
+* This parameter sets the upper boundary of the image region where U-Net will detect cells.
+* Value is specified in pixels of the input image.
+* Example comparing a setting of `120` and `180`. Note that the region where cells are detected starts at a lower position in the screenshot on the right, which is also indicated by the horizontal, blue line:
+
+  | `CELL_DETECTION_ROI_OFFSET_TOP=120` | `CELL_DETECTION_ROI_OFFSET_TOP=180` |
+  | --- | --- |
+  | !["images/moma_gui/CELL_DETECTION_ROI_OFFSET_TOP=120.png"](images/moma_gui/CELL_DETECTION_ROI_OFFSET_TOP=120.png) | !["images/moma_gui/CELL_DETECTION_ROI_OFFSET_TOP=180.png"](images/moma_gui/CELL_DETECTION_ROI_OFFSET_TOP=180.png) |
+
+#### Component tree generation
+
+##### `THRESHOLD_FOR_COMPONENT_GENERATION`
+
+* This value controls the threshold that is applied to the probability map to generate the binary mask of connected components.
+* Pixels with value above this threshold will be considered part of a cell. Pixels with value below are considered background.
+* This value should not be changed from the default of .5, because it affects the measured cell-area/-size.
+
+##### `THRESHOLD_FOR_COMPONENT_MERGING`
+
+* This value controls whether adjacent connected components in the binary mask will be merged during a post-processing step that is performed after thresholding the probability map.
+* When to use this setting:\
+  * This value is useful when tracking filamenting cells, where U-Net model can produce probability values below the default threshold (`THRESHOLD_FOR_COMPONENT_GENERATION=0.5`). This will cause over-segmentation of these cells and leads to tracking-errors.
+  * By setting e.g. `THRESHOLD_FOR_COMPONENT_MERGING=0.1`, MoMA will still generate a connected component from the over-segmented components, if the probability values between them does not fall below `0.1`. This additional component allows for correct tracking.
+* Suggested value:\
+`THRESHOLD_FOR_COMPONENT_MERGING=0.1` was empirically found to be a good starting value was. However, this value will depend on the cell appearance and image, as well as the U-Net model that is used for processing.
+* Description of the merging algorithm:\
+The algorithm for merging adjacent components is run on the probability map and works as follows:
+  1. We start with the top-most components and assume there exists a component below.
+  2. For each pixel column below the upper component the algorithm will test, if _all_ pixel values in that column are larger than `THRESHOLD_FOR_COMPONENT_MERGING` before reaching _any_ component below. If all pixel values are larger, then the corresponding pixels are set to 1 in the _binary mask_. This connects the two components in the binary mask.
+  3. This process is iterated for all components below and thus connects all components in the binary mask, which do not have _at least one_ probability value below `THRESHOLD_FOR_COMPONENT_MERGING` between each other in each pixel column.
+
+##### `THRESHOLD_FOR_COMPONENT_SPLITTING`
+
+* This threshold sets the maximal probability value above which components will not be split further. For example, with a value of `THRESHOLD_FOR_COMPONENT_SPLITTING=0.9`, a component will _not_ be split into child components, if the probability values within that component are `>0.9`.
+* Remarks about usage:
+  * This setting can help to reduce the size of the optimization problem, which is the reason, why it was added. However, it can easily cause tracking errors, when components that are needed for correct tracking are not be generated.
+  * It is therefore advisable to leave this value at `1.5`, which will cause this threshold to never be used, because values in the probability map have max. value of `1`.
+* These screenshots show the effect of using `THRESHOLD_FOR_COMPONENT_SPLITTING`:\
+  * The component of the filamenting cell in frame 78 is split into child components, when using `THRESHOLD_FOR_COMPONENT_SPLITTING=1.5` (i.e. when no threshold is applied). With `THRESHOLD_FOR_COMPONENT_SPLITTING=0.9` the child components of the filamenting cell are not generated.
+
+    | `THRESHOLD_FOR_COMPONENT_SPLITTING=1.5` | `THRESHOLD_FOR_COMPONENT_SPLITTING=0.9` |
+    | --- | --- |
+    | !["images/moma_gui/THRESHOLD_FOR_COMPONENT_SPLITTING=1.5.png"](images/moma_gui/THRESHOLD_FOR_COMPONENT_SPLITTING=1.5.png) | !["images/moma_gui/THRESHOLD_FOR_COMPONENT_SPLITTING=0.9.png"](images/moma_gui/THRESHOLD_FOR_COMPONENT_SPLITTING=0.9.png)
+
+##### `MAXIMUM_COMPONENT_WIDTH`
+
+* This value sets the maximal allowed component width. Components with larger width are removed.
+* Default value \[pixel\]: 50
+* Usage remarks:
+  * This threshold was added for debugging purposes. It serves to remove components, which have an unreasonably large width. The default value of 50 pixels is ~5x larger than the width of growth-lanes, so that this threshold is never applied, if the U-Net if performing correctly.
+
+##### `SIZE_MINIMUM_FOR_ROOT_COMPONENTS`
+
+* This sets the threshold value for the minimal area of root components in the component-tree. Root components with area smaller than this are removed.
+* Default value \[pixel\]: 10
+* Usage remarks:
+  * This setting can be helpful when facing datasets with fragmenting cells and there exists a minimal expected size for viable cells that you want to track. In this situation, the setting allows you to ignore fragments that are smaller than the minimal expected cell size.
+
+##### `SIZE_MINIMUM_FOR_LEAF_COMPONENTS`
+
+* This sets the threshold value for the minimal area of leaf components in the component-tree. Components with area smaller than this value will not be generated.
+* Default value \[pixel\]: 10
+* Usage remarks:
+  * This setting allows you to remove unnecessary components in situations, where there is known minimal cell-size. In this situation any components with an area smaller than the minimal cell-size are due to over-segmentation and increase the size of the tracking problem unnecessarily.
 
 <!--
 |  |
