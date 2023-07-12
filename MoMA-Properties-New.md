@@ -166,7 +166,7 @@ This section explains the setting in `mm.properties` in detail. The settings can
 ##### `THRESHOLD_FOR_COMPONENT_MERGING`
 
 * This value controls whether adjacent connected components in the binary mask will be merged during a post-processing step that is performed after thresholding the probability map.
-* When to use this setting:\
+* When to use this setting:
   * This value is useful when tracking filamenting cells, where U-Net model can produce probability values below the default threshold (`THRESHOLD_FOR_COMPONENT_GENERATION=0.5`). This will cause over-segmentation of these cells and leads to tracking-errors.
   * By setting e.g. `THRESHOLD_FOR_COMPONENT_MERGING=0.1`, MoMA will still generate a connected component from the over-segmented components, if the probability values between them does not fall below `0.1`. This additional component allows for correct tracking.
 * Suggested value:\
@@ -299,14 +299,20 @@ The algorithm for merging adjacent components is run on the probability map and 
 * Usage:
   * When this setting is enabled, the constraints are added to the ILP to prohibit that assignments can cross each other. This enforces the physical reality, that cells can never pass each other within growth-lanes.
   * This setting is disabled by default, because it can increase optimization times significantly, while it only marginally improving tracking performance.
-* Default values: `0`
+* Default value: `0`
 
 <!--
+
+* Description:
+* Options:
+* Default value:
+* Usage:
+
 |  |
 | --- |
 | !["images/moma_gui/"](images/moma_gui/) |
--->
 
+-->
 
 ### OLD EXPLANATION
 
