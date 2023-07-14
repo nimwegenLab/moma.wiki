@@ -314,6 +314,36 @@ The algorithm for merging adjacent components is run on the probability map and 
 
 -->
 
+### Settings for optimizing the linear program
+
+#### `GUROBI_TIME_LIMIT`
+
+* Description:
+  * This sets the time limit for optimizing the linear program. If the Gurobi optimizer does not find a solution that fulfills `GUROBI_MAX_OPTIMALITY_GAP` within this time, then it will return the best solution found thus far.
+  * This time limit is used, when optimization is run during the **first** optimization of the linear program. When instead, optimization is run from within the GUI during curation (i.e. when clicking the 'Optimize' button), the time limit is set by the config parameter `GUROBI_TIME_LIMIT_DURING_CURATION`.
+* Usage:
+  * Optimization times can vary strongly between datasets. It is therefore to test optimization times for your experiment. These are rough estimates for picking a sane starting values:
+    * For experiments with exponentially growing cells, ~8 cell per growth-lane, and ~800 frames, `GUROBI_TIME_LIMIT=60` has been found sufficient to allow optimization to finish.
+    * For experiments with heavy cell lysis (e.g. as for some antibiotic treatments, that which cause cell fragments), ~8 cell per growth-lane, and ~800 frames, `GUROBI_TIME_LIMIT=180` (ie. 3 minutes) has been found as reasonable value, that allows most of the GLs to finish optimization.
+* Default value [second]: `60.0`
+
+##### `GUROBI_TIME_LIMIT_DURING_CURATION`
+
+* Description:
+  * This sets the time limit for optimizing the linear program during curation within the GUI (i.e. when clicking the 'Optimize' button).
+  * Using this value allows setting a shorter time limit than `GUROBI_TIME_LIMIT` to reduce waiting times during interactive curation.
+  * Note: During interactive curation Gurobi optimizes using the previous solution as starting point. This significantly reduces optimization time, so that a lower value for `GUROBI_TIME_LIMIT_DURING_CURATION` usually still allows Gurobi to finish optimization.
+* Usage:
+  * For challenging datasets setting `GUROBI_TIME_LIMIT_DURING_CURATION` too low can cause the optimizer to not find a near-optimal solution within this time limit. The provided tracking can then be very far off from the expected solution. You can then experience the following behavior:
+    * You load a pre-tracked growth-lane (e.g. when using batch-tracking) with good initial tracking result.
+    * You make manual modifications to the tracking (e.g. force an assignment, etc.).
+    * You re-optimize (i.e. when clicking the 'Optimize' button).
+    * After re-optimizing, the provided solution is obviously wrong and (maybe) many cells are not considered in the tracking solution.
+
+    In this situation, try increasing `GUROBI_TIME_LIMIT_DURING_CURATION` observing such behavior.\
+    You can also try reducing the optimization range slider in the GUI to confine optimization around the time-range, where you made modification.
+* Default value [second]: `15.0`
+
 ### OLD EXPLANATION
 
 Explanation:
