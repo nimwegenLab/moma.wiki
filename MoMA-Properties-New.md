@@ -327,7 +327,7 @@ The algorithm for merging adjacent components is run on the probability map and 
     * For experiments with heavy cell lysis (e.g. as for some antibiotic treatments, that which cause cell fragments), ~8 cell per growth-lane, and ~800 frames, `GUROBI_TIME_LIMIT=180` (ie. 3 minutes) has been found as reasonable value, that allows most of the GLs to finish optimization.
 * Default value [second]: `60.0`
 
-##### `GUROBI_TIME_LIMIT_DURING_CURATION`
+#### `GUROBI_TIME_LIMIT_DURING_CURATION`
 
 * Description:
   * This sets the time limit for optimizing the linear program during curation within the GUI (i.e. when clicking the 'Optimize' button).
@@ -343,6 +343,39 @@ The algorithm for merging adjacent components is run on the probability map and 
     In this situation, try increasing `GUROBI_TIME_LIMIT_DURING_CURATION` observing such behavior.\
     You can also try reducing the optimization range slider in the GUI to confine optimization around the time-range, where you made modification.
 * Default value [second]: `15.0`
+
+### Export settings
+
+#### Fit of Gaussian mixture model to fluorescence intensity profile
+
+* Description:
+  * The fluorescence intensity of cells perpendicular to the Growth lane is described well by a Cauchy distribution that extends into the region of the PDMS to either side of the growth lane. MoMA can fit this distributions using using expectation maximization to estimate the fluorescence intensity. This method is described in the paper [here (see section: "Cell fluorescence estimation")](http://www.nature.com/articles/s41467-017-02505-0)
+  
+    !["images/equation_cauchy_distribution.png"](images/equation_cauchy_distribution.png)
+  
+    where `i` is the horizontal position, `imid` is the center of the peak, `w` its width, `A` the amplitude of the signal, ‘noise’ is the measurement noise, and `B` the background fluorescence.
+    In this section we describe the parameters that control this fit.
+  
+##### `INTENSITY_FIT_INITIAL_WIDTH`
+
+* Description:
+  * This sets the starting value for `w` in the equation above.
+* Default value [pixel]: 5.5
+
+##### `INTENSITY_FIT_ITERATIONS`
+
+* Description:
+  * This sets the number of fitting-iterations.
+* Default value: 1000
+
+##### `INTENSITY_FIT_PRECISION`
+
+* Description:
+  * Cutoff value for terminating the fit.
+  * The fit process is terminated, when the total relative error of the fit parameters from consecutive fit iterations falls below this value:\
+  $\frac{|A_j - A_{j-1}|}{|A_j + A_{j-1}|}+\frac{|B_j - B_{j-1}|}{|B_j + B_{j-1}|}+\frac{|\mu_j - \mu_{j-1}|}{|\mu_j + \mu_{j-1}|}+\frac{|w_j - w_{j-1}|}{|w_j + w_{j-1}|} < $ `INTENSITY_FIT_PRECISION`\
+  where `j` is the  fit iteration index (which is bounded by `INTENSITY_FIT_ITERATIONS`).
+* Default value: 1e-3
 
 ### OLD EXPLANATION
 
