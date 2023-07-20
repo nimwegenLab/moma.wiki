@@ -1,24 +1,15 @@
-[Home](Home)
-
-* [Installation guide](Installation-guide)
-* [Quick user guide](Quick-user-guide)
-  * [Pre-processing](Pre-processing)
-    * [Image Registration](Image-Registration)
-    * [Growth Channel Separation](Growth-Channel-Separation)
-    * [Preprocessing From The Command Line](Preprocessing-From-The-Command-Line)
-	* [Preprocessing Fluorescence Images](Preprocessing-Fluorescence-Images)
-  * [**MoMA**](MoMA)
-    * [Running MoMA from the command line](Running-MoMA-from-the-command-line)
-    * [The Properties File](MoMA-Properties)
-    * [FAQ](FAQ)
-  * [Post-processing](Post-processing)
-
-**Supplements**
-
-* [Tutorial Movies](MoMA-Movies)
-* [Example Datasets](MoMA-Datasets)
-* [Related Publications](MoMA-Publications)
-
-**Contributing**
-
-* [Running MoMA from Source](Developing-MoMA)
+* [Change-Log](Change-Log)
+* [DeepMoma-Ground-truth-segment-generation](DeepMoma-Ground-truth-segment-generation)
+* [DeepMoma](DeepMoma)
+* [Developer-Documentation](Developer-Documentation)
+* [MoMA-batch-processing-tutorial](MoMA-batch-processing-tutorial)
+* [MoMA-configuration-file](MoMA-configuration-file)
+* [MoMA-introductory-tutorial](MoMA-introductory-tutorial)
+* [MoMA-usage](MoMA-usage)
+* [Preprocessing](Preprocessing)
+* [Running-deepMoMA-on-a-Scicore-GPU-node](Running-deepMoMA-on-a-Scicore-GPU-node)
+* [Test-page](Test-page)
+* [Training-U-Net-models](Training-U-Net-models)
+* [index](index)
+* [mmpreprocessingpy-documentation](mmpreprocessingpy-documentation)
+* [MoMA-Properties-New](MoMA-Properties-New)
