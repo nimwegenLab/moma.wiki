@@ -11,6 +11,7 @@ No default properties file 'mm.properties' found in current path or classpath...
 ```
 
 Example properties file (showing default parameter values):
+
 ```
 #MotherMachine properties
 #Sun Sep 18 16:02:24 EDT 2016
@@ -43,9 +44,9 @@ _Note: some additional parameters might show up in automatically created files. 
 
 **The user properties file**
 
-In case you would like to use a specific setting you can 
-- put a file called 'mmuser.properties' into a folder '.moma' in your home folder.
-- use the command line parameter '-p <file>' when starting MoMA. 
+In case you would like to use a specific setting you can
+* put a file called 'mmuser.properties' into a folder '.moma' in your home folder.
+* use the command line parameter '-p <file>' when starting MoMA.
 If a file 'mmuser.properties' (or the specified file) was found by MoMA, the console output will read like this:
 
 ```
@@ -88,6 +89,7 @@ GL_FLUORESCENCE_COLLECTION_WIDTH_IN_PIXELS=100
 **Meaning of the individual exposed parameters**
 
 ***Parameters effecting background removal:***
+
 ```
 BGREM_TEMPLATE_XMAX=35
 BGREM_TEMPLATE_XMIN=20
@@ -100,13 +102,15 @@ This value will then be removed from all pixels that are up to 35 (BGREM_X_OFFSE
 One should make sure that the template parameters define a region well between two neighboring growth channels and that the offset parameters is chosen large enough to remove the background intensity for all GC pixels.
 
 ***Path defining parameters***
+
 ```
 DEFAULT_PATH=/Users/maxmustermann
 ```
 
 If MoMA opens file dialogs they will by default open in this folder. This parameter might be useful to save time navigating to a directory that is used often and hard to reach.
 
-*** Growth Channel defining parameters ***
+***Growth Channel defining parameters***
+
 ```
 GL_OFFSET_BOTTOM=-1
 GL_OFFSET_LATERAL=20
@@ -117,12 +121,12 @@ GL_FLUORESCENCE_COLLECTION_WIDTH_IN_PIXELS=100
 
 If `GL_OFFSET_BOTTOM` is set to '-1', the bottom of the GC will automatically be detected by MoMA. Any other value will set the GC bottom offset to precisely that many pixels (measured from the bottom of the images).
 The property `GC_OFFSET_TOP` does not offer the feature of being evaluated automatically and must be set to a positive integer value.
-The parameter `GL_WIDTH_IN_PIXELS ` should be chosen to reflect the pixel with of the growth channel.
+The parameter `GL_WIDTH_IN_PIXELS` should be chosen to reflect the pixel with of the growth channel.
 The parameter `GL_OFFSET_LATERAL` is only affecting the width of the image as shown in MoMA. Choosing this value rather small will enhance the readability of exported tracking solutions (when exported as HTML).
-Fluorescent channels can leak the GC quite a lot. The parameter `GL_FLUORESCENCE_COLLECTION_WIDTH_IN_PIXELS` defines the 
+Fluorescent channels can leak the GC quite a lot. The parameter `GL_FLUORESCENCE_COLLECTION_WIDTH_IN_PIXELS` defines the
 with of the region around the GC center line in which the intensities are summed (prior to data export).
 
-*** Parameters defining the window size and position of MoMA***
+***Parameters defining the window size and position of MoMA***
 
 ```
 GUI_HEIGHT=783
@@ -132,26 +136,24 @@ GUI_POS_Y=228
 GUI_CONSOLE_WIDTH=600
 ```
 
-*** Parameters affecting the solver (Gurobi)***
+***Parameters affecting the solver (Gurobi)***
 
 ```
 GUROBI_TIME_LIMIT=15.0
 GUROBI_MAX_OPTIMALITY_GAP=0.99
 ```
 
-The value set for `GUROBI_TIME_LIMIT ` defines the maximum time in seconds Gurobi is allowed to search for the optimal tracking solution. (After that, Gurobi will stop and the best solution found so far will be displayed.)
+The value set for `GUROBI_TIME_LIMIT` defines the maximum time in seconds Gurobi is allowed to search for the optimal tracking solution. (After that, Gurobi will stop and the best solution found so far will be displayed.)
 `GUROBI_MAX_OPTIMALITY_GAP` defines the maximal multiplier allowed before the optimization would stop. A value of '0.99' means that Gurobi would only stop if the energy of the best found solution is at most 1.99 times the currently best known lower bound (energy is at most about twice the one of the optimum).
 _Note: this value will overwrite the time limit and can cause Gurobi to solve significantly longer before terminating!_
 
-
-*** Defining the maximum time point for optimisation ***
+***Defining the maximum time point for optimisation***
 
 ```
 OPTIMISATION_INTERVAL_LENGTH=-1
 ```
 
 If this parameter is set to a value > 0, optimisation will only be done until this time point.
-
 
 ***Cell segment properties***
 
@@ -188,7 +190,6 @@ EXPORT_INCLUDE_QUANTILES=1
 ```
 
 The default configuration for the export of analysis results can be entered here. Activate a checkbox by entering a 1 behined the equal sign.
-
 
 ***Further questions?***
 Feel free to contact me (Florian Jug)!

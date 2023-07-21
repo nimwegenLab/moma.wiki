@@ -1,5 +1,5 @@
-1.  [Group Nimwegen](index.html)
-2.  [DeepMoma](DeepMoma_262638017.html)
+1. [Group Nimwegen](index.html)
+2. [DeepMoma](DeepMoma_262638017.html)
 
 Group Nimwegen : MoMA introductory tutorial
 
@@ -7,52 +7,52 @@ Created by
 
 Michael Mell, last modified on Jul 06, 2023
 
-## 
+##
 
--   [](#MoMAintroductorytutorial-)
--   [Prerequisites](#MoMAintroductorytutorial-Prerequisites)
--   [Introduction](#MoMAintroductorytutorial-Introduction)
-    -   [Location of tutorial files on
+- [](#MoMAintroductorytutorial-)
+- [Prerequisites](#MoMAintroductorytutorial-Prerequisites)
+- [Introduction](#MoMAintroductorytutorial-Introduction)
+  - [Location of tutorial files on
         Scicore](#MoMAintroductorytutorial-LocationoftutorialfilesonScicore)
--   [Accessing the node worker-nimwegen with a VNC
+- [Accessing the node worker-nimwegen with a VNC
     client](#MoMAintroductorytutorial-Accessingthenodeworker-nimwegenwithaVNCclient)
--   [Preprocessing](#MoMAintroductorytutorial-Preprocessing)
-    -   [Generating the template
+- [Preprocessing](#MoMAintroductorytutorial-Preprocessing)
+  - [Generating the template
         image](#MoMAintroductorytutorial-Generatingthetemplateimage)
-    -   [Generating the template
+  - [Generating the template
         configuration](#MoMAintroductorytutorial-Generatingthetemplateconfiguration)
--   [Configuring the preprocessing bash
+- [Configuring the preprocessing bash
     script](#MoMAintroductorytutorial-Configuringthepreprocessingbashscript)
-    -   [Running the
+  - [Running the
         preprocessing](#MoMAintroductorytutorial-Runningthepreprocessing)
--   [](#MoMAintroductorytutorial-.1)
-    -   [Overview of the preprocessed
+- [](#MoMAintroductorytutorial-.1)
+  - [Overview of the preprocessed
         data](#MoMAintroductorytutorial-Overviewofthepreprocesseddata)
--   [Processing in MoMA](#MoMAintroductorytutorial-ProcessinginMoMA)
-    -   [Setting up MoMA on
+- [Processing in MoMA](#MoMAintroductorytutorial-ProcessinginMoMA)
+  - [Setting up MoMA on
         SciCORE](#MoMAintroductorytutorial-SettingupMoMAonSciCORE)
-    -   [Starting a session on a GPU
+  - [Starting a session on a GPU
         node](#MoMAintroductorytutorial-StartingasessiononaGPUnode)
-        -   [Connecting](#MoMAintroductorytutorial-Connecting)
-        -   [Disconnecting](#MoMAintroductorytutorial-Disconnecting)
-    -   [Tracking and curating a growth lane with
+    - [Connecting](#MoMAintroductorytutorial-Connecting)
+    - [Disconnecting](#MoMAintroductorytutorial-Disconnecting)
+  - [Tracking and curating a growth lane with
         MoMA](#MoMAintroductorytutorial-TrackingandcuratingagrowthlanewithMoMA)
-        -   [Opening a GL and running first
+    - [Opening a GL and running first
             optimization](#MoMAintroductorytutorial-OpeningaGLandrunningfirstoptimization)
-        -   [Basic GUI
+    - [Basic GUI
             interaction](#MoMAintroductorytutorial-BasicGUIinteraction)
-        -   [Selecting/forcing assignments to correct assignment
+    - [Selecting/forcing assignments to correct assignment
             errors](#MoMAintroductorytutorial-Selecting/forcingassignmentstocorrectassignmenterrors)
-        -   [Selecting/forcing
+    - [Selecting/forcing
             components](#MoMAintroductorytutorial-Selecting/forcingcomponents)
-        -   [Ignoring
+    - [Ignoring
             components](#MoMAintroductorytutorial-Ignoringcomponents)
-        -   [Selecting and modifying multiple assignments and components
+    - [Selecting and modifying multiple assignments and components
             (version 0.9 and
             above)](#MoMAintroductorytutorial-Selectingandmodifyingmultipleassignmentsandcomponents(version0.9andabove))
-        -   [Using deferred optimization to reduce curation
+    - [Using deferred optimization to reduce curation
             time](#MoMAintroductorytutorial-Usingdeferredoptimizationtoreducecurationtime)
-        -   [Filtering assignments using the fluorescence intensity
+    - [Filtering assignments using the fluorescence intensity
             (version 0.9 and
             above)](#MoMAintroductorytutorial-Filteringassignmentsusingthefluorescenceintensity(version0.9andabove))
 
@@ -60,7 +60,7 @@ Michael Mell, last modified on Jul 06, 2023
 
 This tutorial assumes:
 
-1.  You have configured MoMA and corresponding mm.properties file in
+1. You have configured MoMA and corresponding mm.properties file in
     your home directory.
 
 ## Introduction
@@ -68,9 +68,9 @@ This tutorial assumes:
 This document gives a walk through of how to process an experiment with
 MoMA on the Scicore cluster. It explains:
 
-1.  How to setup and connect to VNC session on sciCore.
-2.  How to preprocess data for anlysis with MoMA.
-3.  How to process that data with MoMA.
+1. How to setup and connect to VNC session on sciCore.
+2. How to preprocess data for anlysis with MoMA.
+3. How to process that data with MoMA.
 
 The experiment/dataset that we will use is located here:
 
@@ -130,13 +130,13 @@ to this VNC instance.
 
 **Additional information:**
 
--   You can see a list of running sessions like so:
+- You can see a list of running sessions like so:
 
     ``` syntaxhighlighter-pre
     /opt/TurboVNC/bin/vncserver -list
     ```
 
--   To kill a session run:
+- To kill a session run:
 
     ``` syntaxhighlighter-pre
     /opt/TurboVNC/bin/vncserver -kill :<DISPLAY>
@@ -163,8 +163,6 @@ After entering your password you have access to the VNC session. To
 launch a minimalistic windows manager, run a command `icewm` in the
 terminal:
 
-  
-
 ![](attachments/314948158/314960464.png)
 
 ## Preprocessing
@@ -172,24 +170,24 @@ terminal:
 The preprocessing performs the following steps on the full frame images
 in the OME-TIFF stack that was captured with MicroManager:
 
--   It registers the frames from each position to compensate image
+- It registers the frames from each position to compensate image
     drift/shifting between frames.
--   It normalizes image intensity of the phase contrast (PhC) images to
+- It normalizes image intensity of the phase contrast (PhC) images to
     improve predictions of the U-Net model.
--   It detects the location the GLs in the image.
--   It splits the full frame TIFF stack into smaller TIFF stacks
+- It detects the location the GLs in the image.
+- It splits the full frame TIFF stack into smaller TIFF stacks
     containing one growth lane each (GL). These stacks are referred to
     as GL ROIs in the following sections (ROI: region of interest).
 
 To preprocess your data you have to perform the following steps:
 
-1.  Setup the  path to the preprocessing module in your .bashrc.
-2.  Create a template image to detect GLs.
-3.  Create a template configuration file for your template image.
+1. Setup the  path to the preprocessing module in your .bashrc.
+2. Create a template image to detect GLs.
+3. Create a template configuration file for your template image.
     Template image and configuration are used to locate the GL ROIs in
     the full frame image.
-4.  Configure the preprocessing bash script for your dataset.
-5.  Run the bash script to preprocess your data.
+4. Configure the preprocessing bash script for your dataset.
+5. Run the bash script to preprocess your data.
 
 We will go through these steps in the following sections.
 
@@ -198,27 +196,27 @@ We will go through these steps in the following sections.
 The template image and configuration are used to locate the GL ROIs
 inside the full frame image. We start by creating a template image ...
 
-1.  Open a terminal and start MicroManager:
+1. Open a terminal and start MicroManager:
 
     ``` syntaxhighlighter-pre
-    $ mm_1.4
+    mm_1.4
     ```
 
     **Important:** To use use the command mm_1.4 you will need to load
-    the ImTools module: 
+    the ImTools module:
 
     ``` syntaxhighlighter-pre
-    $ ml ImTools
+    ml ImTools
     ```
 
-2.  Open the OME-TIFF stack in MicroManager as virtual stack (click on
+2. Open the OME-TIFF stack in MicroManager as virtual stack (click on
     the screenshots to enlarge):
 
     | Step 1: Select to open image as virtual stack. | Step 2: Select image folder and open dataset. | Step 3: View with opened image stack. Use the slider of in the phase contrast histogram (top) to adjust image saturation for better channel visibility. |
     |------------------------------------------------|-----------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------|
     | ![](attachments/314948158/314950704.png)       | ![](attachments/314948158/314950710.png)      | ![](attachments/314948158/314950785.png)                                                                                                                |
 
-3.  Use the sliders **p** and **t** under the image to select a position
+3. Use the sliders **p** and **t** under the image to select a position
     and time steps, which contains 3 adjacent, suitable GLs. We will use
     a crop of this region to create the template image. A suitable frame
     is one, which has good focus and similar appearance to the other
@@ -232,7 +230,7 @@ inside the full frame image. We start by creating a template image ...
     |------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------|
     | ![](attachments/314948158/314950854.png)                                                       | ![](attachments/314948158/314950869.png) ![](attachments/314948158/314950875.png)                                                    | ![](attachments/314948158/314950902.png)                  |
 
-4.  Rotate the duplicated frame (referred to from here on as **template
+4. Rotate the duplicated frame (referred to from here on as **template
     source**) in ***counter clockwise direction (i.e. negative
     angle)*** and create a crop from the image, which will be used as
     **template image**.
@@ -260,7 +258,7 @@ located here:
 
 To generate a template configuration file follow these steps:
 
-1.  Create a new config file in your template folder (a good graphical
+1. Create a new config file in your template folder (a good graphical
     text editor on sciCORE is Pluma; which is default) and copy the
     following to it:
 
@@ -299,21 +297,21 @@ To generate a template configuration file follow these steps:
     |---------------------------------------------------------------------------------------------|
     | ![](attachments/314948158/314953612.png)                                                    |
 
-2.  Add the path to the template image from above in the field
+2. Add the path to the template image from above in the field
     **template_image_path**:
 
     | Step: Add the path to the template image. |
     |-------------------------------------------|
     | ![](attachments/314948158/314953614.png)  |
 
-3.  Measure the distance between GLs in the **template source image**
+3. Measure the distance between GLs in the **template source image**
     and enter it into the template configuration:
 
     | Step 1: Open the template source image and activate the line selection tool in the ImageJ window. | Step 2: Draw a line selection from the first to the last GL in the image. | Step 3: Refine start and endpoints of the line so that they are centered on their respective GL. This requires switching in the ImageJ window between the Zoom tool  (zoom in: left mouse-click; zoom out: right mouse-click) and the line selection tool for adjustments (hover over an end-point and drag it with the left mouse-button). | Step 4: Measure the line length *in pixels* by hitting *Ctrl+Shift+M* (in this case it is 1920.3). | Step 5: Calculate average space between the GLs by dividing the previous value by the number of spaces between GLs spanned by the line. Enter the value into the field *gl_spacing_vertical* for both *gl_regions*. In this case: 1920.3/18=106.683 (keep 3 decimals for sufficient precision) |
     |---------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
     | ![](attachments/314948158/314953700.png)                                                          | ![](attachments/314948158/314953715.png)                                  | start point: ![](attachments/314948158/314953723.png) ![](attachments/314948158/314953724.png) end point: ![](attachments/314948158/314953738.png) ![](attachments/314948158/314953740.png)                                                                                                                                                 | ![](attachments/314948158/314953754.png)                                                           | ![](attachments/314948158/314953764.png)                                                                                                                                                                                                                                                       |
 
-4.  Measure the values of *first_gl_position_from_top* and
+4. Measure the values of *first_gl_position_from_top* and
     *horizontal_range* for the left *gl_region* and add them to the
     template configuration. This is done by locating the cursor at the
     respective position, while holding the *Alt*-key. By holding the
@@ -328,13 +326,13 @@ To generate a template configuration file follow these steps:
     |--------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------|
     | ![](attachments/314948158/314953843.png)                                                                                                   | ![](attachments/314948158/314953871.png)                                                                                                                    | ![](attachments/314948158/314953879.png)                                                                                                         | ![](attachments/314948158/314953885.png)       |
 
-5.  Repeat the previous steps for the second/right *gl_region*:
+5. Repeat the previous steps for the second/right *gl_region*:
 
     | Step 1: Measure x-position for *first_gl_position_from_top* by locating the cursor at the center of the top-left GL. Here the value is: 49 | Step 2: Measure first/start x-position for *horizontal_range* by locating the cursor at the left end GL outside the hallow. Here the value is: 882 | Step 3: Measure last/end x-position for *horizontal_range* by locating the cursor at the right end GL, leaving a \~20pixel margin. Here the value is: 1435 | Step 4: Enter the values into the config file. |
     |--------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------|
     | ![](attachments/314948158/314953899.png)                                                                                                   | ![](attachments/314948158/314953900.png)                                                                                                           | ![](attachments/314948158/314953901.png)                                                                                                                   | ![](attachments/314948158/314955756.png)       |
 
-6.  Set the orientation of the GL exits for both *gl_regions* in
+6. Set the orientation of the GL exits for both *gl_regions* in
     *gl_exit_orientation*. In the left region the GLs open towards the
     right so we set *gl_exit_orientation* to *right*. For the right
     region they open towards the left, so we set *gl_exit_orientation*
@@ -436,25 +434,25 @@ mm_dispatch_preprocessing
 The parameters that were changed/added above are (an explanation of all
 parameters can be found [here](Preprocessing_301745659.html)):
 
--   PREPROC_DIR_TPL: Path to the output folder where the preprocessed
+- PREPROC_DIR_TPL: Path to the output folder where the preprocessed
     data will be stored.  
     **Important:** You have to append "/mmpreproc\_%s/" to the desired
     output folder. This is for legacy reasons.
 
--   RAW_PATH: Path to the first TIFF-file of the OME-TIFF stack.
+- RAW_PATH: Path to the first TIFF-file of the OME-TIFF stack.
 
--   FLATFIELD_PATH: Path to the first TIFF-file in the OME-TIFF stack
+- FLATFIELD_PATH: Path to the first TIFF-file in the OME-TIFF stack
     containing the corresponding flat-field images.
 
--   GL_DETECTION_TEMPLATE_PATH: This is the path to the template
+- GL_DETECTION_TEMPLATE_PATH: This is the path to the template
     configuration file, that we created earlier.
 
--   POS_NAMES: This array defines that names of the positions in the
+- POS_NAMES: This array defines that names of the positions in the
     OME-TIFF stack that will be processed. The name of a position can be
     obtained from MicroManager:  
     ![](attachments/314948158/314956434.png)
 
--   TMAX: Setting this value to 5 preprocesses only the first 5 frames
+- TMAX: Setting this value to 5 preprocesses only the first 5 frames
     of the experiment. This is useful for testing the preprocessing
     script before running the actual preprocessing or if there were
     experimental issues at later time points that you want to ignore.
@@ -462,7 +460,7 @@ parameters can be found [here](Preprocessing_301745659.html)):
     comment this value out (e.g. by adding a \#, so: \#TMAX=5) or set it
     to the desired value.
 
--   ROTATION: This is the rotation angle of the image that was determine
+- ROTATION: This is the rotation angle of the image that was determine
     in the section **Generating the template image**.  
     **Important:** You have to enter the negative value of the angle
     reported by ImageJ, because ImageJ uses a different convention for
@@ -540,7 +538,7 @@ separate GL subfolders:
 
 Each GL folder contains three files:
 
-| Example folder content for GL3 of Pos0: The minimum and maximum values used for normalization are stored in: *20211026_VNG1040_AB6min_2h_1\_MMStack_Pos0_GL3.csv* A kymograph of the GL vertical center line is stored in: *20211026_VNG1040_AB6min_2h_1\_MMStack_Pos0_GL3_kymo.tif* The GL ROI is contained in: *20211026_VNG1040_AB6min_2h_1\_MMStack_Pos0_GL3.tif * | Screenshots of the first frame in the GL ROI stack. Each FL channel in the input image is output twice: The first duplicate is the flatfield-corrected signal; the second is the unaltered signal. | Screenshots of PhC (left) and FL (right) kymograph images. Again the FL channel is duplicated for the flat-field correct and non-corrected signal. |
+| Example folder content for GL3 of Pos0: The minimum and maximum values used for normalization are stored in: *20211026_VNG1040_AB6min_2h_1\_MMStack_Pos0_GL3.csv* A kymograph of the GL vertical center line is stored in: *20211026_VNG1040_AB6min_2h_1\_MMStack_Pos0_GL3_kymo.tif* The GL ROI is contained in: *20211026_VNG1040_AB6min_2h_1\_MMStack_Pos0_GL3.tif* | Screenshots of the first frame in the GL ROI stack. Each FL channel in the input image is output twice: The first duplicate is the flatfield-corrected signal; the second is the unaltered signal. | Screenshots of PhC (left) and FL (right) kymograph images. Again the FL channel is duplicated for the flat-field correct and non-corrected signal. |
 |------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------|
 | ![](attachments/314948158/314960222.png)                                                                                                                                                                                                                                                                                                                               | ![](attachments/314948158/314960236.png) ![](attachments/314948158/314960239.png) ![](attachments/314948158/314960247.png)                                                                         | ![](attachments/314948158/314960228.png) ![](attachments/314948158/314960229.png) ![](attachments/314948158/314960254.png)                         |
 
@@ -566,9 +564,9 @@ log-output from that bash-script.
 This section explains how to track cells in GL ROI TIFF-stack. This can
 be broke down into three steps:
 
-1.  load the TIFF stack and run tracking
-2.  curate tracking results
-3.  export tracking results to disk
+1. load the TIFF stack and run tracking
+2. curate tracking results
+3. export tracking results to disk
 
 You should run MoMA on a GPU node of the SciCORE cluster in order to get
 optimal performance.
@@ -597,7 +595,7 @@ module use /scicore/home/nimwegen/GROUP/Moma/MM_Analysis/stable_current
 
 **Important:**
 
-1.  Most MoMA users run the testing version, which is intended for users
+1. Most MoMA users run the testing version, which is intended for users
     testing. The reason, is that new features and fixes are pushed to
     this version. For this version add (if in doubt, ask Michael):
 
@@ -605,7 +603,7 @@ module use /scicore/home/nimwegen/GROUP/Moma/MM_Analysis/stable_current
      module use /scicore/home/nimwegen/GROUP/Moma/MM_Analysis/testing_current
     ```
 
-2.  You must comment the .bashrc entry for the preprocessing, when
+2. You must comment the .bashrc entry for the preprocessing, when
     adding this line to your .bashrc. So *comment* out this line:
 
     ``` syntaxhighlighter-pre
@@ -615,7 +613,7 @@ module use /scicore/home/nimwegen/GROUP/Moma/MM_Analysis/stable_current
 After modifying your .bashrc, either start a new bash-terminal or run
 
 ``` syntaxhighlighter-pre
-$ source ~/.bashrc
+source ~/.bashrc
 ```
 
 to add the changes to your current bash-terminal.
@@ -712,12 +710,12 @@ assignments will be switched:
 Assignment error are fixed by selecting/forcing the correct assignment
 to be part of the solution. To do this:
 
-1.  Select correct assignment type at the time step.
-2.  Hover the mouse at the location of the desired assignment (e.g. next
+1. Select correct assignment type at the time step.
+2. Hover the mouse at the location of the desired assignment (e.g. next
     the source component).
-3.  Use the mouse wheel to scroll through the available assignments at
+3. Use the mouse wheel to scroll through the available assignments at
     the location of the mouse cursor.
-4.  Left-click to select the currently highlighted assignment.
+4. Left-click to select the currently highlighted assignment.
 
 MoMA automatically highlights the optimal assignment (i.e. the one
 selected by the optimizer) at the position of the mouse. If there is not
@@ -734,11 +732,11 @@ time, this is the desired assignment, which it speeds up curation.
 Segmentation can be corrected by selecting/forcing components to be part
 of the tracking solution. To do this:
 
-1.  However the mouse over the desired component. The currently optimal
+1. However the mouse over the desired component. The currently optimal
     component will be highlighted.
-2.  Use the mouse wheel to scroll through the available components at
+2. Use the mouse wheel to scroll through the available components at
     the location of the mouse cursor.
-3.  Left-click on the desired component when it is highlighted to
+3. Left-click on the desired component when it is highlighted to
     select/force it as part of the tracking solution. After optimization
     the selected/forced component is highlighted in yellow.
 
@@ -766,8 +764,8 @@ repeatedly assigned to itself between time-steps and must be ignored.
 
 Perform the following actions to range-select hypotheses:
 
--   Ctrl + LeftClick: Set first hypothesis of the selection range.
--   Ctrl + RightClick: Set last hypothesis of the selection range.
+- Ctrl + LeftClick: Set first hypothesis of the selection range.
+- Ctrl + RightClick: Set last hypothesis of the selection range.
 
 The start- and end-components and connecting components are selected as
 indicated by their blue highlighting as shown in these screenshots:
@@ -778,21 +776,21 @@ indicated by their blue highlighting as shown in these screenshots:
 
 You can deselect the highlighted hypotheses by hitting Escape (ESC):
 
--   ESC: Deselect currently selected hypotheses.
+- ESC: Deselect currently selected hypotheses.
 
 You can perform the following actions on a range-selection:
 
--   Ctrl + F: Force currently active assignments between selected
+- Ctrl + F: Force currently active assignments between selected
     hypotheses. This helps avoid changes to a correctly tracked lineage,
     when performing further modification on the same time-steps later
     on.
--   Ctrl + M: Force mapping-assignments between selected hypotheses.
+- Ctrl + M: Force mapping-assignments between selected hypotheses.
     This will force the currently active mapping-assignments and replace
     active division assignments with forced mapping-assignments.
--   Ctrl + Shift + D: Force-ignore all division assignments that start
+- Ctrl + Shift + D: Force-ignore all division assignments that start
     from selected hypotheses.
--   Ctrl + I: Force-ignore selected hypotheses.
--   Ctrl + R: Remove all constraints on the selected hypotheses and the
+- Ctrl + I: Force-ignore selected hypotheses.
+- Ctrl + R: Remove all constraints on the selected hypotheses and the
     assignments between them.
 
 Example - Use range-selection to force-ignore components:
@@ -908,7 +906,7 @@ can also directly provide this path with the command-line argument
 moma -i /path/to/input/image.tiff -i /path/to/output/directory
 ```
 
-## Attachments:
+## Attachments
 
 ![](images/icons/bullet_blue.gif)
 [moma_usage.mp4](attachments/314948158/314948640.mp4) (video/mp4)  

@@ -20,8 +20,6 @@ The code for GT generation is written in Python and relies on the
 Scikit-Image library
 ([https://scikit-image.org/](https://scikit-image.org/)).
 
-  
-
 *GT segment generation*
 
 Segment generation is based on local thresholding and watershedding of
@@ -29,7 +27,7 @@ the FL images and consists of the following steps, which are performed
 for each FL image in the TIFF stack. It consists of the following steps.
 A summary of the code is provided in the snippet below:
 
-1.  Image smoothing/noise filtering:  
+1. Image smoothing/noise filtering:  
     Images are preprocessed for noise reduction using (1) Gaussian
     smoothing and (2) non-local means noise reduction.  
     Gaussian smoothing results in slightly larger segment masks, which
@@ -40,12 +38,12 @@ A summary of the code is provided in the snippet below:
     generation and which have lower signal-to-noise ratio, because of
     lower exposure times. Non-local means is an edge preserving
     noise-filter.
-2.  Correcting for intensity inhomogeneity:  
+2. Correcting for intensity inhomogeneity:  
     To handle strong intensity imbalances between adjacent cells and
     cases with high intensity at the channel exit (i.e. from cells that
     cluster outside the GL exit) I perform the following operations to
     make the background intensity more uniform:
-3.  Obtaining watershed markers:  
+3. Obtaining watershed markers:  
     Watershedding requires marker pixels with a unique integer value
     (label value) per cell (note: there can be multiple marker pixels
     for the same cell, which all have the same label value; these will
@@ -54,7 +52,7 @@ A summary of the code is provided in the snippet below:
     depending on whether (1) we are generating them from previous GT
     masks or (2) generating new GT segments without prior GT data. I
     describe both methods in the section below.
-4.  Watershedding:  
+4. Watershedding:  
     We obtain cell segment using the markers by first generating a
     watershedding mask using local thresholding.  
     The preprocessed image is then watershed using the mask and markers.
@@ -62,7 +60,7 @@ A summary of the code is provided in the snippet below:
     pixels (with value 0) between adjacent/touching segments. This is
     needed so that we have separate binary masks for each cell during
     training.
-5.  Finally, the resulting segments are processed to remove holes that
+5. Finally, the resulting segments are processed to remove holes that
     can occur in segments in noisy data. This is done separately for
     each segment of each image
 
@@ -92,17 +90,13 @@ def segment_fl_image(input_fl_image, watershed_markers):
     return cell_labels_final
 ```
 
-  
-
 *Generation of watershed markers:*
 
 There are two different situations in which I generate watershed
 markers: (1) When starting from previous GT data and (2) without
 pre-existing GT data.
 
-  
-
-1.  Using pre-existing GT data:  
+1. Using pre-existing GT data:  
     In this case, we start from a pre-existing image with cells labels
     (called \`previous_gt_labels\`), where the pixel-values of each
     segment in the image has a unique label-value (integer value). I
@@ -121,10 +115,10 @@ pre-existing GT data.
     keeping only a single pixel at the centroid position, which can fall
     outside the target region of the watershed mask (e.g. for
     “banana”-shaped segments):  
-      
+
     \[EXAMPLE IMAGES\]
 
-2.  Without pre-existing GT data:  
+2. Without pre-existing GT data:  
     A code-snippet how this is done, is provided below.  
     In method \`get_peak_markers\` we calculate a 1D intensity profile
     by tracing the “ridge” of maximal cell intensities along direction
@@ -137,9 +131,9 @@ pre-existing GT data.
     intensity. This yields a contiguous trace of pixel values and
     positions, which approximately follows the maximal intensity in each
     row (barring sudden jumps in position of the maximal value):  
-      
+
     **IMAGE, INTENSITY PROFILE**  
-      
+
     We determine the peak values and their index from the obtained
     intensity profile. We then check for each pair of peaks, if any
     profile-value in-between falls below a threshold value. If so, we
@@ -278,16 +272,12 @@ pre-existing GT data.
             return markers
     ```
 
-  
-
 *Filtering/Curation of GT data*
 
 Again I distinguish between generation of GT data working with
 pre-existing GT data and without.
 
-  
-
-1.  When using pre-existing GT data the resulting data is filtered
+1. When using pre-existing GT data the resulting data is filtered
     automatically by comparing each new GT image with the corresponding
     previous one. For each image we check that (1) the number of
     segments in the image is the same and that (2) the difference
@@ -297,28 +287,27 @@ pre-existing GT data and without.
     horizontal direction (width) and +/-5 pixels in the vertical limits
     (height) (\[SEE RESULTS SECTION FOR DISCUSSION\]).
 
-2.  Without pre-existing GT data user-curation is required. GT is
+2. Without pre-existing GT data user-curation is required. GT is
     generated with one Python script per experiment. In this Python
     script the user specifies the the experiment-path, the GL numbers to
     use, the image ROI of in the GL TIFF-stack and the frames to used or
     conversely, which frames to ignore. The script produces 4 TIFF files
     per input GL:  
-      
+
     images_fluorescence.tiff  
     images_phase_contrast.tiff  
     labels.tiff  
     segmented_cell_growth_animation.tiff  
-      
+
     The first 3 files is the GT data that is used during training. The
     last file is used for user curation during the generation of the GT
     data. It contains a collage of the PhC and FL images with overlayed
     GT along with information on the final frame and the source frame:  
-      
+
     User curation then proceeds iteratively with the user (1) specifing
     in the Python script the GL and frames to use, (2) generating the
     data, and (3) afterwards specifying which frames should be
     discarded, if they contain incorrect segments.  
-      
 
     ``` py
     # %%
@@ -404,10 +393,4 @@ pre-existing GT data and without.
 
 *Specifics regarding generation with prior GT data:*
 
-  
-
 *Results from generating new training data from previous GT data:*
-
-  
-
-  

@@ -43,32 +43,30 @@ example_template_config.json):
 }
 ```
 
-  
+Explanation of the parameters:
 
-Explanation of the parameters: 
-
--   name and description: These are for documentation purposes of the
+- name and description: These are for documentation purposes of the
     user (they are not relevant for functionality and could be left
     empty).
--   template_image_path: Defines the path to the template image. This
+- template_image_path: Defines the path to the template image. This
     path can be relative or absolute (I suggest making this path
     relative (as shown here) and storing the template image next to the
     corresponding config-file).
--   pixel_size_micron: The parameters horizontal_range,
+- pixel_size_micron: The parameters horizontal_range,
     gl_spacing_vertical and first_gl_position_from_top are expected to
     be in microns. This value is needed by the program to convert into
     pixels positions.
--   gl_regions: Here we define regions in the template-image that
+- gl_regions: Here we define regions in the template-image that
     contain growth lanes. We can define multiple regions (e.g. for
     two-sided MMs). For each region we must specify the parameters:
-    -   horizontal_range: We assume the GLs to be oriented horizontally
+  - horizontal_range: We assume the GLs to be oriented horizontally
         in the image. This defines the range, where the GLs are located
         (in microns; starting from the left side). You should specify a
         slightly larger range than the actual GL-length, if you desire
         margins before and after the GL in the output ROI-images in µm
-    -   gl_spacing_vertical: Vertical distance between the centers of
+  - gl_spacing_vertical: Vertical distance between the centers of
         two adjacent GLs in µm
-    -   fist_gl_position_from_top: The position fo the first GL as seen
+  - fist_gl_position_from_top: The position fo the first GL as seen
         from the top of the image in µm
 
 Each entry in gl_regions must define its own values for
@@ -82,14 +80,14 @@ read the positions in µm from that crop.
 
 Things to consider for creating a GL template image:
 
--   To create a template-image you can crop a region from any position
+- To create a template-image you can crop a region from any position
     of your experimental data. It should be as large as possible, but
     not be unique to the respective position (i.e. do not include any
     unique things such e.g. position-numbers).
--   Make sure that the source-image is rotated so that the GLs are
+- Make sure that the source-image is rotated so that the GLs are
     oriented horizontally in the image before making the crop. In ImageJ
     select Image -\> Transformation -\> Rotate ... to do so.
--   From my testing, all GLs in the image should ideally be completely
+- From my testing, all GLs in the image should ideally be completely
     filled with cells. This suspect that this aids the
     template-matching, because full/dark GLs will contribute less in the
     calculation of the cross-correlation value than empty/bright GLs.
@@ -107,5 +105,3 @@ GL_DETECTION_TEMPLATE_PATH="/path/to/example_template_config.json"
 Note: \* Without this parameter mmpreprocessingpy will still run and
 instead use a method of detecting GLs that does not require a template
 configuration.
-
-  

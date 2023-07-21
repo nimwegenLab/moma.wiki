@@ -1,15 +1,17 @@
 In order to run MoMA from the command line, you need to follow the installation instructions here first: [Installation guide](Installation-guide#installation-of-command-line-tools-for-moma)
 
 Afterwards, you can execute MoMA like this:
+
 ```
-$ java -jar MotherMachine_-0.10.0.jar -i /absolute/path/to/input/folder/
+java -jar MotherMachine_-0.10.0.jar -i /absolute/path/to/input/folder/
 ```
+
 Please note, that _-i_ is a mandatory parameter followed by the input folder containing only a single growth channel splitted by the procedured introduced here: [Growth Channel Separation](Growth-Channel-Separation)
 
 The _-c_ option followed by the number of color channels is mandatory as well.
 
-
 You get a full list of available command line options by entering the -help option:
+
 ```
 $ java -jar MotherMachine_-0.10.0.jar -help
 

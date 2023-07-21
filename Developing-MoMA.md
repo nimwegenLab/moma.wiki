@@ -11,11 +11,12 @@ After importing Eclipse will download all dependencies automatically and you sho
 
 ***Step by step:***
 
- * After importing the project as described above you can find it in the view called 'Package Explorer'.
- * `MoMA.java` can be found in the package `com.jug` under `src/main/java`. Open it by double clicking.
- * Run it via `Run - Run` in the menu.
- * The console will show you an error message due to missing CLI parameters MoMA expects. This can be changed by...
- * ...going to 'Run - Run configurations...'. There select MoMA's run configuration on the left, and and navigate to the `Arguments` tab on the right half of the window. You will need to specify at least the `-i <input_folder>` and `-c <#_of_channels>` CLI parameters, eg. like this:
+* After importing the project as described above you can find it in the view called 'Package Explorer'.
+* `MoMA.java` can be found in the package `com.jug` under `src/main/java`. Open it by double clicking.
+* Run it via `Run - Run` in the menu.
+* The console will show you an error message due to missing CLI parameters MoMA expects. This can be changed by...
+* ...going to 'Run - Run configurations...'. There select MoMA's run configuration on the left, and and navigate to the `Arguments` tab on the right half of the window. You will need to specify at least the `-i <input_folder>` and `-c <#_of_channels>` CLI parameters, eg. like this:
+
 ```
 -i /Users/maxmustermann/demopath_pos0_GL04 -c 2
 ```

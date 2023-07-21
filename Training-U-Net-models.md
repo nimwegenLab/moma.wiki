@@ -1,5 +1,5 @@
-1.  [Group Nimwegen](index.html)
-2.  [DeepMoma](DeepMoma_262638017.html)
+1. [Group Nimwegen](index.html)
+2. [DeepMoma](DeepMoma_262638017.html)
 
 Group Nimwegen : Training U-Net models
 
@@ -7,47 +7,47 @@ Created by
 
 Michael Mell, last modified on Jul 04, 2023
 
--   [Introduction](#TrainingUNetmodels-Introduction)
--   [How to set up the training
+- [Introduction](#TrainingUNetmodels-Introduction)
+- [How to set up the training
     environment](#TrainingUNetmodels-Howtosetupthetrainingenvironment)
-    -   [Install Conda package
+  - [Install Conda package
         manager](#TrainingUNetmodels-InstallCondapackagemanager)
-    -   [Setup the deepmoma conda
+  - [Setup the deepmoma conda
         environment](#TrainingUNetmodels-Setupthedeepmomacondaenvironment)
--   [Project structure](#TrainingUNetmodels-Projectstructure)
-    -   [Detailed directory
+- [Project structure](#TrainingUNetmodels-Projectstructure)
+  - [Detailed directory
         explanation](#TrainingUNetmodels-Detaileddirectoryexplanation)
-        -   [00_raw_data](#TrainingUNetmodels-00_raw_data)
-        -   [01_training_data](#TrainingUNetmodels-01_training_data)
-        -   [02_model_training](#TrainingUNetmodels-02_model_training)
-    -   [Remark about the folder
+    - [00_raw_data](#TrainingUNetmodels-00_raw_data)
+    - [01_training_data](#TrainingUNetmodels-01_training_data)
+    - [02_model_training](#TrainingUNetmodels-02_model_training)
+  - [Remark about the folder
         structure](#TrainingUNetmodels-Remarkaboutthefolderstructure)
--   [Step-by-step tutorial for generating data and training a new
+- [Step-by-step tutorial for generating data and training a new
     model](#TrainingUNetmodels-Step-by-steptutorialforgeneratingdataandtraininganewmodel)
-    -   [Using Git to track data generation and model
+  - [Using Git to track data generation and model
         training](#TrainingUNetmodels-UsingGittotrackdatagenerationandmodeltraining)
-    -   [Starting a new Git branch for
+  - [Starting a new Git branch for
         training](#TrainingUNetmodels-StartinganewGitbranchfortraining)
-        -   [Instructions for following this
+    - [Instructions for following this
             tutorial](#TrainingUNetmodels-Instructionsforfollowingthistutorial)
-        -   [Instructions for training a new
+    - [Instructions for training a new
             model](#TrainingUNetmodels-Instructionsfortraininganewmodel)
-    -   [Generating training data for GLs that contain
+  - [Generating training data for GLs that contain
         cells](#TrainingUNetmodels-GeneratingtrainingdataforGLsthatcontaincells)
-        -   [Additional remarks](#TrainingUNetmodels-Additionalremarks)
-    -   [Generating training data for empty
+    - [Additional remarks](#TrainingUNetmodels-Additionalremarks)
+  - [Generating training data for empty
         GLs](#TrainingUNetmodels-GeneratingtrainingdataforemptyGLs)
-    -   [Generating the training
+  - [Generating the training
         dataset](#TrainingUNetmodels-Generatingthetrainingdataset)
-    -   [Training the U-Net
+  - [Training the U-Net
         model](#TrainingUNetmodels-TrainingtheU-Netmodel)
--   [Description of training data
+- [Description of training data
     output](#TrainingUNetmodels-Descriptionoftrainingdataoutput)
--   [Configuring the model
+- [Configuring the model
     training](#TrainingUNetmodels-Configuringthemodeltraining)
-    -   [Configuration in
+  - [Configuration in
         batch_training_dispatcher.py](#TrainingUNetmodels-Configurationinbatch_training_dispatcher.py)
-    -   [Configuration in
+  - [Configuration in
         batch_train_model.py](#TrainingUNetmodels-Configurationinbatch_train_model.py)
 
 # Introduction
@@ -77,9 +77,9 @@ tool for handling dependencies.
 The Conda is not available on Scicore as a Lmod module. You therefore
 need to install it by following these steps:
 
-1.  Login to Scicore with SSH.
+1. Login to Scicore with SSH.
 
-2.  Download Miniconda (see here:
+2. Download Miniconda (see here:
     [https://docs.conda.io/en/latest/miniconda.html](https://docs.conda.io/en/latest/miniconda.html))
     and start the install process:
 
@@ -92,19 +92,19 @@ need to install it by following these steps:
     ./Miniconda3-latest-Linux-x86_64.sh
     ```
 
-3.  Select the default install path:
+3. Select the default install path:
 
     ``` syntaxhighlighter-pre
     ~/miniconda3
     ```
 
-4.  Select 'yes', when asked, if you want to initialize the bash.
+4. Select 'yes', when asked, if you want to initialize the bash.
 
-5.  Validate the installation after it finishes:
-    1.  Start a new terminal. The prompt should now show "(base)", which
+5. Validate the installation after it finishes:
+    1. Start a new terminal. The prompt should now show "(base)", which
         indicates the Conda base environment.
 
-    2.  Open `~/.bashrc` and confirm that the following lines were
+    2. Open `~/.bashrc` and confirm that the following lines were
         added:
 
         **Miniconda3 initialization in .bashrc**
@@ -126,7 +126,7 @@ need to install it by following these steps:
         # <<< conda initialize <<<
         ```
 
-    3.  Check that you can list the Conda environments:
+    3. Check that you can list the Conda environments:
 
         ``` syntaxhighlighter-pre
         conda env list
@@ -149,13 +149,13 @@ After installing the Conda package manager, you can install the deepmoma
 Conda environment, which we will use for generating training data and
 training:
 
-1.  The project directory for doing model training is located here:
+1. The project directory for doing model training is located here:
 
     ``` syntaxhighlighter-pre
     /scicore/home/nimwegen/GROUP/Moma/Unet_Training/00_deep_moma
     ```
 
-2.  Open a new terminal on Scicore and install the Conda environment
+2. Open a new terminal on Scicore and install the Conda environment
     `deepmoma` :
 
     ``` syntaxhighlighter-pre
@@ -166,7 +166,7 @@ training:
     The setup process can take a long time to complete (\~30mins,
     depending on the network performance on Scicore).
 
-3.  Check that the deepmoma environment is listed in the existing
+3. Check that the deepmoma environment is listed in the existing
     environments:
 
     ``` syntaxhighlighter-pre
@@ -202,20 +202,20 @@ $ tree -F -L 1 00_deep_moma
 These are the directories that are relevant for generating training data
 and performing training:
 
--   00_raw_data : This directory contains training data that is
+- 00_raw_data : This directory contains training data that is
     generated from experimental data in the directory:
     `/scicore/home/nimwegen/GROUP/MM_Data`It contains sub-directories
     for different types of training data (e.g. different treatment with
     different antibiotics, different Mother machine design, etc.).
--   01_training_data : This directory contains definitions of training
+- 01_training_data : This directory contains definitions of training
     datasets that are created using the data in `00_raw_data` . They are
     CSV files that define which GLs in `00_raw_data` belong to a given
     dataset.
--   02_model_training : This directory contains the code to run the
+- 02_model_training : This directory contains the code to run the
     training as well as the corresponding models.
--   deep_moma : Directory containing the Python modules used in the
+- deep_moma : Directory containing the Python modules used in the
     project.
--   Remaining directories: These directories are for doing e.g. image
+- Remaining directories: These directories are for doing e.g. image
     analysis for generating the training data, evaluating the
     performance of trained models, etc. They are not immediately
     relevant in the context of training U-Net.
@@ -324,14 +324,14 @@ testing;09_ladder_chip_design/bor__20230426_18;os003;27;59;False;09_ladder_chip_
 
 The CSV file contains the following columns:
 
--   type: defines, if a GL belongs to *either*  the training,
+- type: defines, if a GL belongs to *either*  the training,
     validation, or test dataset.
--   dataset: string identifier of the dataset.
--   pos_nr: position number of the GL
--   gl_nr: number of the GL within the position
--   frames: number of images from the GL
--   is_empty: indicates if the GL contains cells or not
--   path: the relative path to the GL data within the directory:
+- dataset: string identifier of the dataset.
+- pos_nr: position number of the GL
+- gl_nr: number of the GL within the position
+- frames: number of images from the GL
+- is_empty: indicates if the GL contains cells or not
+- path: the relative path to the GL data within the directory:
     \`/scicore/home/nimwegen/GROUP/Moma/Unet_Training/00_deep_moma/00_raw_data\`
 
 ### 02_model_training
@@ -359,14 +359,14 @@ train_model.sh
 
 The relevant contents are:
 
--   batch_training_dispatcher.py :  Python script to dispatch training
+- batch_training_dispatcher.py :  Python script to dispatch training
     jobs to Slurm. This script generates one bash script per trained
     model. Each bash script is queued as a Slurm job and calls
     \``` batch_train_model.py` `` with a parameter file containing
     user-defined training parameters.
--   batch_train_model.py : Python script that executes the training of a
+- batch_train_model.py : Python script that executes the training of a
     model for a given Slurm job.
--   model/  : This directory contains the models which are output during
+- model/  : This directory contains the models which are output during
     training. For each run of batch_training_dispatcher.py, a new folder
     will be created in this directory, e.g.:
     model/20230509-212926_8616f16b_batch_training
@@ -410,7 +410,7 @@ model/20230509-212926_8616f16b_batch_training
 Each sub-directory of a given dataset contains further sub-directories
 for each training run with the naming indicating U-Net parameters (i.e.:
 `ndepth_2__nfilters_032__batchsize_004` ) and replicates (i.e.: `run_0`
-). 
+).
 
 ## Remark about the folder structure
 
@@ -419,8 +419,8 @@ would generate and train additional datasets and models the perform oth
 tasks than segmentation on PhC images (e.g. to classify viability of
 cells):
 
--   01_training_data/00_data_for_segmentation_models/ 
--   02_model_training/00_phase_contrast_unet_segmentation/
+- 01_training_data/00_data_for_segmentation_models/
+- 02_model_training/00_phase_contrast_unet_segmentation/
 
 This never materialized and in principle these directories could be
 removed and their contents moved to their respective parent directories.
@@ -490,8 +490,6 @@ After finishing the tutorial your branch by running:
 git branch -d model_training/tutorial_USER
 ```
 
-  
-
 NOTE: There exists and additional branch
 \`model_training/tutorial_solution\`, which contains the files and
 modifications that you should obtain \_after\_ completing this tutorial.
@@ -518,13 +516,11 @@ This will keep a history of the changes that were made.
 
 ## Generating training data for GLs that contain cells
 
-  
 IMPORTANT: This section describes the procedure for generating training
 data for GLs that contain cells. The procedure is slightly different for
 generating data for GLs that do not contain cells. It is described
 here.  
   
-
 This section describes how to generate training data for training U-Net
 models.
 
@@ -561,8 +557,6 @@ Here is the content of
 with comments for what each code section does:
 
 **generate_dataset_TEMPLATE.py**
-
- 
 
 Expand source
 
@@ -781,34 +775,34 @@ cp 000_TEMPLATES/00_DATA_GENERATION_TEMPLATE/generate_dataset_TEMPLATE.py 000_TU
 We will now run through the process of generating and curating this
 dataset using the script `generate_dataset_v000.py` .
 
-1.  Connect to Scicore using VNC as explained on
+1. Connect to Scicore using VNC as explained on
     [here](https://wiki.biozentrum.unibas.ch/display/BZRGEN01/MoMA+introductory+tutorial).
     This is needed to be able to view the TIFF images generated by the
     script.
 
-2.  Open a terminal:  
+2. Open a terminal:  
     ![](attachments/382243569/382253473.png)
 
-3.  Switch to the dataset directory inside the terminal that we created
+3. Switch to the dataset directory inside the terminal that we created
     previously:
 
     ``` syntaxhighlighter-pre
     cd /scicore/home/nimwegen/GROUP/Moma/Unet_Training/00_deep_moma/00_raw_data/000_TUTORIAL_dataset/bor__20230426_18
     ```
 
-4.  Activate the conda environment deepmoma:
+4. Activate the conda environment deepmoma:
 
     ``` syntaxhighlighter-pre
     conda activate deepmoma
     ```
 
-5.  Run the script to generate the dataset:
+5. Run the script to generate the dataset:
 
     ``` syntaxhighlighter-pre
     python generate_dataset_v000.py
     ```
 
-6.  This generates TIFF images in an output folder with same name as the
+6. This generates TIFF images in an output folder with same name as the
     script (in this case `generate_dataset_v000` ):
 
     ``` syntaxhighlighter-pre
@@ -844,17 +838,17 @@ dataset using the script `generate_dataset_v000.py` .
 
     For each GL we obtain four images (see example images below):
 
-    -   images_fluorescence.tiff: image stack containing the
+    - images_fluorescence.tiff: image stack containing the
         fluorescence channel images that were used to generate the cell
         masks.
 
-    -   images_phase_contrast.tiff: image stack containing the PhC
+    - images_phase_contrast.tiff: image stack containing the PhC
         channel images.
 
-    -   labels.tiff: images containing the cell masks (masks also called
+    - labels.tiff: images containing the cell masks (masks also called
         labels).
 
-    -   segmented_cell_growth_animation.tiff: a collage showing the
+    - segmented_cell_growth_animation.tiff: a collage showing the
         fluorescence and PhC channels with overlay of the cell masks.
         Note, that this overview indicates two frame numbers:  
         1. "frame": This is index of the frame within the TIFF stack of
@@ -868,7 +862,7 @@ dataset using the script `generate_dataset_v000.py` .
     |------------------------------------------|------------------------------------------|------------------------------------------|------------------------------------------|
     | ![](attachments/382243569/382257213.png) | ![](attachments/382243569/382257216.png) | ![](attachments/382243569/382257220.png) | ![](attachments/382243569/382257207.png) |
 
-7.  We can use the overview images and indexes in
+7. We can use the overview images and indexes in
     `segmented_cell_growth_animation.tiff`  to inspect the segmentation
     and ignore frames with incorrect segmentation. Here are examples of
     typical segmentation errors:
@@ -909,7 +903,7 @@ dataset using the script `generate_dataset_v000.py` .
     "orig. frame" (I usually did this by hand). After that copy this to
     the list of ignored frames.
 
-8.  Add the script to the Git repository, when it is finished (you can
+8. Add the script to the Git repository, when it is finished (you can
     also add it, while editing to keep track changes you make to it):
 
     ``` syntaxhighlighter-pre
@@ -919,7 +913,7 @@ dataset using the script `generate_dataset_v000.py` .
 
 ### Additional remarks
 
--   You will likely add GLs incrementally, when generating a dataset. It
+- You will likely add GLs incrementally, when generating a dataset. It
     is helpful to comment out previously added/processed GLs, so that
     they are not reprocessed every time you run the script for new GLs.
     We can do this by putting \`#\` in front of them in the definition
@@ -1007,48 +1001,48 @@ generator.generate_datasets()
 
 The differences are:
 
--   positions_and_growthlanes_and_timesteps : This is a selection of
-    empty GLs of the input-data: 
+- positions_and_growthlanes_and_timesteps : This is a selection of
+    empty GLs of the input-data:
     /scicore/home/nimwegen/GROUP/MM_Data/Bor/20230426_18/preprocessing/20230426_preprocess_positions\_\_output\_\_20230430-195820
--   EmptyImageSegmenter : This is segmenter outputs masks where all
+- EmptyImageSegmenter : This is segmenter outputs masks where all
     values are set to 0 (i.e. background)
--   PhaseContrastImageGlCenterer : This class centers the GL horizonally
+- PhaseContrastImageGlCenterer : This class centers the GL horizonally
     in the output ROI using the PhC signal (we use the PhC signal,
     because for empty GLs we do not have a FL signal).
 
 To generate a dataset using this template do:
 
-1.  Create folder \`05_TUTORIAL_ladder_chips\` in the subfolder \`
+1. Create folder \`05_TUTORIAL_ladder_chips\` in the subfolder \`
 
     03_empty_channels/\` for the new data and copy the template to the
     subfolder:
 
     ``` syntaxhighlighter-pre
-    $ cd /scicore/home/nimwegen/GROUP/Moma/Unet_Training/00_deep_moma/00_raw_data/03_empty_channels
-    $ mkdir 000_TUTORIAL_ladder_chips
-    $ cd 000_TUTORIAL_ladder_chips/
-    $ cp /scicore/home/nimwegen/GROUP/Moma/Unet_Training/00_deep_moma/00_raw_data/000_TEMPLATES/01_DATA_GENERATION_TEMPLATE_FOR_EMPTY_GLs/generate_dataset_v000__TEMPLATE.py generate_dataset_v000.py 
+    cd /scicore/home/nimwegen/GROUP/Moma/Unet_Training/00_deep_moma/00_raw_data/03_empty_channels
+    mkdir 000_TUTORIAL_ladder_chips
+    cd 000_TUTORIAL_ladder_chips/
+    cp /scicore/home/nimwegen/GROUP/Moma/Unet_Training/00_deep_moma/00_raw_data/000_TEMPLATES/01_DATA_GENERATION_TEMPLATE_FOR_EMPTY_GLs/generate_dataset_v000__TEMPLATE.py generate_dataset_v000.py 
     ```
 
-2.  Activate the Conda environment:
+2. Activate the Conda environment:
 
     ``` syntaxhighlighter-pre
-    $ conda activate deepmoma
+    conda activate deepmoma
     ```
 
-3.  Run the script to generate the training data:
+3. Run the script to generate the training data:
 
     ``` syntaxhighlighter-pre
-    $ ./generate_dataset_v000.py
+    ./generate_dataset_v000.py
     ```
 
-4.  The training data for the empty GLs is now located here:
+4. The training data for the empty GLs is now located here:
 
     ``` syntaxhighlighter-pre
     000_TUTORIAL_ladder_chips/generate_dataset_v000
     ```
 
-5.  Commit to Git after you have finished adding the new dataset:
+5. Commit to Git after you have finished adding the new dataset:
 
     ``` syntaxhighlighter-pre
     git add generate_dataset_v000.py
@@ -1060,7 +1054,7 @@ To generate a dataset using this template do:
 This section describes how to generate a training dataset that includes
 the new GLs.
 
-1.  First edit the script that generates the training dataset. It is
+1. First edit the script that generates the training dataset. It is
     located at:
 
     ``` syntaxhighlighter-pre
@@ -1100,17 +1094,17 @@ the new GLs.
     ]
     ```
 
-2.  Commit the change to the Git repository with a useful description:
+2. Commit the change to the Git repository with a useful description:
 
     ``` syntaxhighlighter-pre
-    $ git add -u generate_dataset_csv.py
-    $ git commit -m "add tutorial training dataset"
+    git add -u generate_dataset_csv.py
+    git commit -m "add tutorial training dataset"
     ```
 
     Now run the script:
 
     ``` syntaxhighlighter-pre
-    $ python generate_dataset_csv.py
+    python generate_dataset_csv.py
     ```
 
     You will get an error message, if you do not commit the change
@@ -1144,13 +1138,12 @@ the new GLs.
     ```
 
     ![](attachments/382243569/382258125.png)  
-      
 
-3.  The current production datasets contain manual changes that you can
+3. The current production datasets contain manual changes that you can
     see by running, e.g.:
 
     ``` syntaxhighlighter-pre
-    $ vimdiff dataset_20230509-205401_6e871ab0__curated.csv dataset_20230627-231111_2a26ea9d.csv
+    vimdiff dataset_20230509-205401_6e871ab0__curated.csv dataset_20230627-231111_2a26ea9d.csv
     ```
 
     ![](attachments/382243569/382258126.png)  
@@ -1163,24 +1156,24 @@ the new GLs.
     data. To do so, first create a copy:
 
     ``` syntaxhighlighter-pre
-    $ cp dataset_20230627-231111_2a26ea9d.csv dataset_20230627-231111_2a26ea9d__curated.csv
+    cp dataset_20230627-231111_2a26ea9d.csv dataset_20230627-231111_2a26ea9d__curated.csv
     ```
 
     NOTE: I appended "\_\_curated" to all datasets that were changed
     manually.  
-      
+
     Start vimdiff or another diff tool to manually copy the changes from
     the previous dataset:
 
     ``` syntaxhighlighter-pre
-    $ vimdiff dataset_20230509-205401_6e871ab0__curated.csv dataset_20230627-231111_2a26ea9d__curated.csv
+    vimdiff dataset_20230509-205401_6e871ab0__curated.csv dataset_20230627-231111_2a26ea9d__curated.csv
     ```
 
     Commit the new training dataset to Git:
 
     ``` syntaxhighlighter-pre
-    $ git add dataset_20230627-231111_2a26ea9d.csv dataset_20230627-231111_2a26ea9d__curated.csv
-    $ git commit -m "Commit new dataset with manual changes as in the previous dataset: dataset_20230509-205401_6e871ab0__curated.csv"
+    git add dataset_20230627-231111_2a26ea9d.csv dataset_20230627-231111_2a26ea9d__curated.csv
+    git commit -m "Commit new dataset with manual changes as in the previous dataset: dataset_20230509-205401_6e871ab0__curated.csv"
     ```
 
 ## Training the U-Net model
@@ -1188,13 +1181,13 @@ the new GLs.
 This section describes how to train a U-Net model using the dataset that
 we created in the previous section:
 
-1.  Change into the training directory:
+1. Change into the training directory:
 
     ``` syntaxhighlighter-pre
     cd /scicore/home/nimwegen/GROUP/Moma/Unet_Training/00_deep_moma/02_model_training/00_phase_contrast_unet_segmentation
     ```
 
-2.  Edit the training dispatch script to use the new dataset for
+2. Edit the training dispatch script to use the new dataset for
     training:
 
     ``` syntaxhighlighter-pre
@@ -1212,28 +1205,27 @@ we created in the previous section:
 
     NOTE: You can add multiple datasets to this list and training will
     run separately for each dataset.  
-      
 
-3.  Commit the changes to Git`:`
+3. Commit the changes to Git`:`
 
     ``` syntaxhighlighter-pre
     git add batch_training_dispatcher.py
     git commit -m "Train new model using the TUTORIAL dataset dataset_20230627-231111_2a26ea9d__curated.csv. This dataset is the same as previous the dataset, but adds GLs from TUTORIAL data. The settings for the U-Net model and data augmentation are the same as in previous models."
     ```
 
-4.  Activate the deepmoma Conda environment:
+4. Activate the deepmoma Conda environment:
 
     ``` syntaxhighlighter-pre
-    $ conda activate deepmoma
+    conda activate deepmoma
     ```
 
-5.  Run dispatcher script, which will start the training jobs:
+5. Run dispatcher script, which will start the training jobs:
 
     ``` syntaxhighlighter-pre
     ./batch_training_dispatcher.py
     ```
 
-6.  Check that the training jobs were correctly submitted to Slurm:
+6. Check that the training jobs were correctly submitted to Slurm:
 
     **List of Slurm training jobs**
 
@@ -1282,13 +1274,13 @@ model/20230629-180303_f4088f57_batch_training/dataset_20230627-231111_2a26ea9d__
 
 The path  to the trained models contains the following information:
 
--   20230629-180303_f4088f57_batch_training : The identifier for the
+- 20230629-180303_f4088f57_batch_training : The identifier for the
     training run. It consists of the starting date-time, the SHA value
     of the current Git commit, and the postfix '\_batch_training'.  
     NOTE: The postfix '\_batch_training' was added to distinguish
     batch-runs from individual training-runs of single models that are
     started manually (which I did previously, but do not do anymore).
--   dataset_20230627-231111_2a26ea9d\_\_curated : Name of the dataset
+- dataset_20230627-231111_2a26ea9d\_\_curated : Name of the dataset
     used for the training. When you specify multiple datasets in the
     list \`dataset_csv_config_paths\` in the previous section, you will
     have a sub-directory for each dataset.
@@ -1298,9 +1290,9 @@ can be configured using the setting `runs_per_model` in
 `batch_training_dispatcher.py` (it was set to 3 in this case). This
 created the three subdirectories:
 
--   20230629-180303_f4088f57\_\_ndepth_2\_\_nfilters_032\_\_batchsize_004\_\_run_0
--   20230629-180303_f4088f57\_\_ndepth_2\_\_nfilters_032\_\_batchsize_004\_\_run_1
--   20230629-180303_f4088f57\_\_ndepth_2\_\_nfilters_032\_\_batchsize_004\_\_run_2
+- 20230629-180303_f4088f57\_\_ndepth_2\_\_nfilters_032\_\_batchsize_004\_\_run_0
+- 20230629-180303_f4088f57\_\_ndepth_2\_\_nfilters_032\_\_batchsize_004\_\_run_1
+- 20230629-180303_f4088f57\_\_ndepth_2\_\_nfilters_032\_\_batchsize_004\_\_run_2
 
 These folders contain the results of replicate training runs, which
 differ only by the random number generator (RNG) seeds that were used to
@@ -1330,21 +1322,21 @@ The files in the directory (e.g.
 \`20230629-180303_f4088f57\_\_ndepth_2\_\_nfilters_032\_\_batchsize_004\_\_run_0\`)
 are:
 
--   run_training.sh : The bash-script to start the training. This was
+- run_training.sh : The bash-script to start the training. This was
     commited as Slurm job (i.e. using:
     \``` sbatch run_trainging.sh` `` ).
--   batch_train_model.py : The Python script which runs the training.
+- batch_train_model.py : The Python script which runs the training.
     This is called by `run_training.sh` .
--   training_parameters.json : Settings that were used by
+- training_parameters.json : Settings that were used by
     \``` batch_train_model.py` `` during the training.
--   FINISHED_TRAINING : Empty file that indicates that training has
+- FINISHED_TRAINING : Empty file that indicates that training has
     finished.
 
 The subdirectories in e.g.
 \`20230629-180303_f4088f57\_\_ndepth_2\_\_nfilters_032\_\_batchsize_004\_\_run_0\`
 are (in order of relevance):
 
--   models/ : Contains the trained models in h5 format used by Keras and
+- models/ : Contains the trained models in h5 format used by Keras and
     as ZIP file format for TensorFlow (which is used by MoMA). Models
     are stored for each training epoch, where the objective cost for the
     validation dataset improved upon previous epochs. In addition, the
@@ -1367,20 +1359,20 @@ are (in order of relevance):
 
     The model filename contains the information:
 
-    -   "keras_model" / "tensorflow_model" : The format of the model
+  - "keras_model" / "tensorflow_model" : The format of the model
         file.
-    -   "epoch-0001" : The training step of the epoch ("0001").
-    -   "val_binary_crossentropy_adapter-0.0420" : Name of the loss
+  - "epoch-0001" : The training step of the epoch ("0001").
+  - "val_binary_crossentropy_adapter-0.0420" : Name of the loss
         function ("binary_crossentropy_adapter") and its value
         ("0.0420") evaluated on the validation dataset (indicated by
         "val") at the end of the epoch.
 
--   logs/ : Contains the output that was logged during training:
+- logs/ : Contains the output that was logged during training:
 
-    -   error.log : Contains errors and warnings from the Slurm job and
+  - error.log : Contains errors and warnings from the Slurm job and
         training run.
 
-    -   output.log : Contains information (as output by Keras) on the
+  - output.log : Contains information (as output by Keras) on the
         model and the training run:
 
         ``` syntaxhighlighter-pre
@@ -1422,14 +1414,12 @@ are (in order of relevance):
         ...
         ```
 
-          
         NOTE: The last output of each training epoch contains the
         results for the validation dataset (e.g.
         "val_binary_crossentropy_adapter: 0.0420"), which is the
         information that is used in the model file name.  
-          
 
--   history/ : Contains data to evaluate the training run.
+- history/ : Contains data to evaluate the training run.
 
     ``` syntaxhighlighter-pre
     $ tree history/                                                                                                                                                                      
@@ -1446,13 +1436,13 @@ are (in order of relevance):
     ...
     ```
 
-    -   tensorboard/ : Output for evaluation with
+  - tensorboard/ : Output for evaluation with
         [Tensorboard](https://www.tensorflow.org/tensorboard).
         Tensorboard allows evaluation of the training progress in real
         time. See [here for
         instructions](https://www.tensorflow.org/tensorboard/get_started).
 
-    -   training_history/ :  Contains pickled Python dictionaries for
+  - training_history/ :  Contains pickled Python dictionaries for
         each of the trained models (stored every 10 epochs). This can be
         used to evaluate the training with Python. E.g.:
 
@@ -1477,13 +1467,13 @@ are (in order of relevance):
 
 There are two Python scripts involved in the batch-training:
 
--   batch_training_dispatcher.py : Script to dispatch the training to
+- batch_training_dispatcher.py : Script to dispatch the training to
     Slurm jobs. It allows us to train different configurations of the
     U-Net model on a set of CSV training datasets. Historically, this
     script was used to determine optimal U-Net model size (i.e. number
     of training parameters) and topology (i.e. number layers/model-depth
     and filter-sizes in each layer).
--   batch_train_model.py : Script to run the training within a Slurm
+- batch_train_model.py : Script to run the training within a Slurm
     job. This script contains settings, which are shared between all
     training runs of a batch-run. These include settings for
     loss-function, data augmentation, etc.
@@ -1513,22 +1503,22 @@ cpumemory = "16G"
 
 The settings are:
 
--   dataset_csv_config_paths : List of paths to dataset CSV files. Each
+- dataset_csv_config_paths : List of paths to dataset CSV files. Each
     model configuration and repeat will be trained for each CSV file.
--   model_output_path : The path where the models will be stored. This
+- model_output_path : The path where the models will be stored. This
     will contain one subfolder per dataset.
--   runs_per_model: Number of training repeats for each model
+- runs_per_model: Number of training repeats for each model
     configuration and dataset. Each repeat is run with a different RNG
     seed to generate different sample batches during the stochastic
     gradient descent. Training multiple models allows us to test if the
     models converge to the same loss value.
--   model_configs: List of configurations of the U-Net model (also
+- model_configs: List of configurations of the U-Net model (also
     called it depth).
-    -   n_depth : The number of layers of the U-Net model.
-    -   n_filter_base: List of values that define the filter size in the
+  - n_depth : The number of layers of the U-Net model.
+  - n_filter_base: List of values that define the filter size in the
         input and lower layers. Each entry in this list yields a
         separate model.
--   batch_size: List of the number of samples used in a batch during
+- batch_size: List of the number of samples used in a batch during
     training.
 
 During training, each combination of these settings is written to
@@ -1564,13 +1554,13 @@ models with additional data). So these should not be changed, if you
 want stay consistent with previous models. Still they may be relevant in
 the future:
 
--   This snippets sets the optimizer and learning rate:
+- This snippets sets the optimizer and learning rate:
 
     ``` syntaxhighlighter-pre
     opt = Adam(learning_rate=0.0004)
     ```
 
--   This section configures part of the data augmentation. With this
+- This section configures part of the data augmentation. With this
     setting images will be flipped randomly in horizontal and vertical
     direction:
 
@@ -1585,7 +1575,7 @@ the future:
     data_augmenter = DataAugmenter_v000(data_gen_args)
     ```
 
--   This section configures further data augmentation settings. The
+- This section configures further data augmentation settings. The
     comments in the excerpt explain what each setting does:
 
     ``` syntaxhighlighter-pre
@@ -1607,7 +1597,7 @@ the future:
                                                    ))
     ```
 
-## Attachments:
+## Attachments
 
 ![](images/icons/bullet_blue.gif)
 [image-2023-6-20_16-31-9.png](attachments/382243569/382244305.png)

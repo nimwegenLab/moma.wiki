@@ -7,11 +7,11 @@ to generated the template-config and template-image
 
 ## Purpose of preprocessing
 
--   Preprocessing registers and splits the full-frame OME-TIFF stack
+- Preprocessing registers and splits the full-frame OME-TIFF stack
     that was recorded with MicroManager into separate TIFF-stacks for
     each growthlane (GL) in the image. These GLs images are processed
     using MoMA and are referred to as GL-ROIs (ROI: region of interest).
--   The registration aligns the GLs between each frame to compensate for
+- The registration aligns the GLs between each frame to compensate for
     drift that can occur during acquisition. GL-ROIs that sit on the
     edge of the full-frame image can (partially) move outside of the
     image due to image drift. A GL-ROI that moves partially outside the
@@ -24,7 +24,7 @@ to generated the template-config and template-image
 **IMPORTANT**:
 
 When using the preprocessing, you have to comment in your `.bashrc`  the
-"`module use" and "ml MoMA" `statements that refer to the MoMA version
+"`module use" and "ml MoMA"`statements that refer to the MoMA version
 that you are using. As an example you would do ('#' comments a line in
 bash-scripts):
 
@@ -103,45 +103,45 @@ mm_dispatch_preprocessing
 
 The parameters are:
 
--   PREPROC_DIR_TPL: The output path of the preprocessing script. In
+- PREPROC_DIR_TPL: The output path of the preprocessing script. In
     this case we set it dynamically relative to the name/location of
     this script and the data. It can also be fixed. Note that the part
     `/mmpreproc_%s/` is ignored (this is for compatibility to the legacy
     preprocessing).
--   RAW_PATH: Path to the OME-TIFF stack containing the measurement.
--   FLATFIELD_PATH: Path to the flat-field image corresponding to
+- RAW_PATH: Path to the OME-TIFF stack containing the measurement.
+- FLATFIELD_PATH: Path to the flat-field image corresponding to
     RAW_PATH.
--   POS_NAMES: An array of the position names that should be
+- POS_NAMES: An array of the position names that should be
     preprocessed. The names corresponds to the position names in
     MicroManager.
--   TMIN and TMAX:
-    -   TMIN: Sets the start frame in the OME-TIFF stack. This index is
+- TMIN and TMAX:
+  - TMIN: Sets the start frame in the OME-TIFF stack. This index is
         **0-based**, so you will have to subtract 1 from the frame index
         reported by MicroManager and ImageJ. Commenting this value, sets
         it to the first frame of the OME-TIFF stack.
-    -   TMAX: Sets the end frame in the OME-TIFF stack. This index is
+  - TMAX: Sets the end frame in the OME-TIFF stack. This index is
         **0-based**, so you will have to subtract 1 from the frame index
         reported by MicroManager and ImageJ. Commenting this value, sets
         it to the last frame of the OME-TIFF stack.
-    -   NOTE: The parameters TMIN and TMAX allow to restrict the range
+  - NOTE: The parameters TMIN and TMAX allow to restrict the range
         of frames that will be processed by the preprocessing. This
         allows to e.g. ignore that frames towards the end of an
         experiment, where the image became defocused. Setting e.g.
         TMAX=10 is also helpful for faster testing of the preprocessing
         settings (i.e. the registration template, etc.).
--   ROTATION \[degrees\]: The rotation angle of the full-frame image in
+- ROTATION \[degrees\]: The rotation angle of the full-frame image in
     degrees. See the section "Configuring the GL detection template" on
     how to determine this value.
--   GL_DETECTION_TEMPLATE_PATH: Path to the template that is used for
+- GL_DETECTION_TEMPLATE_PATH: Path to the template that is used for
     detecting the GLs inside the full-frame. See the section
     "Configuring the GL detection template".
--   NORMALIZATION_CONFIG_PATH: Sets whether to perform normalization.
+- NORMALIZATION_CONFIG_PATH: Sets whether to perform normalization.
     "true": Perform normalization. "false": Do not perform
     normalization.
--   NORMALIZATION_REGION_OFFSET \[pixel\]: Sets the margin in pixels at
+- NORMALIZATION_REGION_OFFSET \[pixel\]: Sets the margin in pixels at
     both ends of the GL-ROI for the region, where the image
     normalization will be calculated.
--   INTENSITY_NORMALIZATION_RANGE_CUTOFFS: This is a pair/tuple of
+- INTENSITY_NORMALIZATION_RANGE_CUTOFFS: This is a pair/tuple of
     intensity values (ie.: (min_value, max_value)) with same units as
     the raw intensities in the input image. When detecting the
     normalization range,  peaks below/above this range will not be
@@ -151,7 +151,7 @@ The parameters are:
     non-primed GLs). These objects are very bright and break
     normalization otherwise. This parameter can be removed, when not
     needed.
--   FORCED_INTENSITY_NORMALIZATION_RANGE: This parameter overrides the
+- FORCED_INTENSITY_NORMALIZATION_RANGE: This parameter overrides the
     automatic detection of the normalization range. When used, the
     normalization range will be set to the specified
     minimum-/maximum-values for all frames. When used, no normalization
@@ -162,15 +162,15 @@ The parameters are:
     normalization range (e.g. based on the first frame) can be
     problematic, when intensities change in later frames (e.g. due to
     changes in focus or illumination).
--   IMAGE_REGISTRATION_METHOD: Sets the method for registering each
+- IMAGE_REGISTRATION_METHOD: Sets the method for registering each
     frame of the TIFF-stack to correct for drift during the acquisition.
     Valid values are '1' and '2':
-    -   '1': Each frame in the TIFF stack is registered to the first
+  - '1': Each frame in the TIFF stack is registered to the first
         frame of the TIFF stack. This is useful when registration fails
         for a few, isolated frames (e.g. because they are defocused). In
         this case the remaining frames are still registered correctly.
         This is the preferred method to use.
-    -   '2': Each frame in the TIFF stack is registered to the previous
+  - '2': Each frame in the TIFF stack is registered to the previous
         frame. This can be useful, when images gradually change over the
         series and that change is strong (e.g. because of a gradual
         defocus (though not too severe to mess up registration all
@@ -179,7 +179,7 @@ The parameters are:
         frames can become so dissimilar to the first frame that
         registration fails for method 1, but they can still be
         registered consecutively using this method.
--   FRAMES_TO_IGNORE: This specifies the indices of frames, which will
+- FRAMES_TO_IGNORE: This specifies the indices of frames, which will
     be skipped during preprocessing. The frame index is **1-based** like
     in MicroManager and ImageJ, so that the frame indices correspond to
     the ones in MicroManager or ImageJ. Skipped frames are replaced by
@@ -193,7 +193,7 @@ The parameters are:
 
 Debugging parameters:
 
--   ROI_BOUNDARY_OFFSET_AT_MOTHER_CELL: This defines a margin in pixels
+- ROI_BOUNDARY_OFFSET_AT_MOTHER_CELL: This defines a margin in pixels
     at the position of the mother cell (i.e. at the closed end of the
     GL). Increasing this value will grow the ROI in direction of the
     closed end beyond the position value defined in the template. This
@@ -257,27 +257,27 @@ such a case).
 
 Parameter explanation:
 
--   \`name\` and \`description\`: These are for documentation purposes
+- \`name\` and \`description\`: These are for documentation purposes
     for the user (they are not relevant to the functionality and can be
     left empty).
--   \`template_image_path\`: Defines the path to the template image.
+- \`template_image_path\`: Defines the path to the template image.
     This path can be relative or absolute. I suggest making this path
     relative (as shown here) and storing the template image next to the
     corresponding config-file. This way they can be copied together and
     used as is.
--   \`pixel_size_micron\`: The parameters \`horizontal_range\`,
+- \`pixel_size_micron\`: The parameters \`horizontal_range\`,
     \`gl_spacing_vertical\` and \`fist_gl_position_from_top\` are
     expected to be in microns. This value is needed by the program to
     convert into pixels positions. IMPORTANT: Leave this value at 1.0 to
     avoid unnecessary conversion between microns and pixels; so we
     define all our templates using pixel as basic unit (not microns).
--   \`gl_regions\`: Here we define regions in the template-image that
+- \`gl_regions\`: Here we define regions in the template-image that
     contain growth lanes (see screenshot below). We can define multiple
     regions (e.g. for two-sided MMs). Each entry in \`gl_regions\` must
     define its own values for \`horizontal_range\`,
     \`gl_spacing_vertical\` and \`fist_gl_position_from_top\` even if
     they are identical:
-    -   \`horizontal_range\`: We assume the GLs to be oriented
+  - \`horizontal_range\`: We assume the GLs to be oriented
         horizontally in the image (if not, image rotation needs to be
         set in preprocessing script accordingly). This range defines,
         where the GLs are located in the image (starting from the left
@@ -289,20 +289,18 @@ Parameter explanation:
         These are ignored during processing with MoMA, but it is helpful
         to see what happens at the GL exit during curation of the
         tracking result.
-    -   \`gl_spacing_vertical\`: Vertical distance between the centers
+  - \`gl_spacing_vertical\`: Vertical distance between the centers
         of two adjacent GLs in  pixel.
-    -   \`fist_gl_position_from_top\`: The position fo the first GL as
+  - \`fist_gl_position_from_top\`: The position fo the first GL as
         seen from the top of the image in pixel.
-
-  
 
 Notes regarding the creation of the template file and image:
 
--   You can use ImageJ to create the template image and read the
+- You can use ImageJ to create the template image and read the
     positions by moving the cursor to the corresponding position.
--   You can use ImageJ to quickly create template-image crop and read
+- You can use ImageJ to quickly create template-image crop and read
     the positions in pixel from that crop.
--   Each entry in gl_regions must define its own values for
+- Each entry in gl_regions must define its own values for
     horizontal_range, gl_spacing_vertical and
     fist_gl_position_from_topeven if they are identical.
 
@@ -310,20 +308,18 @@ A screenshot explaining the position parameters:
 
 ![](attachments/301745659/301746576.png)
 
-  
-
 ### Creation of template image
 
 Things to consider for creating a GL template image:
 
--   To create a template-image you can crop a region from any position
+- To create a template-image you can crop a region from any position
     of your experimental data. It should be as large as possible, but
     not be unique to the respective position (i.e. do not include any
     unique things such e.g. position-numbers).
--   Make sure that the source-image is rotated so that the GLs are
+- Make sure that the source-image is rotated so that the GLs are
     oriented horizontally in the image before making the crop. In ImageJ
     select Image -\> Transformation -\> Rotate ... to do so.
--   From my testing, all GLs in the image should ideally be completely
+- From my testing, all GLs in the image should ideally be completely
     filled with cells. This suspect that this aids the
     template-matching, because full/dark GLs will contribute less in the
     calculation of the cross-correlation value than empty/bright GLs.
@@ -344,9 +340,7 @@ Note: \* Without this parameter mmpreprocessingpy will still run and
 instead use a method of detecting GLs that does not require a template
 configuration.
 
-  
-
-## Attachments:
+## Attachments
 
 ![](images/icons/bullet_blue.gif)
 [image2022-2-11_15-53-38.png](attachments/301745659/301746576.png)

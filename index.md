@@ -1,56 +1,53 @@
 # BZRGEN01 (Group Nimwegen)
 
-  
-  
+## Available Pages
 
-## Available Pages:
-
--   [DeepMoma](DeepMoma)
-    -   [Running deepMoMA on a Scicore
+- [DeepMoma](DeepMoma)
+  - [Running deepMoMA on a Scicore
         GPU-node](Running_deepMoMA_on_a_Scicore_GPU-node)
 
     &nbsp;
 
-    -   [mmpreprocessingpy
+  - [mmpreprocessingpy
         documentation](mmpreprocessingpy_documentation)
 
     &nbsp;
 
-    -   [Change Log](Change_Log)
+  - [Change Log](Change_Log)
 
     &nbsp;
 
-    -   [DeepMoma: Ground truth segment
+  - [DeepMoma: Ground truth segment
         generation](DeepMoma_Ground_truth_segment_generation)
 
     &nbsp;
 
-    -   [MoMA batch processing tutorial](MoMA_batch_processing_tutorial)
+  - [MoMA batch processing tutorial](MoMA_batch_processing_tutorial)
 
     &nbsp;
 
-    -   [MoMA introductory tutorial](MoMA_introductory_tutorial)
+  - [MoMA introductory tutorial](MoMA_introductory_tutorial)
 
     &nbsp;
 
-    -   [MoMA usage](MoMA_usage)
+  - [MoMA usage](MoMA_usage)
 
     &nbsp;
 
-    -   [Preprocessing](Preprocessing)
+  - [Preprocessing](Preprocessing)
 
     &nbsp;
 
-    -   [Developer Documentation](Developer_Documentation)
+  - [Developer Documentation](Developer_Documentation)
 
     &nbsp;
 
-    -   [Training U-Net models](Training_U-Net_models)
+  - [Training U-Net models](Training_U-Net_models)
 
     &nbsp;
 
-    -   [MoMA configuration file](MoMA_configuration_file)
+  - [MoMA configuration file](MoMA_configuration_file)
 
     &nbsp;
 
-    -   [Test page](Test_page)
+  - [Test page](Test_page)

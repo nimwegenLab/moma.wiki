@@ -17,7 +17,7 @@ This file will be used, when the user does not specify a configuration
 file, e.g. when running:
 
 ``` bash
-$ moma -i /path/to/intput/image.tiff
+moma -i /path/to/intput/image.tiff
 ```
 
 Users can specify a specific configuration file using the option \`-p
@@ -26,7 +26,7 @@ CONFIG_FILE\`:
 **Using\`-p\` to specify a config-file.**
 
 ``` bash
-$ moma -p /path/to/other/mm.properties -i /path/to/intput/image.tiff
+moma -p /path/to/other/mm.properties -i /path/to/intput/image.tiff
 ```
 
 # Obtaining the mm.properties file used for an analysis
@@ -47,10 +47,10 @@ the experiment or similar data.
 This section explains the setting in mm.properties in detail. I
 categorize the settings conceptually in setting that affect:
 
--   graphical user interface (GUI)
--   generation of components/segmentation
--   generation and optimization of the tracking problem
--   exporting the results
+- graphical user interface (GUI)
+- generation of components/segmentation
+- generation and optimization of the tracking problem
+- exporting the results
 
 The default config file for MoMA is shown below. It lies in the
 directory \`.moma\` in home folder of the user.
@@ -104,21 +104,21 @@ GUI_OPTIMIZE_ON_ILP_CHANGE=0
 
 I categorize the settings conceptually in setting that affect:
 
--   graphical user interface (GUI)
--   generation of components/segmentation
--   generation and optimization of the tracking problem
--   exporting the results
+- graphical user interface (GUI)
+- generation of components/segmentation
+- generation and optimization of the tracking problem
+- exporting the results
 
 Explanation:
 
--   graphical user interface:
-    -   GUI_NUMBER_OF_SHOWN_TIMESTEPS \[\]
-    -   GUI_OPTIMIZE_ON_ILP_CHANGE: Controls if optimization will be
+- graphical user interface:
+  - GUI_NUMBER_OF_SHOWN_TIMESTEPS \[\]
+  - GUI_OPTIMIZE_ON_ILP_CHANGE: Controls if optimization will be
         performed on each user-modification during curation.
--   GUROBI_TIME_LIMIT: Time limit for the tracking optimization.
--   EXPORT_ASSIGNMENT_COSTS: Controls if assignment costs should be
+- GUROBI_TIME_LIMIT: Time limit for the tracking optimization.
+- EXPORT_ASSIGNMENT_COSTS: Controls if assignment costs should be
     exported. This is a developer option and should not be modified.
--   THRESHOLD_FOR_COMPONENT_SPLITTING: Sets an upper threshold for
+- THRESHOLD_FOR_COMPONENT_SPLITTING: Sets an upper threshold for
     component generation. Pixel probabilities above this threshold will
     be set to 1. Reducing this below 1 can avoid the generation of
     spurious child components and thus reduce the depth of the component
@@ -126,20 +126,20 @@ Explanation:
     cells. However, setting this value too low can create issues, when
     correct child components are not generated. A good initial value is
     \>0.99 when using this option.
--   SPINE_MEASUREMENT_POSITION_AVERAGING_MINIMUM_WINDOWSIZE: Minimum
+- SPINE_MEASUREMENT_POSITION_AVERAGING_MINIMUM_WINDOWSIZE: Minimum
     windows size for the window averaging the medial line positions in
     the calculation of the spine-length measurement.
--   SPINE_MEASUREMENT_POSITION_AVERAGING_MAXIMUM_WINDOWSIZE: Maximum
+- SPINE_MEASUREMENT_POSITION_AVERAGING_MAXIMUM_WINDOWSIZE: Maximum
     windows size for the window averaging the medial line positions in
     the calculation of the spine-length measurement.
--   SPINE_MEASUREMENT_MEDIALLINE_OFFSET_FROM_CONTOUR_ENDS: Minimal
+- SPINE_MEASUREMENT_MEDIALLINE_OFFSET_FROM_CONTOUR_ENDS: Minimal
     distance between the end of the medial line and the cell contour at
     either end of the cell.
--   THRESHOLD_FOR_COMPONENT_GENERATION \[0.5; **DO NOT CHANGE**\]: The
+- THRESHOLD_FOR_COMPONENT_GENERATION \[0.5; **DO NOT CHANGE**\]: The
     threshold that is used to generate components.  This value should
     not be changed from the default of .5, because it affects the
     measured cell-area/-size.
--   MAXIMUM_DOWNWARD_MOVEMENT: **(added in version v0.9.3)** This
+- MAXIMUM_DOWNWARD_MOVEMENT: **(added in version v0.9.3)** This
     parameter sets by how many pixel a cell is allowed to move
     downwards. Assignments with a position difference larger than this
     (between source and target) will not be considered. The unit pixels.
