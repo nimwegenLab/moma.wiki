@@ -1,12 +1,3 @@
-1. [Group Nimwegen](index.html)
-2. [DeepMoma](DeepMoma_262638017.html)
-
-Group Nimwegen : MoMA introductory tutorial
-
-Created by
-
-Michael Mell, last modified on Jul 06, 2023
-
 ## Table of contents
 
 - [Prerequisites](#prerequisites)
@@ -101,7 +92,7 @@ Now start a TurboVNC server session for your user:
 
 Output should look like:
 
-![](attachments/314948158/314960439.png)
+![VNC output](attachments/314948158/314960439.png)
 
 Note down the display number (in this case '3'). You use it to connect
 to this VNC instance.
@@ -129,19 +120,19 @@ ssh -L 59<DISPLAY>:127.0.0.1:59<DISPLAY> YOUR_USER@worker-nimwegen.scicore.uniba
 Here \<DISPLAY\> needs to be replaced for '03' for the session that we
 started above. So in this case:
 
-![](attachments/314948158/318275148.png)
+![VNC display](attachments/314948158/318275148.png)
 
 You need to install a VNC client like TurboVNC on your PC to connect to
 the VNC session. With TurboVNC you would connect to the session above
 like so:
 
-![](attachments/314948158/314960457.png)
+![VNC connection](attachments/314948158/314960457.png)
 
 After entering your password you have access to the VNC session. To
 launch a minimalistic windows manager, run a command `icewm` in the
 terminal:
 
-![](attachments/314948158/314960464.png)
+![VNC desktop](attachments/314948158/314960464.png)
 
 ## Preprocessing
 
@@ -177,14 +168,14 @@ inside the full frame image. We start by creating a template image ...
 1. Open a terminal and start MicroManager:
 
     ``` syntaxhighlighter-pre
-    mm_1.4
+    $ mm_1.4
     ```
 
     **Important:** To use use the command mm_1.4 you will need to load
     the ImTools module:
 
     ``` syntaxhighlighter-pre
-    ml ImTools
+    $ ml ImTools
     ```
 
 2. Open the OME-TIFF stack in MicroManager as virtual stack (click on
@@ -192,7 +183,7 @@ inside the full frame image. We start by creating a template image ...
 
     | Step 1: Select to open image as virtual stack. | Step 2: Select image folder and open dataset. | Step 3: View with opened image stack. Use the slider of in the phase contrast histogram (top) to adjust image saturation for better channel visibility. |
     |------------------------------------------------|-----------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------|
-    | ![](attachments/314948158/314950704.png)       | ![](attachments/314948158/314950710.png)      | ![](attachments/314948158/314950785.png)                                                                                                                |
+    | ![step 1 image](attachments/314948158/314950704.png)       | ![step 2 image](attachments/314948158/314950710.png)      | ![step 3 image](attachments/314948158/314950785.png)                                                                                                                |
 
 3. Use the sliders **p** and **t** under the image to select a position
     and time steps, which contains 3 adjacent, suitable GLs. We will use
@@ -206,7 +197,7 @@ inside the full frame image. We start by creating a template image ...
 
     | Step 1: Zoom into image for better using either '+' key or the magnifying glass of the ImageJ. | Step 2: Open the duplicate dialog (*Ctrl+Shift+D*) and enter channel 1 (the PhC channel) and the frame of interest (in this case 54) | Step 3: Save the duplicated image to the template folder. |
     |------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------|
-    | ![](attachments/314948158/314950854.png)                                                       | ![](attachments/314948158/314950869.png) ![](attachments/314948158/314950875.png)                                                    | ![](attachments/314948158/314950902.png)                  |
+    | ![step 1 image](attachments/314948158/314950854.png)                                                       | ![step 2 image 1](attachments/314948158/314950869.png) ![step 2 image 2](attachments/314948158/314950875.png)                                                    | ![step 3 image](attachments/314948158/314950902.png)                  |                                                   | ![step 3 image](attachments/314948158/314950902.png)                  |
 
 4. Rotate the duplicated frame (referred to from here on as **template
     source**) in ***counter clockwise direction (i.e. negative
@@ -220,7 +211,7 @@ inside the full frame image. We start by creating a template image ...
 
     | Step 1: Open the image rotation dialog.  | Step 2: Enable *Preview* and select *Bicubic interpolation*. Rotate the image in *negative* direction so that the main channel of the mother machine is in vertical direction. You can adjust the number of *Grid Lines* to aid you in aligning the main channel. The rotation angle must be precise to within 0.1 degrees (in the example it is -90.0). Press 'OK', when done. | Step 3: Activate the rectangular selection tool in the ImageJ window and drag a rectangle selection on the rotated image, to select the region for the template image. | Step 4: Hit *Ctrl+Shift+X* to crop the image to the selected region and save it. *Do not overwrite the template source image*. It is still needed for measuring the distance between GLs (see below). |
     |------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-    | ![](attachments/314948158/314951085.png) | ![](attachments/314948158/314951089.png)                                                                                                                                                                                                                                                                                                                                        | ![](attachments/314948158/314953081.png)                                                                                                                               | ![](attachments/314948158/314953086.png) ![](attachments/314948158/314953090.png) ![](attachments/314948158/314953099.png)                                                                            |
+    | ![step 1 image](attachments/314948158/314951085.png) | ![step 2 image](attachments/314948158/314951089.png)                                                                                                                                                                                                                                                                                                                                        | ![step 3 image](attachments/314948158/314953081.png)                                                                                                                               | ![step 4 image 1](attachments/314948158/314953086.png) ![step 4 image 2](attachments/314948158/314953090.png) ![step 4 image 3](attachments/314948158/314953099.png)                                                                            |
 
 ### Generating the template configuration
 
@@ -273,21 +264,21 @@ To generate a template configuration file follow these steps:
 
     | Step: Paste the empty configuration from above to start work on the template configuration. |
     |---------------------------------------------------------------------------------------------|
-    | ![](attachments/314948158/314953612.png)                                                    |
+    | ![template config](attachments/314948158/314953612.png)                                                    |
 
 2. Add the path to the template image from above in the field
     **template_image_path**:
 
     | Step: Add the path to the template image. |
     |-------------------------------------------|
-    | ![](attachments/314948158/314953614.png)  |
+    | ![template config 2](attachments/314948158/314953614.png)  |
 
 3. Measure the distance between GLs in the **template source image**
     and enter it into the template configuration:
 
     | Step 1: Open the template source image and activate the line selection tool in the ImageJ window. | Step 2: Draw a line selection from the first to the last GL in the image. | Step 3: Refine start and endpoints of the line so that they are centered on their respective GL. This requires switching in the ImageJ window between the Zoom tool  (zoom in: left mouse-click; zoom out: right mouse-click) and the line selection tool for adjustments (hover over an end-point and drag it with the left mouse-button). | Step 4: Measure the line length *in pixels* by hitting *Ctrl+Shift+M* (in this case it is 1920.3). | Step 5: Calculate average space between the GLs by dividing the previous value by the number of spaces between GLs spanned by the line. Enter the value into the field *gl_spacing_vertical* for both *gl_regions*. In this case: 1920.3/18=106.683 (keep 3 decimals for sufficient precision) |
     |---------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-    | ![](attachments/314948158/314953700.png)                                                          | ![](attachments/314948158/314953715.png)                                  | start point: ![](attachments/314948158/314953723.png) ![](attachments/314948158/314953724.png) end point: ![](attachments/314948158/314953738.png) ![](attachments/314948158/314953740.png)                                                                                                                                                 | ![](attachments/314948158/314953754.png)                                                           | ![](attachments/314948158/314953764.png)                                                                                                                                                                                                                                                       |
+    | ![step 1 image](attachments/314948158/314953700.png)                                                          | ![step 2 image](attachments/314948158/314953715.png)                                  | start point: ![step 3 image 1](attachments/314948158/314953723.png) ![step 3 image 2](attachments/314948158/314953724.png) end point: ![step 3 image 3](attachments/314948158/314953738.png) ![step 3 image 4](attachments/314948158/314953740.png)                                                                                                                                                 | ![step 4 image](attachments/314948158/314953754.png)                                                           | ![step 5 image](attachments/314948158/314953764.png)                                                                                                                                                                                                                                                       |
 
 4. Measure the values of *first_gl_position_from_top* and
     *horizontal_range* for the left *gl_region* and add them to the
@@ -302,13 +293,13 @@ To generate a template configuration file follow these steps:
 
     | Step 1: Measure y-position for *first_gl_position_from_top* by locating the cursor at the center of the top-left GL. Here the value is: 49 | Step 2: Measure first/start x-position for *horizontal_range* by locating the cursor at the left end GL, leaving a \~20 pixel margin. Here the value is: 32 | Step 3: Measure last/end x-position for *horizontal_range* by locating the cursor at the right end GL outside the hallow. Here the value is: 618 | Step 4: Enter the values into the config file. |
     |--------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------|
-    | ![](attachments/314948158/314953843.png)                                                                                                   | ![](attachments/314948158/314953871.png)                                                                                                                    | ![](attachments/314948158/314953879.png)                                                                                                         | ![](attachments/314948158/314953885.png)       |
+    | ![step 1 image](attachments/314948158/314953843.png)                                                                                                   | ![step 2 image](attachments/314948158/314953871.png)                                                                                                                    | ![step 3 image](attachments/314948158/314953879.png)                                                                                                         | ![step 4 image](attachments/314948158/314953885.png)       |
 
 5. Repeat the previous steps for the second/right *gl_region*:
 
     | Step 1: Measure x-position for *first_gl_position_from_top* by locating the cursor at the center of the top-left GL. Here the value is: 49 | Step 2: Measure first/start x-position for *horizontal_range* by locating the cursor at the left end GL outside the hallow. Here the value is: 882 | Step 3: Measure last/end x-position for *horizontal_range* by locating the cursor at the right end GL, leaving a \~20pixel margin. Here the value is: 1435 | Step 4: Enter the values into the config file. |
     |--------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------|
-    | ![](attachments/314948158/314953899.png)                                                                                                   | ![](attachments/314948158/314953900.png)                                                                                                           | ![](attachments/314948158/314953901.png)                                                                                                                   | ![](attachments/314948158/314955756.png)       |
+    | ![step 1 image](attachments/314948158/314953899.png)                                                                                                   | ![step 2 image](attachments/314948158/314953900.png)                                                                                                           | ![step 3 image](attachments/314948158/314953901.png)                                                                                                                   | ![step 4 image](attachments/314948158/314955756.png)       |
 
 6. Set the orientation of the GL exits for both *gl_regions* in
     *gl_exit_orientation*. In the left region the GLs open towards the
@@ -318,7 +309,7 @@ To generate a template configuration file follow these steps:
 
     | Step 1: Enter values for *gl_exit_orientation*. |
     |-------------------------------------------------|
-    | ![](attachments/314948158/314955780.png)        |
+    | ![template config 3](attachments/314948158/314955780.png)        |
 
 ## Configuring the preprocessing bash script
 
@@ -410,7 +401,7 @@ mm_dispatch_preprocessing
 ```
 
 The parameters that were changed/added above are (an explanation of all
-parameters can be found [here](Preprocessing_301745659.html)):
+parameters can be found [here](https://wiki.biozentrum.unibas.ch/display/BZRGEN01/Preprocessing)):
 
 - PREPROC_DIR_TPL: Path to the output folder where the preprocessed
     data will be stored.  
@@ -428,7 +419,7 @@ parameters can be found [here](Preprocessing_301745659.html)):
 - POS_NAMES: This array defines that names of the positions in the
     OME-TIFF stack that will be processed. The name of a position can be
     obtained from MicroManager:  
-    ![](attachments/314948158/314956434.png)
+    ![pos names image](attachments/314948158/314956434.png)
 
 - TMAX: Setting this value to 5 preprocesses only the first 5 frames
     of the experiment. This is useful for testing the preprocessing
@@ -446,7 +437,7 @@ parameters can be found [here](Preprocessing_301745659.html)):
     instead of the -90.0 that we determined before.
 
 For an explanation of the remaining parameters please see
-[here](Preprocessing_301745659.html).
+[here](https://wiki.biozentrum.unibas.ch/display/BZRGEN01/Preprocessing).
 
 ### Running the preprocessing
 
@@ -459,13 +450,13 @@ module use /scicore/home/nimwegen/GROUP/Moma/MM_Analysis/preprocessing_20211105_
 
 **Note:** You have to uncomment the corresponding MoMA module while
 using the preprocessing and readd it afterwards as explained
-[here](Preprocessing_301745659.html).
+[here](https://wiki.biozentrum.unibas.ch/display/BZRGEN01/Preprocessing).
 
 Open a terminal window and navigate to the location of the bash script.
 If you created a new file from scratch you will have to first make it
 executable using the command `chmod`. Then launch it:
 
-![](attachments/314948158/314956553.png)
+![preprocessing terminal image](attachments/314948158/314956553.png)
 
 You can monitor the progress of the preprocessing of each position by
 running:
@@ -476,7 +467,7 @@ watch -n1 'squeue -u $USER'
 
 Which gives output like this:
 
-![](attachments/314948158/314956564.png)
+![cue terminal image](attachments/314948158/314956564.png)
 
 ### Overview of the preprocessed data
 
@@ -491,7 +482,7 @@ This is a screenshot of that folder:
 
 | Overview of the preprocessing output     |
 |------------------------------------------|
-| ![](attachments/314948158/314959321.png) |
+| ![preprocess folder image](attachments/314948158/314959321.png) |
 
 The index images **\*\_GL_index_initial.tif** and
 **\*\_GL_index_final.tif** indicate the GL ROIs that were detected and
@@ -500,7 +491,7 @@ frames of the processed frame range:
 
 | Screenshot of initial GL ROI index image showing first frame with overlays. | Screenshot of final GL ROI index image showing last frame with overlays. |
 |-----------------------------------------------------------------------------|--------------------------------------------------------------------------|
-| ![](attachments/314948158/314960219.png)                                    | ![](attachments/314948158/314960220.png)                                 |
+| ![initial roi image](attachments/314948158/314960219.png)                                    | ![final roi image](attachments/314948158/314960220.png)                                 |
 
 **Important:** GL ROIs are only stored if they lie inside the full frame
 image for all time steps. GL ROIs that (partially) move outside of the
@@ -512,7 +503,7 @@ separate GL subfolders:
 
 | Content of the Pos0 folder.              |
 |------------------------------------------|
-| ![](attachments/314948158/314959327.png) |
+| ![pos0 data image](attachments/314948158/314959327.png) |
 
 Each GL folder contains three files:
 
@@ -610,7 +601,7 @@ same terminal:
 
 It should look like this:
 
-![](attachments/314948158/314960623.png)
+![gpu node image](attachments/314948158/314960623.png)
 
 #### Disconnecting
 
@@ -864,7 +855,7 @@ automatically deactivated assignments outlined in red:
 |------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------|
 | ![](attachments/314948158/385680118.png)                                           | ![](attachments/314948158/385680120.png)                                            |
 
-**Exporting results**
+#### Exporting results
 
 You can export your results by pressing the Export button. This exports
 a CSV file containing the cell-lineage information and measurements of
@@ -883,410 +874,3 @@ can also directly provide this path with the command-line argument
 ``` syntaxhighlighter-pre
 moma -i /path/to/input/image.tiff -i /path/to/output/directory
 ```
-
-## Attachments
-
-![](images/icons/bullet_blue.gif)
-[moma_usage.mp4](attachments/314948158/314948640.mp4) (video/mp4)  
-![](images/icons/bullet_blue.gif)
-[image2022-4-26_15-0-46.png](attachments/314948158/314950704.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-4-26_15-1-20.png](attachments/314948158/314950710.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-4-26_15-12-47.png](attachments/314948158/314950785.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-4-26_15-26-46.png](attachments/314948158/314950853.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-4-26_15-27-19.png](attachments/314948158/314950854.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-4-26_15-30-4.png](attachments/314948158/314950869.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-4-26_15-30-48.png](attachments/314948158/314950873.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-4-26_15-31-1.png](attachments/314948158/314950875.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-4-26_15-36-22.png](attachments/314948158/314950902.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-4-26_16-4-3.png](attachments/314948158/314951085.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-4-26_16-4-48.png](attachments/314948158/314951089.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-4-27_10-6-34.png](attachments/314948158/314953081.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-4-27_10-9-8.png](attachments/314948158/314953086.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-4-27_10-10-32.png](attachments/314948158/314953090.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-4-27_10-10-56.png](attachments/314948158/314953093.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-4-27_10-13-43.png](attachments/314948158/314953099.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-4-27_10-28-32.png](attachments/314948158/314953140.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-4-27_10-29-29.png](attachments/314948158/314953184.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-4-27_11-57-9.png](attachments/314948158/314953576.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-4-27_12-2-32.png](attachments/314948158/314953588.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-4-27_12-8-11.png](attachments/314948158/314953612.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-4-27_12-8-36.png](attachments/314948158/314953614.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-4-27_12-18-3.png](attachments/314948158/314953700.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-4-27_12-19-35.png](attachments/314948158/314953715.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-4-27_12-20-32.png](attachments/314948158/314953723.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-4-27_12-20-55.png](attachments/314948158/314953724.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-4-27_12-21-26.png](attachments/314948158/314953738.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-4-27_12-21-44.png](attachments/314948158/314953740.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-4-27_12-27-14.png](attachments/314948158/314953754.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-4-27_12-35-55.png](attachments/314948158/314953764.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-4-27_12-53-40.png](attachments/314948158/314953843.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-4-27_13-0-0.png](attachments/314948158/314953871.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-4-27_13-5-15.png](attachments/314948158/314953879.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-4-27_13-8-35.png](attachments/314948158/314953885.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-4-27_13-12-50.png](attachments/314948158/314953899.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-4-27_13-13-24.png](attachments/314948158/314953900.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-4-27_13-13-58.png](attachments/314948158/314953901.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-4-27_13-18-46.png](attachments/314948158/314953906.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-4-28_10-9-49.png](attachments/314948158/314955756.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-4-28_10-16-17.png](attachments/314948158/314955780.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-4-28_14-16-49.png](attachments/314948158/314956434.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-4-28_14-55-22.png](attachments/314948158/314956553.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-4-28_14-57-1.png](attachments/314948158/314956562.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-4-28_14-58-15.png](attachments/314948158/314956564.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-4-30_14-35-55.png](attachments/314948158/314959321.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-4-30_14-42-7.png](attachments/314948158/314959324.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-4-30_14-46-39.png](attachments/314948158/314959327.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-4-30_14-48-23.png](attachments/314948158/314959328.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-5-2_10-49-56.png](attachments/314948158/314960214.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-5-2_10-50-23.png](attachments/314948158/314960217.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-5-2_10-50-46.png](attachments/314948158/314960219.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-5-2_10-51-6.png](attachments/314948158/314960220.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-5-2_10-53-7.png](attachments/314948158/314960222.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-5-2_10-56-9.png](attachments/314948158/314960228.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-5-2_10-56-29.png](attachments/314948158/314960229.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-5-2_10-58-32.png](attachments/314948158/314960236.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-5-2_10-58-55.png](attachments/314948158/314960239.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-5-2_11-0-19.png](attachments/314948158/314960247.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-5-2_11-1-22.png](attachments/314948158/314960254.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-5-2_11-7-28.png](attachments/314948158/314960269.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-5-2_11-24-29.png](attachments/314948158/314960304.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-5-2_11-27-6.png](attachments/314948158/314960307.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-5-2_11-31-56.png](attachments/314948158/314960321.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-5-2_11-36-22.png](attachments/314948158/314960331.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-5-2_11-42-38.png](attachments/314948158/314960345.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-5-2_11-43-3.png](attachments/314948158/314960350.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-5-2_12-14-52.png](attachments/314948158/314960439.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-5-2_12-24-49.png](attachments/314948158/314960457.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-5-2_12-27-15.png](attachments/314948158/314960460.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-5-2_12-28-50.png](attachments/314948158/314960464.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-5-2_13-41-50.png](attachments/314948158/314960623.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-5-2_16-1-45.png](attachments/314948158/314961419.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-5-2_16-5-51.png](attachments/314948158/314961429.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-5-2_16-6-0.png](attachments/314948158/314961430.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-5-2_16-6-8.png](attachments/314948158/314961431.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-5-2_16-6-20.png](attachments/314948158/314961432.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-5-2_16-6-39.png](attachments/314948158/314961433.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-5-2_16-11-45.png](attachments/314948158/314961446.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-5-2_16-22-10.png](attachments/314948158/314961486.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-5-2_16-29-31.png](attachments/314948158/314961526.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-5-2_16-31-31.png](attachments/314948158/314961531.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-5-2_16-31-46.png](attachments/314948158/314961532.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-5-2_16-32-13.png](attachments/314948158/314961534.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-5-2_16-32-22.png](attachments/314948158/314961535.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-5-2_16-32-36.png](attachments/314948158/314961536.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-5-2_16-40-54.png](attachments/314948158/314961565.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-5-2_16-41-26.png](attachments/314948158/314961569.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-5-2_16-41-55.png](attachments/314948158/314961570.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-5-2_16-42-14.png](attachments/314948158/314961572.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-5-2_16-47-5.png](attachments/314948158/314961589.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-5-2_16-47-50.png](attachments/314948158/314961591.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-5-2_16-58-53.png](attachments/314948158/314961615.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-5-2_16-59-24.png](attachments/314948158/314961617.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-5-2_17-11-57.png](attachments/314948158/314961663.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-5-2_17-12-25.png](attachments/314948158/314961671.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-5-2_17-13-1.png](attachments/314948158/314961672.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-5-2_17-23-0.png](attachments/314948158/314961696.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-5-2_17-28-14.png](attachments/314948158/314961709.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-5-2_17-30-7.png](attachments/314948158/314961711.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-5-2_17-31-48.png](attachments/314948158/314961712.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-5-2_17-33-26.png](attachments/314948158/314961713.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-5-10_13-17-14.png](attachments/314948158/318254757.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-5-10_13-18-10.png](attachments/314948158/318254763.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-5-10_13-18-22.png](attachments/314948158/318254765.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-5-10_13-20-53.png](attachments/314948158/318254774.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-5-10_13-27-30.png](attachments/314948158/318254792.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-5-20_10-32-23.png](attachments/314948158/318275148.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[global.png](attachments/314948158/323182901.png) (image/png)  
-![](images/icons/bullet_blue.gif)
-[image-2023-7-5_17-5-21.png](attachments/314948158/384441080.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image-2023-7-5_17-5-54.png](attachments/314948158/384441083.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image-2023-7-5_17-6-54.png](attachments/314948158/384441085.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image-2023-7-5_17-7-14.png](attachments/314948158/384441086.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image-2023-7-5_17-7-48.png](attachments/314948158/384441088.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image-2023-7-5_17-24-41.png](attachments/314948158/384441106.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image-2023-7-5_17-25-13.png](attachments/314948158/384441107.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image-2023-7-5_17-26-34.png](attachments/314948158/384441109.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image-2023-7-5_17-27-34.png](attachments/314948158/384441112.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image-2023-7-5_17-39-21.png](attachments/314948158/384441121.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image-2023-7-5_17-39-33.png](attachments/314948158/384441122.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image-2023-7-5_17-40-2.png](attachments/314948158/384441123.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image-2023-7-5_17-49-38.png](attachments/314948158/384441133.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image-2023-7-5_17-53-39.png](attachments/314948158/384441145.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image-2023-7-5_17-54-0.png](attachments/314948158/384441146.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image-2023-7-5_17-54-51.png](attachments/314948158/384441148.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image-2023-7-5_17-59-33.png](attachments/314948158/384441158.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image-2023-7-5_18-0-20.png](attachments/314948158/384441160.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image-2023-7-5_18-1-21.png](attachments/314948158/384441162.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image-2023-7-6_13-37-48.png](attachments/314948158/385680075.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image-2023-7-6_13-38-5.png](attachments/314948158/385680076.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image-2023-7-6_13-45-20.png](attachments/314948158/385680096.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image-2023-7-6_13-45-34.png](attachments/314948158/385680098.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image-2023-7-6_13-53-50.png](attachments/314948158/385680118.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image-2023-7-6_13-54-3.png](attachments/314948158/385680120.png)
-(image/png)  
-
-Document generated by Confluence on Jul 10, 2023 16:48
-
-[Atlassian](https://www.atlassian.com/)
