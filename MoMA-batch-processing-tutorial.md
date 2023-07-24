@@ -1,6 +1,4 @@
-# MoMA batch processing tutorial
-
-# How to set up batch-processing version of MoMA in \`.bashrc\` on Scicore
+## How to set up batch-processing version of MoMA in \`.bashrc\` on Scicore
 
 To use the batch-processing code on Scicore you need to add the
 corresponding module to .bashrc in your home-folder. E.g. by running:
@@ -16,7 +14,7 @@ statement that you used previously for MoMA:
 |:------------------------------------------------------------------------------------|
 | `module use /scicore/home/nimwegen/GROUP/Moma/MM_Analysis/batch_processing_testing` |
 
-# Usage
+## Usage
 
 To run batch-processing you must first connect with a GPU node using the
 commands `moma_gpu_session_start`  and `moma_gpu_session_connect`  (see
@@ -199,7 +197,7 @@ Additional notes:
     #      }
     ```
 
-# About log-file output
+## About log-file output
 
 When a log file is specified using the option \`-l LOG, --log LOG\`,
 then all information is logged this file.
@@ -217,7 +215,7 @@ structure would look like this, once track, curate and export were run:
 Each of the log files is created when this run-type was performed for
 the first time.
 
-# Restarting a batch-analysis from scratch
+## Restarting a batch-analysis from scratch
 
 These steps are somewhat dangerous, because you can accidentally delete
 files, if you make a mistake, so: ***Please double-check your actions
@@ -254,33 +252,3 @@ correct (and please **TRIPLE CHECK** this!) by running:
 ``` bash
 find . -type d -name ANALYSIS_NAME -prune -exec rm -rf {} \;
 ```
-
-## Attachments
-
-![](images/icons/bullet_blue.gif)
-[image2022-10-19_12-18-27.png](attachments/344762852/344762896.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-10-19_12-19-24.png](attachments/344762852/344762899.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-10-19_12-52-5.png](attachments/344762852/344762930.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-10-19_13-21-48.png](attachments/344762852/344763490.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-10-19_13-22-12.png](attachments/344762852/344763492.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2023-1-12_17-22-28.png](attachments/344762852/355657199.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2023-1-12_17-23-20.png](attachments/344762852/355657203.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2023-1-12_17-25-44.png](attachments/344762852/355657209.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2023-1-12_17-26-47.png](attachments/344762852/355657210.png)
-(image/png)  
