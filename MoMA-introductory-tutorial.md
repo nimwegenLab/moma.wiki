@@ -7,54 +7,32 @@ Created by
 
 Michael Mell, last modified on Jul 06, 2023
 
-##
+## Table of contents
 
-- [](#MoMAintroductorytutorial-)
-- [Prerequisites](#MoMAintroductorytutorial-Prerequisites)
-- [Introduction](#MoMAintroductorytutorial-Introduction)
-  - [Location of tutorial files on
-        Scicore](#MoMAintroductorytutorial-LocationoftutorialfilesonScicore)
-- [Accessing the node worker-nimwegen with a VNC
-    client](#MoMAintroductorytutorial-Accessingthenodeworker-nimwegenwithaVNCclient)
-- [Preprocessing](#MoMAintroductorytutorial-Preprocessing)
-  - [Generating the template
-        image](#MoMAintroductorytutorial-Generatingthetemplateimage)
-  - [Generating the template
-        configuration](#MoMAintroductorytutorial-Generatingthetemplateconfiguration)
-- [Configuring the preprocessing bash
-    script](#MoMAintroductorytutorial-Configuringthepreprocessingbashscript)
-  - [Running the
-        preprocessing](#MoMAintroductorytutorial-Runningthepreprocessing)
-- [](#MoMAintroductorytutorial-.1)
-  - [Overview of the preprocessed
-        data](#MoMAintroductorytutorial-Overviewofthepreprocesseddata)
-- [Processing in MoMA](#MoMAintroductorytutorial-ProcessinginMoMA)
-  - [Setting up MoMA on
-        SciCORE](#MoMAintroductorytutorial-SettingupMoMAonSciCORE)
-  - [Starting a session on a GPU
-        node](#MoMAintroductorytutorial-StartingasessiononaGPUnode)
-    - [Connecting](#MoMAintroductorytutorial-Connecting)
-    - [Disconnecting](#MoMAintroductorytutorial-Disconnecting)
-  - [Tracking and curating a growth lane with
-        MoMA](#MoMAintroductorytutorial-TrackingandcuratingagrowthlanewithMoMA)
-    - [Opening a GL and running first
-            optimization](#MoMAintroductorytutorial-OpeningaGLandrunningfirstoptimization)
-    - [Basic GUI
-            interaction](#MoMAintroductorytutorial-BasicGUIinteraction)
-    - [Selecting/forcing assignments to correct assignment
-            errors](#MoMAintroductorytutorial-Selecting/forcingassignmentstocorrectassignmenterrors)
-    - [Selecting/forcing
-            components](#MoMAintroductorytutorial-Selecting/forcingcomponents)
-    - [Ignoring
-            components](#MoMAintroductorytutorial-Ignoringcomponents)
-    - [Selecting and modifying multiple assignments and components
-            (version 0.9 and
-            above)](#MoMAintroductorytutorial-Selectingandmodifyingmultipleassignmentsandcomponents(version0.9andabove))
-    - [Using deferred optimization to reduce curation
-            time](#MoMAintroductorytutorial-Usingdeferredoptimizationtoreducecurationtime)
-    - [Filtering assignments using the fluorescence intensity
-            (version 0.9 and
-            above)](#MoMAintroductorytutorial-Filteringassignmentsusingthefluorescenceintensity(version0.9andabove))
+- [Prerequisites](#prerequisites)
+- [Introduction](#introduction)
+  - [Location of tutorial files on Scicore](#location-of-tutorial-files-on-scicore)
+- [Accessing the node worker-nimwegen with a VNC client](#accessing-the-node-worker-nimwegen-with-a-vnc-client)
+- [Preprocessing](#preprocessing)
+  - [Generating the template image](#generating-the-template-image)
+  - [Generating the template configuration](#generating-the-template-configuration)
+- [Configuring the preprocessing bash script](#configuring-the-preprocessing-bash-script)
+  - [Running the preprocessing](#running-the-preprocessing)
+  - [Overview of the preprocessed data](#overview-of-the-preprocessed-data)
+- [Processing in MoMA](#processing-in-moma)
+  - [Setting up MoMA on SciCORE](#setting-up-moma-on-scicore)
+  - [Starting a session on a GPU node](#starting-a-session-on-a-gpu-node)
+    - [Connecting](#connecting)
+    - [Disconnecting](#disconnecting)
+  - [Tracking and curating a growth lane with MoMA](#tracking-and-curating-a-growth-lane-with-moma)
+    - [Opening a GL and running first optimization](#opening-a-gl-and-running-first-optimization)
+    - [Basic GUI interaction](#basic-gui-interaction)
+    - [Selecting/forcing assignments to correct assignment errors](#selectingforcing-assignments-to-correct-assignment-errors)
+    - [Selecting/forcing components](#selectingforcing-components)
+    - [Ignoring components](#ignoring-components)
+    - [Selecting and modifying multiple assignments and components (version 0.9 and above)](#selecting-and-modifying-multiple-assignments-and-components-version-09-and-above)
+    - [Using deferred optimization to reduce curation time](#using-deferred-optimization-to-reduce-curation-time)
+    - [Filtering assignments using the fluorescence intensity (version 0.9 and above)](#filtering-assignments-using-the-fluorescence-intensity-version-09-and-above)
 
 ## Prerequisites
 
