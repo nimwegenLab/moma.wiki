@@ -1,56 +1,31 @@
-1. [Group Nimwegen](index.html)
-2. [DeepMoma](DeepMoma_262638017.html)
+## Table of contents
 
-Group Nimwegen : Training U-Net models
+- [Introduction](#introduction)
+- [How to set up the training environment](#how-to-set-up-the-training-environment)
+  - [Install Conda package manager](#install-conda-package-manager)
+  - [Setup the deepmoma conda environment](#setup-the-deepmoma-conda-environment)
+- [Project structure](#project-structure)
+  - [Detailed directory explanation](#detailed-directory-explanation)
+    - [00_raw_data](#00_raw_data)
+    - [01_training_data](#01_training_data)
+    - [02_model_training](#02_model_training)
+  - [Remark about the folder structure](#remark-about-the-folder-structure)
+- [Step-by-step tutorial for generating data and training a new model](#step-by-step-tutorial-for-generating-data-and-training-a-new-model)
+  - [Using Git to track data generation and model training](#using-git-to-track-data-generation-and-model-training)
+  - [Starting a new Git branch for training](#starting-a-new-git-branch-for-training)
+    - [Instructions for following this tutorial](#instructions-for-following-this-tutorial)
+    - [Instructions for training a new model](#instructions-for-training-a-new-model)
+  - [Generating training data for GLs that contain cells](#generating-training-data-for-gls-that-contain-cells)
+    - [Additional remarks](#additional-remarks)
+  - [Generating training data for empty GLs](#generating-training-data-for-empty-gls)
+  - [Generating the training dataset](#generating-the-training-dataset)
+  - [Training the U-Net model](#training-the-u-net-model)
+- [Description of training data output](#description-of-training-data-output)
+- [Configuring the model training](#configuring-the-model-training)
+  - [Configuration in batch_training_dispatcher.py](#configuration-in-batch_training_dispatcherpy)
+  - [Configuration in batch_train_model.py](#configuration-in-batch_train_modelpy)
 
-Created by
-
-Michael Mell, last modified on Jul 04, 2023
-
-- [Introduction](#TrainingUNetmodels-Introduction)
-- [How to set up the training
-    environment](#TrainingUNetmodels-Howtosetupthetrainingenvironment)
-  - [Install Conda package
-        manager](#TrainingUNetmodels-InstallCondapackagemanager)
-  - [Setup the deepmoma conda
-        environment](#TrainingUNetmodels-Setupthedeepmomacondaenvironment)
-- [Project structure](#TrainingUNetmodels-Projectstructure)
-  - [Detailed directory
-        explanation](#TrainingUNetmodels-Detaileddirectoryexplanation)
-    - [00_raw_data](#TrainingUNetmodels-00_raw_data)
-    - [01_training_data](#TrainingUNetmodels-01_training_data)
-    - [02_model_training](#TrainingUNetmodels-02_model_training)
-  - [Remark about the folder
-        structure](#TrainingUNetmodels-Remarkaboutthefolderstructure)
-- [Step-by-step tutorial for generating data and training a new
-    model](#TrainingUNetmodels-Step-by-steptutorialforgeneratingdataandtraininganewmodel)
-  - [Using Git to track data generation and model
-        training](#TrainingUNetmodels-UsingGittotrackdatagenerationandmodeltraining)
-  - [Starting a new Git branch for
-        training](#TrainingUNetmodels-StartinganewGitbranchfortraining)
-    - [Instructions for following this
-            tutorial](#TrainingUNetmodels-Instructionsforfollowingthistutorial)
-    - [Instructions for training a new
-            model](#TrainingUNetmodels-Instructionsfortraininganewmodel)
-  - [Generating training data for GLs that contain
-        cells](#TrainingUNetmodels-GeneratingtrainingdataforGLsthatcontaincells)
-    - [Additional remarks](#TrainingUNetmodels-Additionalremarks)
-  - [Generating training data for empty
-        GLs](#TrainingUNetmodels-GeneratingtrainingdataforemptyGLs)
-  - [Generating the training
-        dataset](#TrainingUNetmodels-Generatingthetrainingdataset)
-  - [Training the U-Net
-        model](#TrainingUNetmodels-TrainingtheU-Netmodel)
-- [Description of training data
-    output](#TrainingUNetmodels-Descriptionoftrainingdataoutput)
-- [Configuring the model
-    training](#TrainingUNetmodels-Configuringthemodeltraining)
-  - [Configuration in
-        batch_training_dispatcher.py](#TrainingUNetmodels-Configurationinbatch_training_dispatcher.py)
-  - [Configuration in
-        batch_train_model.py](#TrainingUNetmodels-Configurationinbatch_train_model.py)
-
-# Introduction
+## Introduction
 
 This document explains how to generate training data and use this data
 to train new instances of the U-Net model used by MoMA.
@@ -67,12 +42,12 @@ adapt the U-Net model to new appearances of cell and growth lane, which
 result from e.g. antibiotic treatment and changes in the mother machine
 design.
 
-# How to set up the training environment
+## How to set up the training environment
 
 This project is written in Python and uses the Conda package management
 tool for handling dependencies.
 
-## Install Conda package manager
+### Install Conda package manager
 
 The Conda is not available on Scicore as a Lmod module. You therefore
 need to install it by following these steps:
@@ -143,7 +118,7 @@ conda config --set auto_activate_base false
 after the installation (as explained at the end of the Condas
 installation process). However, I have not tested this.
 
-## Setup the deepmoma conda environment
+### Setup the deepmoma conda environment
 
 After installing the Conda package manager, you can install the deepmoma
 Conda environment, which we will use for generating training data and
@@ -173,7 +148,7 @@ training:
     conda env list
     ```
 
-# Project structure
+## Project structure
 
 The project directory for doing model training is located here on
 Scicore:
@@ -220,9 +195,9 @@ and performing training:
     performance of trained models, etc. They are not immediately
     relevant in the context of training U-Net.
 
-## Detailed directory explanation
+### Detailed directory explanation
 
-### 00_raw_data
+#### **00_raw_data**
 
 The folder `00_raw_data` contains sub-directories for different types of
 training data (e.g. different treatment with different antibiotics,
@@ -279,7 +254,7 @@ The files \``` generate_dataset_normalized_v000.py` `` and
 \``` generate_dataset_normalized_v001.py` `` are the Python scripts that
 generated the corresponding folder with the training data.
 
-### 01_training_data
+#### **01_training_data**
 
 This directory contains definitions of training datasets, which are
 stored as CSV files inside the subfolder
@@ -334,7 +309,7 @@ The CSV file contains the following columns:
 - path: the relative path to the GL data within the directory:
     \`/scicore/home/nimwegen/GROUP/Moma/Unet_Training/00_deep_moma/00_raw_data\`
 
-### 02_model_training
+#### **02_model_training**
 
 This directory contains the scripts, which are used for training models
 and their output data and models:
@@ -412,7 +387,7 @@ for each training run with the naming indicating U-Net parameters (i.e.:
 `ndepth_2__nfilters_032__batchsize_004` ) and replicates (i.e.: `run_0`
 ).
 
-## Remark about the folder structure
+### Remark about the folder structure
 
 I created the following directory structure, because I expected that I
 would generate and train additional datasets and models the perform oth
@@ -427,9 +402,9 @@ removed and their contents moved to their respective parent directories.
 I did not move the data, because it would significantly affect the Git
 history and might make it difficult to trace back changes.
 
-# Step-by-step tutorial for generating data and training a new model
+## Step-by-step tutorial for generating data and training a new model
 
-## Using Git to track data generation and model training
+### Using Git to track data generation and model training
 
 The project folder is tracked using a Git repository located in the
 directory:
@@ -464,13 +439,13 @@ means that, if one of the script gives you an error message that the Git
 repository is dirty, you will first have to commit your changes, before
 running it.
 
-## Starting a new Git branch for training
+### Starting a new Git branch for training
 
 It is beneficial to make the code modifications for the new training
 data and model training on a separate branch, because this groups all
 the changes that went into the model on a separate branch.
 
-### Instructions for following this tutorial
+#### Instructions for following this tutorial
 
 For this tutorial you can start from the pre-existing branch
 \`model_training/tutorial\`. To do this,
@@ -494,7 +469,7 @@ NOTE: There exists and additional branch
 \`model_training/tutorial_solution\`, which contains the files and
 modifications that you should obtain \_after\_ completing this tutorial.
 
-### Instructions for training a new model
+#### Instructions for training a new model
 
 To actually train a new model (not just for the tutorial) you start from
 the branch \`model_training/main\`:
@@ -514,7 +489,7 @@ git merge --no-ff model_training/DESCRIPTION_OF_CHANGES
 
 This will keep a history of the changes that were made.
 
-## Generating training data for GLs that contain cells
+### Generating training data for GLs that contain cells
 
 IMPORTANT: This section describes the procedure for generating training
 data for GLs that contain cells. The procedure is slightly different for
@@ -911,7 +886,7 @@ dataset using the script `generate_dataset_v000.py` .
     git commit -m "Add TUTORIAL training dataset."
     ```
 
-### Additional remarks
+#### Additional remarks
 
 - You will likely add GLs incrementally, when generating a dataset. It
     is helpful to comment out previously added/processed GLs, so that
@@ -940,7 +915,7 @@ dataset using the script `generate_dataset_v000.py` .
     final time to ensure that the data on disk is in "sync" with the
     final state of the script.
 
-## Generating training data for empty GLs
+### Generating training data for empty GLs
 
 The training data also contains a (smaller) number empty GLs for each
 Mother machine/channel design. These train the model to correctly
@@ -1049,7 +1024,7 @@ To generate a dataset using this template do:
     git commit -m "Add empty GLs of ladder chip to training data."
     ```
 
-## Generating the training dataset
+### Generating the training dataset
 
 This section describes how to generate a training dataset that includes
 the new GLs.
@@ -1176,7 +1151,7 @@ the new GLs.
     git commit -m "Commit new dataset with manual changes as in the previous dataset: dataset_20230509-205401_6e871ab0__curated.csv"
     ```
 
-## Training the U-Net model
+### Training the U-Net model
 
 This section describes how to train a U-Net model using the dataset that
 we created in the previous section:
@@ -1237,7 +1212,7 @@ we created in the previous section:
     45178335  pascal              20230629-173418_0474micuby52  PENDING   0:00        1-00:00:00  1day      (None)
     ```
 
-# Description of training data output
+## Description of training data output
 
 Running the model training as described in the previous section produces
 the following folder structure inside the directory \`model\`:
@@ -1446,7 +1421,7 @@ are (in order of relevance):
         each of the trained models (stored every 10 epochs). This can be
         used to evaluate the training with Python. E.g.:
 
-        ``` syntaxhighlighter-pre
+```syntaxhighlighter-pre
         >>> import numpy as np
         >>> r=np.load('training_history-epoch-0200.pkl', allow_pickle=True)                                                                                                                                                                                                                       
         >>> type(r)
@@ -1455,15 +1430,11 @@ are (in order of relevance):
         dict_keys(['val_loss', 'val_binary_crossentropy_adapter', 'val_pixelwise_weighted_binary_crossentropy', 'val_dice_coef', 'val_dice_loss', 'loss', 'binary_crossentropy_adapter', 'pixelwise_weighted_binary_crossentropy', 'dice_coef', 'dice_loss', 'lr'])
         >>> len(r['val_binary_crossentropy_adapter'])
         200  # The validation loss for all 200 epochs
-        ```
+```
 
-        Note: The data in e.g. training_history-epoch-0010.pkl  is a
-        subset (up to epoch 10) of the data in
-        training_history-epoch-0200.pkl  (containing all 200 epochs). So
-        after training is finished it is sufficient to only evaluate
-        training_history-epoch-0200.pkl .
+Note: The data in e.g. training_history-epoch-0010.pkl  is a subset (up to epoch 10) of the data in training_history-epoch-0200.pkl (containing all 200 epochs). So after training is finished it is sufficient to only evaluate training_history-epoch-0200.pkl .
 
-# Configuring the model training
+## Configuring the model training
 
 There are two Python scripts involved in the batch-training:
 
@@ -1478,7 +1449,7 @@ There are two Python scripts involved in the batch-training:
     training runs of a batch-run. These include settings for
     loss-function, data augmentation, etc.
 
-## Configuration in **batch_training_dispatcher.py**
+### Configuration in **batch_training_dispatcher.py**
 
 These are the settings in \`batch_training_dispatcher.py\`:
 
@@ -1545,7 +1516,7 @@ from the step-by-step guide:
 }
 ```
 
-## Configuration in **batch_train_model.py**
+### Configuration in **batch_train_model.py**
 
 This section briefly explain the relevant parts in the script
 batch_train_model.py. I did not change these settings anymore after
@@ -1596,76 +1567,3 @@ the future:
                                                       max_intensity_rescale_range_2=0.6    # sets the maximum value of the range of the rescaling factor in method 2. It sets the range for shifting the maximum and minimum intensity. 
                                                    ))
     ```
-
-## Attachments
-
-![](images/icons/bullet_blue.gif)
-[image-2023-6-20_16-31-9.png](attachments/382243569/382244305.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image-2023-6-20_16-41-14.png](attachments/382243569/382244330.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image-2023-6-20_16-48-41.png](attachments/382243569/382244354.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image-2023-6-20_17-30-44.png](attachments/382243569/382244430.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image-2023-6-20_17-34-26.png](attachments/382243569/382244439.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image-2023-6-25_22-34-46.png](attachments/382243569/382253473.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image-2023-6-27_14-17-9.png](attachments/382243569/382257207.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image-2023-6-27_14-19-16.png](attachments/382243569/382257213.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image-2023-6-27_14-20-16.png](attachments/382243569/382257215.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image-2023-6-27_14-20-31.png](attachments/382243569/382257216.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image-2023-6-27_14-21-4.png](attachments/382243569/382257220.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image-2023-6-27_16-33-16.png](attachments/382243569/382257857.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image-2023-6-27_16-34-47.png](attachments/382243569/382257865.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image-2023-6-27_16-35-59.png](attachments/382243569/382257871.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image-2023-6-27_16-37-33.png](attachments/382243569/382257877.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image-2023-6-27_16-38-45.png](attachments/382243569/382257879.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image-2023-6-27_16-40-25.png](attachments/382243569/382257886.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image-2023-6-27_16-40-43.png](attachments/382243569/382257887.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image-2023-6-27_16-40-57.png](attachments/382243569/382257889.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image-2023-6-27_23-42-50.png](attachments/382243569/382258124.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image-2023-6-27_23-45-20.png](attachments/382243569/382258125.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image-2023-6-27_23-50-7.png](attachments/382243569/382258126.png)
-(image/png)  
-
-Document generated by Confluence on Jul 10, 2023 16:48
-
-[Atlassian](https://www.atlassian.com/)

@@ -29,8 +29,7 @@
 
 This tutorial assumes:
 
-1. You have configured MoMA and corresponding mm.properties file in
-    your home directory.
+1. You have configured MoMA and corresponding mm.properties file in your home directory.
 
 ## Introduction
 
