@@ -58,7 +58,7 @@ need to install it by following these steps:
     [https://docs.conda.io/en/latest/miniconda.html](https://docs.conda.io/en/latest/miniconda.html))
     and start the install process:
 
-    ``` syntaxhighlighter-pre
+    ``` bash
     # download installer
     wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh
     # make installer exectuable
@@ -69,7 +69,7 @@ need to install it by following these steps:
 
 3. Select the default install path:
 
-    ``` syntaxhighlighter-pre
+    ``` bash
     ~/miniconda3
     ```
 
@@ -80,11 +80,9 @@ need to install it by following these steps:
         indicates the Conda base environment.
 
     2. Open `~/.bashrc` and confirm that the following lines were
-        added:
+        added after the Miniconda3 installation:
 
-        **Miniconda3 initialization in .bashrc**
-
-        ``` syntaxhighlighter-pre
+        ``` bash
         # >>> conda initialize >>>
         # !! Contents within this block are managed by 'conda init' !!
         __conda_setup="$('/scicore/home/nimwegen/micuby52/miniconda3/bin/conda' 'shell.bash' 'hook' 2> /dev/null)"
@@ -103,7 +101,7 @@ need to install it by following these steps:
 
     3. Check that you can list the Conda environments:
 
-        ``` syntaxhighlighter-pre
+        ``` bash
         conda env list
         ```
 
@@ -111,7 +109,7 @@ Note:
 There exists the option to not activate the Conda 'base' environment by
 default, in case you do not want this. This can be done by running
 
-``` syntaxhighlighter-pre
+``` bash
 conda config --set auto_activate_base false
 ```
 
@@ -126,14 +124,14 @@ training:
 
 1. The project directory for doing model training is located here:
 
-    ``` syntaxhighlighter-pre
+    ``` bash
     /scicore/home/nimwegen/GROUP/Moma/Unet_Training/00_deep_moma
     ```
 
 2. Open a new terminal on Scicore and install the Conda environment
     `deepmoma` :
 
-    ``` syntaxhighlighter-pre
+    ``` bash
     cd /scicore/home/nimwegen/GROUP/Moma/Unet_Training/00_deep_moma/install
     ./conda_setup.sh
     ```
@@ -144,7 +142,7 @@ training:
 3. Check that the deepmoma environment is listed in the existing
     environments:
 
-    ``` syntaxhighlighter-pre
+    ``` bash
     conda env list
     ```
 
@@ -153,13 +151,13 @@ training:
 The project directory for doing model training is located here on
 Scicore:
 
-``` syntaxhighlighter-pre
+``` bash
 /scicore/home/nimwegen/GROUP/Moma/Unet_Training/00_deep_moma
 ```
 
 The folder structure of the U-Net training project looks like this:
 
-``` syntaxhighlighter-pre
+``` bash
 $ tree -F -L 1 00_deep_moma
 00_deep_moma
 ├── 00_raw_data/
@@ -203,7 +201,7 @@ The folder `00_raw_data` contains sub-directories for different types of
 training data (e.g. different treatment with different antibiotics,
 different Mother machine design, etc.):
 
-``` syntaxhighlighter-pre
+``` bash
 $ lsdoc 00_raw_data/
 
 00_tilted_not_overlapping/
@@ -219,13 +217,11 @@ $ lsdoc 00_raw_data/
 ```
 
 Each of the sub-directories contains a set of GLs that were copied with
-a Python script (see below) from experimental data located in
-\`/scicore/home/nimwegen/GROUP/MM_Data\`
+a Python script from experimental data located in
+\`/scicore/home/nimwegen/GROUP/MM_Data\` (see below an example of antibiotics training dataset with subfolders for Gentamicin
+and Ciprofloxacin):
 
-**Example of antibiotics training dataset with subfolders for Gentamicin
-and Ciprofloxacin**
-
-``` syntaxhighlighter-pre
+``` bash
 $ tree -L 2 00_raw_data/07_with_reservoir_antibiotics
 00_raw_data/07_with_reservoir_antibiotics
 ├── 00_gentamicin
@@ -241,7 +237,7 @@ different versions of the training dataset along with the corresponding
 version of the Python script that was used to generate the training
 data:
 
-``` syntaxhighlighter-pre
+``` bash
 $ lsdoc 00_raw_data/09_ladder_chip_design/bor__20230426_18/
 
 generate_dataset_normalized_v000/
@@ -260,7 +256,7 @@ This directory contains definitions of training datasets, which are
 stored as CSV files inside the subfolder
 `00_data_for_segmentation_models`:
 
-``` syntaxhighlighter-pre
+``` bash
 $ lsdoc 01_training_data/00_data_for_segmentation_models/
 
 ...
@@ -288,7 +284,7 @@ dataset_20230509-205401_6e871ab0__curated.csv
 
 Each of these CSV files defines a set of GLs that belong to the dataset:
 
-``` syntaxhighlighter-pre
+``` bash
 $ cat 01_training_data/00_data_for_segmentation_models/dataset_20230509-174435_a9613ae5.csv | head -n10
 type;dataset;pos_nr;gl_nr;frames;is_empty;path
 training;00_tilted_not_overlapping/00_gwendolin_20170512_MM_recA_recN_lexA_high_8channels_design;1;16;114;False;00_tilted_not_overlapping/00_gwendolin_20170512_MM_recA_recN_lexA_high_8channels_design/updated_dataset_normalized__20210712-151323_18ce4a73/Pos1_GL16
@@ -314,7 +310,7 @@ The CSV file contains the following columns:
 This directory contains the scripts, which are used for training models
 and their output data and models:
 
-``` syntaxhighlighter-pre
+``` bash
 $ lsdoc 02_model_training/00_phase_contrast_unet_segmentation/
 
 batch_evaluate_model.py
@@ -351,7 +347,7 @@ model/20230509-212926_8616f16b_batch_training) will contain the batch
 training script that was used for the training and a sub-directory for
 each dataset:
 
-``` syntaxhighlighter-pre
+``` bash
 $ tree -L 3 model/20230509-212926_8616f16b_batch_training
 model/20230509-212926_8616f16b_batch_training
 ├── batch_training_dispatcher.py
@@ -409,13 +405,13 @@ history and might make it difficult to trace back changes.
 The project folder is tracked using a Git repository located in the
 directory:
 
-``` syntaxhighlighter-pre
+``` bash
 /scicore/home/nimwegen/GROUP/Moma/Unet_Training/00_deep_moma/.git
 ```
 
 It tracks both the Python module \`deep_moma\` located in
 
-``` syntaxhighlighter-pre
+``` bash
 00_deep_moma/deepmoma
 ```
 
@@ -424,7 +420,7 @@ and scripts that are used to generate training data and to train models.
 The main branch that tracks changes to the code for generating data and
 training is:
 
-``` syntaxhighlighter-pre
+``` bash
 model_training/main
 ```
 
@@ -453,7 +449,7 @@ For this tutorial you can start from the pre-existing branch
 check out the branch and create a copy of it. Replace USER with your
 user name:
 
-``` syntaxhighlighter-pre
+``` bash
 git checkout model_training/tutorial
 git branch model_training/tutorial_USER
 git checkout model_training/tutorial_USER
@@ -461,7 +457,7 @@ git checkout model_training/tutorial_USER
 
 After finishing the tutorial your branch by running:
 
-``` syntaxhighlighter-pre
+``` bash
 git branch -d model_training/tutorial_USER
 ```
 
@@ -474,7 +470,7 @@ modifications that you should obtain \_after\_ completing this tutorial.
 To actually train a new model (not just for the tutorial) you start from
 the branch \`model_training/main\`:
 
-``` syntaxhighlighter-pre
+``` bash
 git checkout model_training/main
 git branch model_training/DESCRIPTION_OF_CHANGES
 git checkout model_training/DESCRIPTION_OF_CHANGES
@@ -482,7 +478,7 @@ git checkout model_training/DESCRIPTION_OF_CHANGES
 
 You can merge the changes after finishing the training:
 
-``` syntaxhighlighter-pre
+``` bash
 git checkout model_training/main 
 git merge --no-ff model_training/DESCRIPTION_OF_CHANGES
 ```
@@ -514,7 +510,7 @@ masks).
 We start from the following directory, which contains a template for
 generating training data:
 
-``` syntaxhighlighter-pre
+``` bash
 $ tree  000_TEMPLATES/
 000_TEMPLATES/
 └── 00_DATA_GENERATION_TEMPLATE
@@ -531,11 +527,11 @@ Here is the content of
 `00_raw_data/000_TEMPLATES/00_DATA_GENERATION_TEMPLATE/generate_dataset_TEMPLATE.py`
 with comments for what each code section does:
 
-**generate_dataset_TEMPLATE.py**
+<details>
 
-Expand source
+<summary> generate_dataset_TEMPLATE.py (expand source) </summary>
 
-``` syntaxhighlighter-pre
+``` py
 #!/usr/bin/env python
 
 # %%
@@ -730,18 +726,20 @@ generator = DatasetGenerator(dataset_configs,
 generator.generate_datasets()  
 ```
 
+</details>
+
 To start generating a dataset for this tutorial, we copy the template
 folder to 000_TUTORIAL_dataset/bor\_\_20230426_18/ .
 
 For simplicity we switch into the directory `00_raw_data:`
 
-``` syntaxhighlighter-pre
+``` bash
 cd /scicore/home/nimwegen/GROUP/Moma/Unet_Training/00_deep_moma/00_raw_data
 ```
 
 Copy and rename the contents of the template folder:
 
-``` syntaxhighlighter-pre
+``` bash
 mkdir -p 000_TUTORIAL_dataset/bor__20230426_18
 
 cp 000_TEMPLATES/00_DATA_GENERATION_TEMPLATE/generate_dataset_TEMPLATE.py 000_TUTORIAL_dataset/bor__20230426_18/generate_dataset_v000.py
@@ -755,32 +753,33 @@ dataset using the script `generate_dataset_v000.py` .
     This is needed to be able to view the TIFF images generated by the
     script.
 
-2. Open a terminal:  
-    ![](attachments/382243569/382253473.png)
+2. Open a terminal:
+
+    <img src="attachments/382243569/382253473.png" width="450">
 
 3. Switch to the dataset directory inside the terminal that we created
     previously:
 
-    ``` syntaxhighlighter-pre
+    ``` bash
     cd /scicore/home/nimwegen/GROUP/Moma/Unet_Training/00_deep_moma/00_raw_data/000_TUTORIAL_dataset/bor__20230426_18
     ```
 
 4. Activate the conda environment deepmoma:
 
-    ``` syntaxhighlighter-pre
+    ``` bash
     conda activate deepmoma
     ```
 
 5. Run the script to generate the dataset:
 
-    ``` syntaxhighlighter-pre
+    ``` bash
     python generate_dataset_v000.py
     ```
 
 6. This generates TIFF images in an output folder with same name as the
     script (in this case `generate_dataset_v000` ):
 
-    ``` syntaxhighlighter-pre
+    ``` bash
     $ tree -L 4 bor__20230426_18
     ├── generate_dataset_v000
     │   ├── 1-Pos000_GL22
@@ -835,23 +834,22 @@ dataset using the script `generate_dataset_v000.py` .
 
     | images_fluorescence.tiff                 | images_phase_contrast.tiff               | labels.tiff                              | segmented_cell_growth_animation.tiff     |
     |------------------------------------------|------------------------------------------|------------------------------------------|------------------------------------------|
-    | ![](attachments/382243569/382257213.png) | ![](attachments/382243569/382257216.png) | ![](attachments/382243569/382257220.png) | ![](attachments/382243569/382257207.png) |
+    | <img src="attachments/382243569/382257213.png" height="400"> | <img src="attachments/382243569/382257216.png" height="400"> | <img src="attachments/382243569/382257220.png" height="400"> | <img src="attachments/382243569/382257207.png" height="400"> |
 
 7. We can use the overview images and indexes in
     `segmented_cell_growth_animation.tiff`  to inspect the segmentation
     and ignore frames with incorrect segmentation. Here are examples of
-    typical segmentation errors:
-
-    | Examples of segmentation errors found in file: 000_TUTORIAL_dataset/bor\_\_20230426_18/generate_dataset_v000/1-Pos000_GL3/segmented_cell_growth_animation.tiff |                                                  |                                                |                                          |                                                                                                                            |
-    |----------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------|------------------------------------------------|------------------------------------------|----------------------------------------------------------------------------------------------------------------------------|
-    | Error: 2nd and 3rd cell from bottom are not split                                                                                                              | Error: 2nd cell from bottom is incorrectly split | Error: 2nd and 3rd cell from bottom are merged | Error: second cell from bottom is split  | Errors in consecutive frames 349 to 357: The cells above the mother cell are merged.                                       |
-    | ![](attachments/382243569/382257857.png)                                                                                                                       | ![](attachments/382243569/382257865.png)         | ![](attachments/382243569/382257877.png)       | ![](attachments/382243569/382257879.png) | ![](attachments/382243569/382257886.png) ![](attachments/382243569/382257887.png) ![](attachments/382243569/382257889.png) |
+    typical segmentation errors (found in file: 000_TUTORIAL_dataset/bor\_\_20230426_18/generate_dataset_v000/1-Pos000_GL3/segmented_cell_growth_animation.tiff):
+    
+    | Error: 2nd and 3rd cell from bottom are not split                                                                                                              | Error: 2nd cell from bottom is incorrectly split | Error: 2nd and 3rd cell from bottom are merged | Error: 2nd cell from bottom is split  | Errors in consecutive frames 349 to 357: the cells above the mother cell are merged.                                       |
+    |------------------------------------------|------------------------------------------|------------------------------------------|------------------------------------------|------------------------------------------|
+    | <img src="attachments/382243569/382257857.png" height="400">                                                                                                                       | <img src="attachments/382243569/382257865.png" height="400">         | <img src="attachments/382243569/382257877.png" height="400">       | <img src="attachments/382243569/382257879.png" height="400">  | <img src="attachments/382243569/382257886.png" height="400"> <img src="attachments/382243569/382257887.png" height="400"> <img src="attachments/382243569/382257889.png" height="400"> |
 
     The template script file \``` generate_dataset_v000.py` `` contains
     the following code section, which specifies frames that should be
     ignored (it is commented by default):
 
-    ``` syntaxhighlighter-pre
+    ``` py
     timesteps_to_ignore = {
         '1-Pos000': {
             3: [33, 61, 65, 105, 201, 225, 257, 293, 309, (345, 357, 1), 421, 425, 429, 433, 437],
@@ -881,7 +879,7 @@ dataset using the script `generate_dataset_v000.py` .
 8. Add the script to the Git repository, when it is finished (you can
     also add it, while editing to keep track changes you make to it):
 
-    ``` syntaxhighlighter-pre
+    ``` bash
     git add bor__20230426_18/generate_dataset_v000.py
     git commit -m "Add TUTORIAL training dataset."
     ```
@@ -894,7 +892,7 @@ dataset using the script `generate_dataset_v000.py` .
     We can do this by putting \`#\` in front of them in the definition
     of the dictionary \`positions_and_growthlanes_and_timesteps\`. E.g.:
 
-    ``` syntaxhighlighter-pre
+    ``` py
     positions_and_growthlanes_and_timesteps = {
      #   '1-Pos000': {
      #       3: [(1, 440, 4), ],
@@ -928,14 +926,14 @@ here we describe more briefly the difference.
 A template file for creating training data from empty GLs is located
 here:
 
-``` syntaxhighlighter-pre
+``` bash
 /scicore/home/nimwegen/GROUP/Moma/Unet_Training/00_deep_moma/00_raw_data/000_TEMPLATES/01_DATA_GENERATION_TEMPLATE_FOR_EMPTY_GLs/generate_dataset_v000__TEMPLATE.py
 ```
 
 The relevant difference between this template file and the template file
 for GLs with cells (of the previous section) are shown here:
 
-``` syntaxhighlighter-pre
+``` bash
 from deep_moma.segmentation_methods import EmptyImageSegmenter, PhaseContrastImageGlCenterer
 
 [ELIDED CODE]
@@ -992,7 +990,7 @@ To generate a dataset using this template do:
     03_empty_channels/\` for the new data and copy the template to the
     subfolder:
 
-    ``` syntaxhighlighter-pre
+    ``` bash
     cd /scicore/home/nimwegen/GROUP/Moma/Unet_Training/00_deep_moma/00_raw_data/03_empty_channels
     mkdir 000_TUTORIAL_ladder_chips
     cd 000_TUTORIAL_ladder_chips/
@@ -1001,25 +999,25 @@ To generate a dataset using this template do:
 
 2. Activate the Conda environment:
 
-    ``` syntaxhighlighter-pre
+    ``` bash
     conda activate deepmoma
     ```
 
 3. Run the script to generate the training data:
 
-    ``` syntaxhighlighter-pre
+    ``` bash
     ./generate_dataset_v000.py
     ```
 
 4. The training data for the empty GLs is now located here:
 
-    ``` syntaxhighlighter-pre
+    ``` bash
     000_TUTORIAL_ladder_chips/generate_dataset_v000
     ```
 
 5. Commit to Git after you have finished adding the new dataset:
 
-    ``` syntaxhighlighter-pre
+    ``` bash
     git add generate_dataset_v000.py
     git commit -m "Add empty GLs of ladder chip to training data."
     ```
@@ -1032,15 +1030,13 @@ the new GLs.
 1. First edit the script that generates the training dataset. It is
     located at:
 
-    ``` syntaxhighlighter-pre
+    ``` bash
     01_training_data/00_data_for_segmentation_models/generate_dataset_csv.py
     ```
 
-    Add the new data  to the list of datasets. Note that there  E.g.:
+    Add the new data  to the list of datasets. Note that there  E.g. (generate_dataset_v000.py):
 
-    **generate_dataset_v000.py**
-
-    ``` syntaxhighlighter-pre
+    ``` bash
     datasets_with_full_gl = [ 
         f"00_tilted_not_overlapping/00_gwendolin_20170512_MM_recA_recN_lexA_high_8channels_design/{dataset_folder_name1}",
         f"00_tilted_not_overlapping/01_dany_20190515_hi1_med1_med2_rpmB_glu_gly_7_chr_rpmB_curated/{dataset_folder_name1}",
@@ -1071,21 +1067,21 @@ the new GLs.
 
 2. Commit the change to the Git repository with a useful description:
 
-    ``` syntaxhighlighter-pre
+    ``` bash
     git add -u generate_dataset_csv.py
     git commit -m "add tutorial training dataset"
     ```
 
     Now run the script:
 
-    ``` syntaxhighlighter-pre
+    ``` bash
     python generate_dataset_csv.py
     ```
 
     You will get an error message, if you do not commit the change
     before running:
 
-    ``` syntaxhighlighter-pre
+    ``` bash
     $ python generate_dataset_csv.py
     RNG SEED: 101234
     ERROR: Repository is dirty. Commit first. Aborting.
@@ -1098,7 +1094,7 @@ the new GLs.
     the current Git commit, which links the dataset to the Git commit
     (here: \`2a26ea9d\`):
 
-    ``` syntaxhighlighter-pre
+    ``` bash
     dataset_20230627-231111_2a26ea9d.csv
     ```
 
@@ -1108,7 +1104,7 @@ the new GLs.
     NOTE: This example does not include the data/paths of the empty GLs,
     because I added this part to the documentation afterwards.
 
-    ``` syntaxhighlighter-pre
+    ``` bash
     vimdiff dataset_20230509-205401_6e871ab0.csv dataset_20230627-231111_2a26ea9d.csv
     ```
 
@@ -1117,7 +1113,7 @@ the new GLs.
 3. The current production datasets contain manual changes that you can
     see by running, e.g.:
 
-    ``` syntaxhighlighter-pre
+    ``` bash
     vimdiff dataset_20230509-205401_6e871ab0__curated.csv dataset_20230627-231111_2a26ea9d.csv
     ```
 
@@ -1130,7 +1126,7 @@ the new GLs.
     that is identical on the previous production dataset plus the new
     data. To do so, first create a copy:
 
-    ``` syntaxhighlighter-pre
+    ``` bash
     cp dataset_20230627-231111_2a26ea9d.csv dataset_20230627-231111_2a26ea9d__curated.csv
     ```
 
@@ -1140,13 +1136,13 @@ the new GLs.
     Start vimdiff or another diff tool to manually copy the changes from
     the previous dataset:
 
-    ``` syntaxhighlighter-pre
+    ``` bash
     vimdiff dataset_20230509-205401_6e871ab0__curated.csv dataset_20230627-231111_2a26ea9d__curated.csv
     ```
 
     Commit the new training dataset to Git:
 
-    ``` syntaxhighlighter-pre
+    ``` bash
     git add dataset_20230627-231111_2a26ea9d.csv dataset_20230627-231111_2a26ea9d__curated.csv
     git commit -m "Commit new dataset with manual changes as in the previous dataset: dataset_20230509-205401_6e871ab0__curated.csv"
     ```
@@ -1158,21 +1154,21 @@ we created in the previous section:
 
 1. Change into the training directory:
 
-    ``` syntaxhighlighter-pre
+    ``` bash
     cd /scicore/home/nimwegen/GROUP/Moma/Unet_Training/00_deep_moma/02_model_training/00_phase_contrast_unet_segmentation
     ```
 
 2. Edit the training dispatch script to use the new dataset for
     training:
 
-    ``` syntaxhighlighter-pre
+    ``` bash
     vim batch_training_dispatcher.py
     ```
 
     Add dataset path as the only entry in the list
     \`dataset_csv_config_paths\`:
 
-    ``` syntaxhighlighter-pre
+    ``` bash
     dataset_csv_config_paths = [
     "/scicore/home/nimwegen/GROUP/Moma/Unet_Training/00_deep_moma/01_training_data/00_data_for_segmentation_models/dataset_20230627-231111_2a26ea9d__curated.csv",
     ]
@@ -1183,28 +1179,26 @@ we created in the previous section:
 
 3. Commit the changes to Git`:`
 
-    ``` syntaxhighlighter-pre
+    ``` bash
     git add batch_training_dispatcher.py
     git commit -m "Train new model using the TUTORIAL dataset dataset_20230627-231111_2a26ea9d__curated.csv. This dataset is the same as previous the dataset, but adds GLs from TUTORIAL data. The settings for the U-Net model and data augmentation are the same as in previous models."
     ```
 
 4. Activate the deepmoma Conda environment:
 
-    ``` syntaxhighlighter-pre
+    ``` bash
     conda activate deepmoma
     ```
 
 5. Run dispatcher script, which will start the training jobs:
 
-    ``` syntaxhighlighter-pre
+    ``` bash
     ./batch_training_dispatcher.py
     ```
 
 6. Check that the training jobs were correctly submitted to Slurm:
 
-    **List of Slurm training jobs**
-
-    ``` syntaxhighlighter-pre
+    ``` bash
     $ squeue -u $USER
     JOBID     PARTITION           NAME                USER      STATE     TIME        TIME_LIMIT  QOS       NODELIST(REASON)                        
     45178337  pascal              20230629-173418_0474micuby52  PENDING   0:00        1-00:00:00  1day      (None)                                  
@@ -1217,7 +1211,7 @@ we created in the previous section:
 Running the model training as described in the previous section produces
 the following folder structure inside the directory \`model\`:
 
-``` syntaxhighlighter-pre
+``` bash
 $ tree -L 2 model/20230629-180303_f4088f57_batch_training/dataset_20230627-231111_2a26ea9d__curated
 
 model/20230629-180303_f4088f57_batch_training/dataset_20230627-231111_2a26ea9d__curated
@@ -1273,7 +1267,7 @@ These folders contain the results of replicate training runs, which
 differ only by the random number generator (RNG) seeds that were used to
 draw batches for the stochastic gradient descent during model training:
 
-``` syntaxhighlighter-pre
+``` bash
 $ tree --filelimit 10 -F model/20230629-180303_f4088f57_batch_training/dataset_20230627-231111_2a26ea9d__curated/20230629-180303_f4088f57__ndepth_2__nfilters_032__batchsize_004__run_0/
 model/20230629-180303_f4088f57_batch_training/dataset_20230627-231111_2a26ea9d__curated/20230629-180303_f4088f57__ndepth_2__nfilters_032__batchsize_004__run_0/
 ├── batch_train_model.py*
@@ -1318,7 +1312,7 @@ are (in order of relevance):
     model output of the final epoch (in this case epoch 200) is always
     stored (irrespective of its cost value):
 
-    ``` syntaxhighlighter-pre
+    ``` bash
     $ lsdoc 20230629-180303_f4088f57__ndepth_2__nfilters_032__batchsize_004__run_0/models/
     keras_model.epoch-0001-val_binary_crossentropy_adapter-0.0420.h5
     keras_model.epoch-0002-val_binary_crossentropy_adapter-0.0365.h5
@@ -1350,7 +1344,7 @@ are (in order of relevance):
   - output.log : Contains information (as output by Keras) on the
         model and the training run:
 
-        ``` syntaxhighlighter-pre
+        ``` bash
         $ head -n 20 logs/output.log                                                                                                                                                         
         Model: "model_1"
         __________________________________________________________________________________________________
@@ -1396,7 +1390,7 @@ are (in order of relevance):
 
 - history/ : Contains data to evaluate the training run.
 
-    ``` syntaxhighlighter-pre
+    ``` bash
     $ tree history/                                                                                                                                                                      
     history/
     ├── tensorboard
@@ -1421,7 +1415,7 @@ are (in order of relevance):
         each of the trained models (stored every 10 epochs). This can be
         used to evaluate the training with Python. E.g.:
 
-```syntaxhighlighter-pre
+```py
         >>> import numpy as np
         >>> r=np.load('training_history-epoch-0200.pkl', allow_pickle=True)                                                                                                                                                                                                                       
         >>> type(r)
@@ -1453,7 +1447,7 @@ There are two Python scripts involved in the batch-training:
 
 These are the settings in \`batch_training_dispatcher.py\`:
 
-``` syntaxhighlighter-pre
+``` py
 ### training configuration
 dataset_csv_config_paths = [ 
 "/scicore/home/nimwegen/GROUP/Moma/Unet_Training/00_deep_moma/01_training_data/00_data_for_segmentation_models/dataset_20230627-231111_2a26ea9d__curated.csv",
@@ -1500,7 +1494,7 @@ This is e.g. the content of the file
 \`model/20230629-180303_f4088f57_batch_training/dataset_20230627-231111_2a26ea9d\_\_curated/20230629-180303_f4088f57\_\_ndepth_2\_\_nfilters_032\_\_batchsize_004\_\_run_0/training_parameters.json\`
 from the step-by-step guide:
 
-``` syntaxhighlighter-pre
+``` json
 {
   "dataset_csv_config_path": "/scicore/home/nimwegen/GROUP/Moma/Unet_Training/00_deep_moma/01_training_data/00_data_for_segmentation_models/dataset_20230627-231111_2a26ea9d__curated.csv",
   "model_output_path": "/scicore/home/nimwegen/GROUP/Moma/Unet_Training/00_deep_moma/02_model_training/00_phase_contrast_unet_segmentation/model/20230629-180303_f4088f57_batch_training/dataset_20230627-231111_2a26ea9d__curated/20230629-180303_f4088f57__ndepth_2__nfilters_032__batch
@@ -1527,7 +1521,7 @@ the future:
 
 - This snippets sets the optimizer and learning rate:
 
-    ``` syntaxhighlighter-pre
+    ``` py
     opt = Adam(learning_rate=0.0004)
     ```
 
@@ -1535,7 +1529,7 @@ the future:
     setting images will be flipped randomly in horizontal and vertical
     direction:
 
-    ``` syntaxhighlighter-pre
+    ``` py
     data_gen_args = dict(
         horizontal_flip=True,
         vertical_flip=True,
@@ -1549,7 +1543,7 @@ the future:
 - This section configures further data augmentation settings. The
     comments in the excerpt explain what each setting does:
 
-    ``` syntaxhighlighter-pre
+    ``` py
         image_cropper=AugmentingImageCropper_v000((128, 32),  # size of the cropped image that is passed to the model during training
                                                   rotation_angle_min=-1,                   # minimum value of random tilt angle of image in [degree]; images are randomly tilted during training
                                                   rotation_angle_max=1,                    # maximum value of random tilt angle of image in [degree]; images are randomly tilted during training
