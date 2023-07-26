@@ -1,26 +1,8 @@
 # MoMA batch processing tutorial
 
-# How to set up batch-processing version of MoMA in \`.bashrc\` on Scicore
-
-To use the batch-processing code on Scicore you need to add the
-corresponding module to .bashrc in your home-folder. E.g. by running:
-
-|                  |
-|:-----------------|
-| `nano ~/.bashrc` |
-
-Add this line to your \`.bashrc\` and comment/remove the loading
-statement that you used previously for MoMA:
-
-|                                                                                     |
-|:------------------------------------------------------------------------------------|
-| `module use /scicore/home/nimwegen/GROUP/Moma/MM_Analysis/batch_processing_testing` |
+This page describes how to process large datasets with MoMA.
 
 # Usage
-
-To run batch-processing you must first connect with a GPU node using the
-commands `moma_gpu_session_start`  and `moma_gpu_session_connect`  (see
-the main MoMA tutorial).
 
 The program that facilitates the batch-processing is called
 `moma_batch_run` .  You can print usage help with `moma_batch_run -help`
@@ -61,7 +43,7 @@ required (mutually exclusive) arguments:
                         run batch-export of tracking results
 ```
 
-The options `-track` , `-curate` and `export` allow you to split the
+The options `-track` , `-curate` and `-export` allow you to split the
 curation into a three step process, where only step 2 requires user
 interaction:
 
@@ -78,16 +60,15 @@ The U-Net model is only run when calling \`moma_batch_run -track ...\`.
 This step generates all necessary data and stores it to disk for the
 following steps. It is accelerated significantly when run on GPU.
 
-The following steps do not benefit from a GPU, because data is read from
-disk. Hence they can be run on nodes without GPU (e.g. the
-worker-nimwegen node) without performance draw-backs.
+The `-curate` and `-export` steps do not benefit from a GPU, because data is read from
+disk. Hence they can be run on CPU only without performance draw-backs.
 
 To use this workflow, you must define a YAML configuration file like
-this (Note that in YAML the indentation to define a block is critical
-(similar to Python)):
+this. Note that in YAML the indentation to define a block is critical:
 
 ``` yml
-file_version: 0.1.0
+file_version: 0.3.0
+slurm: False
 preprocessing_path: /media/micha/T7/data_michael_mell/moma_test_data/000_development/feature/20220121-fix-loading-of-curated-datasets/Lis/20211026/20211026__lis__process_positions__output__20211101-013152
 default_moma_arg:
    analysis: 'test_analysis'
@@ -109,10 +90,11 @@ pos:
       }
 ```
 
-It defines/contains:
+It defines:
 
 - `preprocessing_path` : The path to the preprocessed experiment (ie.
     the folder containing the `PosXX` folders).
+- `slurm`: Controls if the script will dispatch processing of individual GLs to Slurm during tracking and export. See [here](#using-slurm) for more details. Possible values: [`False`, `True`, `path_slurm_head`]
 - `default_moma_arg` : A list of arguments that will be passed to MoMA
     for processing each GL. These values are turned into command-line
     parameters, when MoMA is called for a given TIFF-image of a GL.
@@ -177,7 +159,8 @@ Additional notes:
     on. E.g. this only process GL 12 of position 0:
 
     ``` bash
-    file_version: 0.1.0
+    file_version: 0.3.0
+    slurm: True
     preprocessing_path: /media/micha/T7/data_michael_mell/moma_test_data/000_development/feature/20220121-fix-loading-of-curated-datasets/Lis/20211026/20211026__lis__process_positions__output__20211101-013152
     default_moma_arg:
        analysis: 'test_analysis'
@@ -255,32 +238,47 @@ correct (and please **TRIPLE CHECK** this!) by running:
 find . -type d -name ANALYSIS_NAME -prune -exec rm -rf {} \;
 ```
 
-## Attachments
+# Using Slurm
 
-![](images/icons/bullet_blue.gif)
-[image2022-10-19_12-18-27.png](attachments/344762852/344762896.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-10-19_12-19-24.png](attachments/344762852/344762899.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-10-19_12-52-5.png](attachments/344762852/344762930.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-10-19_13-21-48.png](attachments/344762852/344763490.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2022-10-19_13-22-12.png](attachments/344762852/344763492.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2023-1-12_17-22-28.png](attachments/344762852/355657199.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2023-1-12_17-23-20.png](attachments/344762852/355657203.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2023-1-12_17-25-44.png](attachments/344762852/355657209.png)
-(image/png)  
-![](images/icons/bullet_blue.gif)
-[image2023-1-12_17-26-47.png](attachments/344762852/355657210.png)
-(image/png)  
+## Configuration
+
+The script can dispatch the processing of each GL to separate Slurm jobs, when the [Slurm workload manager](https://slurm.schedmd.com/) is available. This will be for the options `-track` and `-export`, if active. The setting `slurm` in the YAML controls this behavior. It allows following value:
+
+- `False`: Slurm use disabled.
+- `True`: Slurm will be used with a default header that is located at `$HOME/.moma/batch_run_slurm_header.txt`. The default header file will be created, if it does not exist.
+- Path: When a path to a Slurm header is provided, the script will use that.
+
+This the content of the default Slurm header file:
+
+```sh
+#SBATCH --mem=32G
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=1
+#SBATCH --qos=30min
+#SBATCH --time=00:29:59
+#SBATCH --open-mode=append
+```
+
+> **_NOTE 1:_** Do not remove the setting `#SBATCH --open-mode=append`, when editing this file. It ensures continuous log entries in the `moma.log` of each GL.
+
+> **_NOTE 2:_** MoMA runs in single-threaded mode with default settings, so you job does not need to allocate more than 1 CPU core.
+
+## Output
+
+The script will output commands to query and cancel the Slurm jobs after dispatching them:
+
+```sh
+FINISHED DISPATCHING SLURM JOBS.
+To QUERY slurm jobs run:
+squeue -u $USER | grep '[ANALYSIS_NAME]*'
+To CANCEL slurm jobs run:
+squeue -u $USER | grep '[ANALYSIS_NAME]*' | awk '{{print $1}}' | xargs scancel
+```
+
+where `[ANALYSIS_NAME]` will be replaced with the analysis name that was provided in the YAML file with setting `analysis:`.
+
+The following files will be created in the track-data folder of each GL belonging to the analysis:
+
+- `moma.log`: The log-file is the same for MoMA runs that use Slurm or not. It is continually appended to across runs, which makes possible to track changes to the tracking/curation/export of a GL.
+- `moma_slurm_script_track.sh`: The bash-script that was used to run the Slurm job for tracking.
+- `moma_slurm_script_export.sh`: The bash-script that was used to run the Slurm job for exporting.
