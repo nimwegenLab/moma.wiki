@@ -2,7 +2,7 @@
 * [DeepMoma-Ground-truth-segment-generation](DeepMoma-Ground-truth-segment-generation)
 * [DeepMoma](DeepMoma)
 * [Developer-Documentation](Developer-Documentation)
-* [MoMA-batch-processing-tutorial](MoMA-batch-processing-tutorial)
+* [MoMA batch processing](moma-batch-processing)
 * [MoMA-configuration-file](MoMA-configuration-file)
 * [MoMA-introductory-tutorial](MoMA-introductory-tutorial)
 * [MoMA-usage](MoMA-usage)
