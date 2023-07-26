@@ -42,13 +42,13 @@ MoMA on the Scicore cluster. It explains:
 
 The experiment/dataset that we will use is located here:
 
-``` syntaxhighlighter-pre
+``` bash
 /scicore/home/nimwegen/GROUP/MM_Data/Lis/20211026/20211026_VNG1040_AB6min_2h_1
 ```
 
 with the corresponding flat-field images:
 
-``` syntaxhighlighter-pre
+``` bash
 /scicore/home/nimwegen/GROUP/MM_Data/Lis/20211026/20211026_gfpflatfield_1
 ```
 
@@ -56,14 +56,14 @@ with the corresponding flat-field images:
 
 The resulting files from the following sections are located here:
 
-``` syntaxhighlighter-pre
+``` bash
 /scicore/home/nimwegen/GROUP/Moma/Moma_Tutorial/dataset_1
 ```
 
  The template image and configuration of the preprocessing are located
 here:
 
-``` syntaxhighlighter-pre
+``` bash
 /scicore/home/nimwegen/GROUP/Moma/Moma_Tutorial/dataset_1/TEMPLATE
 ```
 
@@ -79,13 +79,13 @@ To follow the steps below, you need a remote graphic access to the
 To start a TurboVNC server instance, first connect via SSH to the worker
 node:
 
-``` syntaxhighlighter-pre
+``` bash
 ssh YOUR_USER@worker-nimwegen.scicore.unibas.ch
 ```
 
 Now start a TurboVNC server session for your user:
 
-``` syntaxhighlighter-pre
+``` bash
 /opt/TurboVNC/bin/vncserver
 ```
 
@@ -100,19 +100,19 @@ to this VNC instance.
 
 - You can see a list of running sessions like so:
 
-    ``` syntaxhighlighter-pre
+    ``` bash
     /opt/TurboVNC/bin/vncserver -list
     ```
 
 - To kill a session run:
 
-    ``` syntaxhighlighter-pre
+    ``` bash
     /opt/TurboVNC/bin/vncserver -kill :<DISPLAY>
     ```
 
 Now forward the port of the VNC session. Run this on your local machine:
 
-``` syntaxhighlighter-pre
+``` bash
 ssh -L 59<DISPLAY>:127.0.0.1:59<DISPLAY> YOUR_USER@worker-nimwegen.scicore.unibas.ch
 ```
 
@@ -166,14 +166,14 @@ inside the full frame image. We start by creating a template image ...
 
 1. Open a terminal and start MicroManager:
 
-    ``` syntaxhighlighter-pre
+    ``` bash
     $ mm_1.4
     ```
 
     **Important:** To use use the command mm_1.4 you will need to load
     the ImTools module:
 
-    ``` syntaxhighlighter-pre
+    ``` bash
     $ ml ImTools
     ```
 
@@ -220,7 +220,7 @@ located in the template image. You can find more information about its
 parameters [here](Preprocessing_301745659.html). The reference file is
 located here:
 
-``` syntaxhighlighter-pre
+``` bash
 /scicore/home/nimwegen/GROUP/Moma/Moma_Tutorial/dataset_1/TEMPLATE/template_config.json
 ```
 
@@ -230,7 +230,7 @@ To generate a template configuration file follow these steps:
     text editor on sciCORE is Pluma; which is default) and copy the
     following to it:
 
-    ``` syntaxhighlighter-pre
+    ``` json
     {
       "description": "",
       "gl_regions": [
@@ -314,7 +314,7 @@ To generate a template configuration file follow these steps:
 
 To create the bash script, we start from this template:
 
-``` syntaxhighlighter-pre
+``` bash
 #!/bin/bash
 
 PREPROC_DIR_TPL=""
@@ -353,14 +353,14 @@ mm_dispatch_preprocessing
 We adapt the template in order to process positions Pos1 and Pos7 of the
 experiment and save the preprocessed data to the folder:
 
-``` syntaxhighlighter-pre
+``` bash
 /scicore/home/nimwegen/GROUP/Moma/Moma_Tutorial/dataset_1/preprocessed_data
 ```
 
 This is the adapted bash-script (located at
 /scicore/home/nimwegen/GROUP/Moma/Moma_Tutorial/dataset_1/process_positions.sh):
 
-``` syntaxhighlighter-pre
+``` bash
 #!/bin/bash
 
 PREPROC_DIR_TPL="/scicore/home/nimwegen/GROUP/Moma/Moma_Tutorial/dataset_1/preprocessed_data/mmpreproc_%s/"
@@ -443,7 +443,7 @@ For an explanation of the remaining parameters please see
 To run the bash-script you have to add the preprocessing module to your
 `.bashrc`:
 
-``` syntaxhighlighter-pre
+``` bash
 module use /scicore/home/nimwegen/GROUP/Moma/MM_Analysis/preprocessing_20211105_b6d454f0
 ```
 
@@ -460,7 +460,7 @@ executable using the command `chmod`. Then launch it:
 You can monitor the progress of the preprocessing of each position by
 running:
 
-``` syntaxhighlighter-pre
+``` bash
 watch -n1 'squeue -u $USER'
 ```
 
@@ -473,7 +473,7 @@ Which gives output like this:
 Here will give an overview of the data that the preprocessing outputs.
 It located here:
 
-``` syntaxhighlighter-pre
+``` bash
 /scicore/home/nimwegen/GROUP/Moma/Moma_Tutorial/dataset_1/preprocessed_data
 ```
 
@@ -550,14 +550,14 @@ will take much longer. Everything else will perform equally fast.
 To use MoMA on Scicore you need to add the corresponding Modules to
 .bashrc in your home-folder. E.g. by running:
 
-``` syntaxhighlighter-pre
+``` bash
 nano ~/.bashrc
 ```
 
 To run use MoMA in its most stable version add this line to your
 .bashrc.
 
-``` syntaxhighlighter-pre
+``` bash
 module use /scicore/home/nimwegen/GROUP/Moma/MM_Analysis/stable_current
 ```
 
@@ -567,20 +567,20 @@ module use /scicore/home/nimwegen/GROUP/Moma/MM_Analysis/stable_current
     testing. The reason, is that new features and fixes are pushed to
     this version. For this version add (if in doubt, ask Michael):
 
-    ``` syntaxhighlighter-pre
+    ``` bash
      module use /scicore/home/nimwegen/GROUP/Moma/MM_Analysis/testing_current
     ```
 
 2. You must comment the .bashrc entry for the preprocessing, when
     adding this line to your .bashrc. So *comment* out this line:
 
-    ``` syntaxhighlighter-pre
+    ``` bash
     module use /scicore/home/nimwegen/GROUP/Moma/MM_Analysis/preprocessing_20211105_b6d454f0
     ```
 
 After modifying your .bashrc, either start a new bash-terminal or run
 
-``` syntaxhighlighter-pre
+``` bash
 source ~/.bashrc
 ```
 
@@ -593,7 +593,7 @@ to add the changes to your current bash-terminal.
 To connect to a GPU-node for MoMA by running these two commands in the
 same terminal:
 
-``` syntaxhighlighter-pre
+``` bash
 >> moma_gpu_session_start
 >> moma_gpu_session_connect
 ```
@@ -607,7 +607,7 @@ It should look like this:
 When you finish your analysis, disconnect simple type \`exit\` twice,
 i.e.:
 
-``` syntaxhighlighter-pre
+``` bash
 >> exit
 >> exit
 ```
@@ -623,7 +623,7 @@ We will now track GL12 in Pos7 as an example to explain MoMA
 functionality. To start moma with this GL run this command in the GPU
 node terminal:
 
-``` syntaxhighlighter-pre
+``` bash
 moma -tmax 480 -i /scicore/home/nimwegen/GROUP/Moma/Moma_Tutorial/dataset_1/preprocessed_data/Pos7/Pos7_GL12/20211026_VNG1040_AB6min_2h_1_MMStack_Pos7_GL12.tif
 ```
 
@@ -826,7 +826,7 @@ intensity:
 
 **mm.properties settings for fluorescence filtering**
 
-``` syntaxhighlighter-pre
+``` bash
 # disable/enable the FL intensity-based filtering
 FEATURE_FLAG_FLUORESCENCE_ASSIGNMENT_FILTERING=1
 # channel index of the image on which to perform the filtering (index is 0-based); this must correspond to the index of the FL channels (usually this channel 1)
@@ -870,6 +870,6 @@ provided with argument **-i** in the file selection dialog opens. You
 can also directly provide this path with the command-line argument
 **-o**, e.g.:
 
-``` syntaxhighlighter-pre
+``` bash
 moma -i /path/to/input/image.tiff -i /path/to/output/directory
 ```
