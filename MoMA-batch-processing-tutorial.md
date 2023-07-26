@@ -1,8 +1,8 @@
-# MoMA batch processing tutorial
+# MoMA batch processing
 
-This page describes how to process large datasets with MoMA.
+This page describes how to process large datasets with MoMA with the `moma_batch_process`.
 
-# Usage
+## Usage
 
 The program that facilitates the batch-processing is called
 `moma_batch_run` .  You can print usage help with `moma_batch_run -help`
@@ -238,11 +238,11 @@ correct (and please **TRIPLE CHECK** this!) by running:
 find . -type d -name ANALYSIS_NAME -prune -exec rm -rf {} \;
 ```
 
-# Using Slurm
+## Using Slurm
 
-## Configuration
+### Configuration
 
-The script can dispatch the processing of each GL to separate Slurm jobs, when the [Slurm workload manager](https://slurm.schedmd.com/) is available. This will be for the options `-track` and `-export`, if active. The setting `slurm` in the YAML controls this behavior. It allows following value:
+The script can dispatch the processing of each GL to separate Slurm jobs, when the [Slurm workload manager](https://slurm.schedmd.com/) is available. This will be used for the options `-track` and `-export` when active. The setting `slurm` in the YAML controls this behavior. It takes the following values:
 
 - `False`: Slurm use disabled.
 - `True`: Slurm will be used with a default header that is located at `$HOME/.moma/batch_run_slurm_header.txt`. The default header file will be created, if it does not exist.
