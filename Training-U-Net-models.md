@@ -832,8 +832,8 @@ dataset using the script `generate_dataset_v000.py` .
 
     Example images:
 
-    | images_fluorescence.tiff                 | images_phase_contrast.tiff               | labels.tiff                              | segmented_cell_growth_animation.tiff     |
-    |------------------------------------------|------------------------------------------|------------------------------------------|------------------------------------------|
+    | images_fluorescence.tiff | images_phase_contrast.tiff | labels.tiff | segmented_cell_growth_animation.tiff |
+    |----|----|----|----|
     | <img src="attachments/382243569/382257213.png" height="400"> | <img src="attachments/382243569/382257216.png" height="400"> | <img src="attachments/382243569/382257220.png" height="400"> | <img src="attachments/382243569/382257207.png" height="400"> |
 
 7. We can use the overview images and indexes in
@@ -841,9 +841,9 @@ dataset using the script `generate_dataset_v000.py` .
     and ignore frames with incorrect segmentation. Here are examples of
     typical segmentation errors (found in file: 000_TUTORIAL_dataset/bor\_\_20230426_18/generate_dataset_v000/1-Pos000_GL3/segmented_cell_growth_animation.tiff):
     
-    | Error: 2nd and 3rd cell from bottom are not split                                                                                                              | Error: 2nd cell from bottom is incorrectly split | Error: 2nd and 3rd cell from bottom are merged | Error: 2nd cell from bottom is split  | Errors in consecutive frames 349 to 357: the cells above the mother cell are merged.                                       |
-    |------------------------------------------|------------------------------------------|------------------------------------------|------------------------------------------|------------------------------------------|
-    | <img src="attachments/382243569/382257857.png" height="400">                                                                                                                       | <img src="attachments/382243569/382257865.png" height="400">         | <img src="attachments/382243569/382257877.png" height="400">       | <img src="attachments/382243569/382257879.png" height="400">  | <img src="attachments/382243569/382257886.png" height="400"> <img src="attachments/382243569/382257887.png" height="400"> <img src="attachments/382243569/382257889.png" height="400"> |
+    | Error: 2nd and 3rd cell from bottom are not split | Error: 2nd cell from bottom is incorrectly split | Error: 2nd and 3rd cell from bottom are merged | Error: 2nd cell from bottom is split  | Errors in consecutive frames 349 to 357: the cells above the mother cell are merged. |
+    |----|----|----|----|----|
+    | <img src="attachments/382243569/382257857.png" height="400"> | <img src="attachments/382243569/382257865.png" height="400"> | <img src="attachments/382243569/382257877.png" height="400"> | <img src="attachments/382243569/382257879.png" height="400"> | <img src="attachments/382243569/382257886.png" height="400"> <img src="attachments/382243569/382257887.png" height="400"> <img src="attachments/382243569/382257889.png" height="400"> |
 
     The template script file \``` generate_dataset_v000.py` `` contains
     the following code section, which specifies frames that should be
@@ -1118,6 +1118,7 @@ the new GLs.
     ```
 
     ![](attachments/382243569/382258126.png)  
+    
     Here you can see that the GL in line 238 was manually changed to
     type "training" (there are further changes below, which are not
     shown here).  

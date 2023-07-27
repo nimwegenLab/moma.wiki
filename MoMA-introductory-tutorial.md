@@ -131,7 +131,7 @@ After entering your password you have access to the VNC session. To
 launch a minimalistic windows manager, run a command `icewm` in the
 terminal:
 
-![VNC desktop](attachments/314948158/314960464.png)
+<img src="attachments/314948158/314960464.png" width="400">
 
 ## Preprocessing
 
@@ -181,8 +181,8 @@ inside the full frame image. We start by creating a template image ...
     the screenshots to enlarge):
 
     | Step 1: Select to open image as virtual stack. | Step 2: Select image folder and open dataset. | Step 3: View with opened image stack. Use the slider of in the phase contrast histogram (top) to adjust image saturation for better channel visibility. |
-    |------------------------------------------------|-----------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------|
-    | ![step 1 image](attachments/314948158/314950704.png)       | ![step 2 image](attachments/314948158/314950710.png)      | ![step 3 image](attachments/314948158/314950785.png)                                                                                                                |
+    |----|----|----|
+    | ![step 1 image](attachments/314948158/314950704.png) | ![step 2 image](attachments/314948158/314950710.png) | ![step 3 image](attachments/314948158/314950785.png) |
 
 3. Use the sliders **p** and **t** under the image to select a position
     and time steps, which contains 3 adjacent, suitable GLs. We will use
@@ -195,8 +195,8 @@ inside the full frame image. We start by creating a template image ...
     a new image (**Ctrl+Shift+D**) and save it (**Ctrl+S**).
 
     | Step 1: Zoom into image for better using either '+' key or the magnifying glass of the ImageJ. | Step 2: Open the duplicate dialog (*Ctrl+Shift+D*) and enter channel 1 (the PhC channel) and the frame of interest (in this case 54) | Step 3: Save the duplicated image to the template folder. |
-    |------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------|
-    | ![step 1 image](attachments/314948158/314950854.png)                                                       | ![step 2 image 1](attachments/314948158/314950869.png) ![step 2 image 2](attachments/314948158/314950875.png)                                                    | ![step 3 image](attachments/314948158/314950902.png)                  |                                                   | ![step 3 image](attachments/314948158/314950902.png)                  |
+    |----|----|----|
+    | ![step 1 image](attachments/314948158/314950854.png) | ![step 2 image 1](attachments/314948158/314950869.png) ![step 2 image 2](attachments/314948158/314950875.png) | ![step 3 image](attachments/314948158/314950902.png) | ![step 3 image](attachments/314948158/314950902.png) |
 
 4. Rotate the duplicated frame (referred to from here on as **template
     source**) in ***counter clockwise direction (i.e. negative
@@ -209,8 +209,8 @@ inside the full frame image. We start by creating a template image ...
     when editing up the preprocessing bash-script (see below).
 
     | Step 1: Open the image rotation dialog.  | Step 2: Enable *Preview* and select *Bicubic interpolation*. Rotate the image in *negative* direction so that the main channel of the mother machine is in vertical direction. You can adjust the number of *Grid Lines* to aid you in aligning the main channel. The rotation angle must be precise to within 0.1 degrees (in the example it is -90.0). Press 'OK', when done. | Step 3: Activate the rectangular selection tool in the ImageJ window and drag a rectangle selection on the rotated image, to select the region for the template image. | Step 4: Hit *Ctrl+Shift+X* to crop the image to the selected region and save it. *Do not overwrite the template source image*. It is still needed for measuring the distance between GLs (see below). |
-    |------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-    | ![step 1 image](attachments/314948158/314951085.png) | ![step 2 image](attachments/314948158/314951089.png)                                                                                                                                                                                                                                                                                                                                        | ![step 3 image](attachments/314948158/314953081.png)                                                                                                                               | ![step 4 image 1](attachments/314948158/314953086.png) ![step 4 image 2](attachments/314948158/314953090.png) ![step 4 image 3](attachments/314948158/314953099.png)                                                                            |
+    |----|----|----|----|
+    | ![step 1 image](attachments/314948158/314951085.png) | ![step 2 image](attachments/314948158/314951089.png) | ![step 3 image](attachments/314948158/314953081.png) | ![step 4 image 1](attachments/314948158/314953086.png) ![step 4 image 2](attachments/314948158/314953090.png) ![step 4 image 3](attachments/314948158/314953099.png) |
 
 ### Generating the template configuration
 
@@ -262,22 +262,22 @@ To generate a template configuration file follow these steps:
     It should look like this:
 
     | Step: Paste the empty configuration from above to start work on the template configuration. |
-    |---------------------------------------------------------------------------------------------|
-    | ![template config](attachments/314948158/314953612.png)                                                    |
+    |----|
+    | ![template config](attachments/314948158/314953612.png) |
 
 2. Add the path to the template image from above in the field
     **template_image_path**:
 
     | Step: Add the path to the template image. |
-    |-------------------------------------------|
+    |----|
     | ![template config 2](attachments/314948158/314953614.png)  |
 
 3. Measure the distance between GLs in the **template source image**
     and enter it into the template configuration:
 
     | Step 1: Open the template source image and activate the line selection tool in the ImageJ window. | Step 2: Draw a line selection from the first to the last GL in the image. | Step 3: Refine start and endpoints of the line so that they are centered on their respective GL. This requires switching in the ImageJ window between the Zoom tool  (zoom in: left mouse-click; zoom out: right mouse-click) and the line selection tool for adjustments (hover over an end-point and drag it with the left mouse-button). | Step 4: Measure the line length *in pixels* by hitting *Ctrl+Shift+M* (in this case it is 1920.3). | Step 5: Calculate average space between the GLs by dividing the previous value by the number of spaces between GLs spanned by the line. Enter the value into the field *gl_spacing_vertical* for both *gl_regions*. In this case: 1920.3/18=106.683 (keep 3 decimals for sufficient precision) |
-    |---------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-    | ![step 1 image](attachments/314948158/314953700.png)                                                          | ![step 2 image](attachments/314948158/314953715.png)                                  | start point: ![step 3 image 1](attachments/314948158/314953723.png) ![step 3 image 2](attachments/314948158/314953724.png) end point: ![step 3 image 3](attachments/314948158/314953738.png) ![step 3 image 4](attachments/314948158/314953740.png)                                                                                                                                                 | ![step 4 image](attachments/314948158/314953754.png)                                                           | ![step 5 image](attachments/314948158/314953764.png)                                                                                                                                                                                                                                                       |
+    |----|----|----|----|----|
+    | ![step 1 image](attachments/314948158/314953700.png) | ![step 2 image](attachments/314948158/314953715.png) | start point: ![step 3 image 1](attachments/314948158/314953723.png) ![step 3 image 2](attachments/314948158/314953724.png) end point: ![step 3 image 3](attachments/314948158/314953738.png) ![step 3 image 4](attachments/314948158/314953740.png) | ![step 4 image](attachments/314948158/314953754.png) | ![step 5 image](attachments/314948158/314953764.png) |
 
 4. Measure the values of *first_gl_position_from_top* and
     *horizontal_range* for the left *gl_region* and add them to the
@@ -291,14 +291,14 @@ To generate a template configuration file follow these steps:
     segmenting mother cells.
 
     | Step 1: Measure y-position for *first_gl_position_from_top* by locating the cursor at the center of the top-left GL. Here the value is: 49 | Step 2: Measure first/start x-position for *horizontal_range* by locating the cursor at the left end GL, leaving a \~20 pixel margin. Here the value is: 32 | Step 3: Measure last/end x-position for *horizontal_range* by locating the cursor at the right end GL outside the hallow. Here the value is: 618 | Step 4: Enter the values into the config file. |
-    |--------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------|
-    | ![step 1 image](attachments/314948158/314953843.png)                                                                                                   | ![step 2 image](attachments/314948158/314953871.png)                                                                                                                    | ![step 3 image](attachments/314948158/314953879.png)                                                                                                         | ![step 4 image](attachments/314948158/314953885.png)       |
+    |----|----|----|----|
+    | ![step 1 image](attachments/314948158/314953843.png) | ![step 2 image](attachments/314948158/314953871.png) | ![step 3 image](attachments/314948158/314953879.png) | ![step 4 image](attachments/314948158/314953885.png) |
 
 5. Repeat the previous steps for the second/right *gl_region*:
 
     | Step 1: Measure x-position for *first_gl_position_from_top* by locating the cursor at the center of the top-left GL. Here the value is: 49 | Step 2: Measure first/start x-position for *horizontal_range* by locating the cursor at the left end GL outside the hallow. Here the value is: 882 | Step 3: Measure last/end x-position for *horizontal_range* by locating the cursor at the right end GL, leaving a \~20pixel margin. Here the value is: 1435 | Step 4: Enter the values into the config file. |
-    |--------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------|
-    | ![step 1 image](attachments/314948158/314953899.png)                                                                                                   | ![step 2 image](attachments/314948158/314953900.png)                                                                                                           | ![step 3 image](attachments/314948158/314953901.png)                                                                                                                   | ![step 4 image](attachments/314948158/314955756.png)       |
+    |----|----|----|----|
+    | ![step 1 image](attachments/314948158/314953899.png) | ![step 2 image](attachments/314948158/314953900.png) | ![step 3 image](attachments/314948158/314953901.png) | ![step 4 image](attachments/314948158/314955756.png) |
 
 6. Set the orientation of the GL exits for both *gl_regions* in
     *gl_exit_orientation*. In the left region the GLs open towards the
@@ -307,8 +307,8 @@ To generate a template configuration file follow these steps:
     to *left*.
 
     | Step 1: Enter values for *gl_exit_orientation*. |
-    |-------------------------------------------------|
-    | ![template config 3](attachments/314948158/314955780.png)        |
+    |----|
+    | ![template config 3](attachments/314948158/314955780.png) |
 
 ## Configuring the preprocessing bash script
 
@@ -480,7 +480,7 @@ It located here:
 This is a screenshot of that folder:
 
 | Overview of the preprocessing output     |
-|------------------------------------------|
+|----|
 | ![preprocess folder image](attachments/314948158/314959321.png) |
 
 The index images **\*\_GL_index_initial.tif** and
@@ -489,8 +489,8 @@ stored. They show their bounding boxes overlaid on the first and last
 frames of the processed frame range:
 
 | Screenshot of initial GL ROI index image showing first frame with overlays. | Screenshot of final GL ROI index image showing last frame with overlays. |
-|-----------------------------------------------------------------------------|--------------------------------------------------------------------------|
-| ![initial roi image](attachments/314948158/314960219.png)                                    | ![final roi image](attachments/314948158/314960220.png)                                 |
+|----|----|
+| ![initial roi image](attachments/314948158/314960219.png) | ![final roi image](attachments/314948158/314960220.png) |
 
 **Important:** GL ROIs are only stored if they lie inside the full frame
 image for all time steps. GL ROIs that (partially) move outside of the
@@ -500,32 +500,32 @@ particular for GLs located at the image border).
 The GL ROIs of each position are stored in the folders **Pos\*** in
 separate GL subfolders:
 
-| Content of the Pos0 folder.              |
-|------------------------------------------|
+| Content of the Pos0 folder. |
+|----|
 | ![pos0 data image](attachments/314948158/314959327.png) |
 
 Each GL folder contains three files:
 
 | Example folder content for GL3 of Pos0: The minimum and maximum values used for normalization are stored in: *20211026_VNG1040_AB6min_2h_1\_MMStack_Pos0_GL3.csv* A kymograph of the GL vertical center line is stored in: *20211026_VNG1040_AB6min_2h_1\_MMStack_Pos0_GL3_kymo.tif* The GL ROI is contained in: *20211026_VNG1040_AB6min_2h_1\_MMStack_Pos0_GL3.tif* | Screenshots of the first frame in the GL ROI stack. Each FL channel in the input image is output twice: The first duplicate is the flatfield-corrected signal; the second is the unaltered signal. | Screenshots of PhC (left) and FL (right) kymograph images. Again the FL channel is duplicated for the flat-field correct and non-corrected signal. |
-|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------|
-| ![](attachments/314948158/314960222.png)                                                                                                                                                                                                                                                                                                                               | ![](attachments/314948158/314960236.png) ![](attachments/314948158/314960239.png) ![](attachments/314948158/314960247.png)                                                                         | ![](attachments/314948158/314960228.png) ![](attachments/314948158/314960229.png) ![](attachments/314948158/314960254.png)                         |
+|----|----|----|
+| ![](attachments/314948158/314960222.png) | ![](attachments/314948158/314960236.png) ![](attachments/314948158/314960239.png) ![](attachments/314948158/314960247.png)  | ![](attachments/314948158/314960228.png) ![](attachments/314948158/314960229.png) ![](attachments/314948158/314960254.png) |
 
 During preprocessing the input images are normalized. Information on the
 normalization can be found in the respective normalization log-folder of
 each position:
 
 | Screenshot of the normalization log folder of Pos0. | Screenshot of *region_indicator_images\_\_pos_0.tif*. These images indicate the regions, which were used for the normalization of each GL region (red: start of horizontal region; green: end of horizontal region). These images can also helpful for checking if the image registration (i.e. compensating image drift) worked correctly. If so, the positions of the GLs should not change between frames. | Screenshots of *intensity_profile\_\_pos_0\_\_region_0.tif* and *intensity_profile\_\_pos_0\_\_region_1.tif*. These image show the intensity profile that was obtained from the normalization regions in *region_indicator_images\_\_pos_0.tif*. They help in debugging problems with the intensity normalization. |
-|-----------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| ![](attachments/314948158/314960269.png)            | ![](attachments/314948158/314960304.png)                                                                                                                                                                                                                                                                                                                                                                      | ![](attachments/314948158/314960307.png) ![](attachments/314948158/314960321.png)                                                                                                                                                                                                                                  |
+|----|----|----|
+| ![](attachments/314948158/314960269.png) | ![](attachments/314948158/314960304.png) | ![](attachments/314948158/314960307.png) ![](attachments/314948158/314960321.png) |
 
 The files in the log folder are intended for debugging. For example, the
 bash-script *slurm_Pos0.sh* is the script was run to process *Pos0* on
 the sciCORE cluster as a SLURM job. The *slurm_Pos0.log* contains the
 log-output from that bash-script.
 
-| Content of the log folder.               | Content of *slurm_Pos0.log*. It contains information on the preprocessing settings and the shift that was measured during image registration. |
-|------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------|
-| ![](attachments/314948158/314960331.png) | ![](attachments/314948158/314960345.png) ![](attachments/314948158/314960350.png)                                                             |
+| Content of the log folder. | Content of *slurm_Pos0.log*. It contains information on the preprocessing settings and the shift that was measured during image registration. |
+|----|----|
+| ![](attachments/314948158/314960331.png) | ![](attachments/314948158/314960345.png) ![](attachments/314948158/314960350.png) |
 
 ## Processing in MoMA
 
@@ -630,14 +630,14 @@ moma -tmax 480 -i /scicore/home/nimwegen/GROUP/Moma/Moma_Tutorial/dataset_1/prep
 This will start MoMA to analyze the first 480 frames:
 
 | Starting MoMA for Pos7_GL12 on the first 480 frames. | Running the U-Net model on the PhC image. | Generating segmentation hypotheses/components. |
-|------------------------------------------------------|-------------------------------------------|------------------------------------------------|
-| ![](attachments/314948158/314961419.png)             | ![](attachments/314948158/314961429.png)  | ![](attachments/314948158/314961430.png)       |
+|----|----|----|
+| ![](attachments/314948158/314961419.png) | ![](attachments/314948158/314961429.png) | ![](attachments/314948158/314961430.png) |
 
 Now run the optimization:
 
-| To start the optimization click "Optimize" button or hit 'o' key. | Optimization running ...                 | Optimization finished. After optimization the GUI will display green overlays indicating the masks of detected cells. In this case there was no optimal solution found within the optimization time (this can happen for more complex GLs, where cells e.g. lyse, etc.). In this case it sometime helps to press 'Optimize' again to continue the optimization. If still no optimal result is found, then we can still continue with curation. Usually optimization performance improves during curation when ILP constraints are introduced by user. So confirm clicking by 'Done'. |
-|-------------------------------------------------------------------|------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| ![](attachments/314948158/314961446.png)                          | ![](attachments/314948158/314961433.png) | ![](attachments/314948158/314961432.png)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| To start the optimization click "Optimize" button or hit 'o' key. | Optimization running ... | Optimization finished. After optimization the GUI will display green overlays indicating the masks of detected cells. In this case there was no optimal solution found within the optimization time (this can happen for more complex GLs, where cells e.g. lyse, etc.). In this case it sometime helps to press 'Optimize' again to continue the optimization. If still no optimal result is found, then we can still continue with curation. Usually optimization performance improves during curation when ILP constraints are introduced by user. So confirm clicking by 'Done'. |
+|----|----|----|
+| ![](attachments/314948158/314961446.png) | ![](attachments/314948158/314961433.png) | ![](attachments/314948158/314961432.png) |
 
 #### Basic GUI interaction
 
@@ -645,20 +645,20 @@ Use the slider at the bottom to scroll through time. You can also use
 the Left/Right arrow keys.
 
 | Dragging slider to navigate time steps.  |
-|------------------------------------------|
+|----|
 | ![](attachments/314948158/314961486.png) |
 
 To cycle through the different assignment types click on the tab at the
 top of an assignment view for a given time step.
 
-| Mapping assignments selected.            | Division assignments selected.           | Exit assignments selected.               | Lysis assignments selected.              |
-|------------------------------------------|------------------------------------------|------------------------------------------|------------------------------------------|
+| Mapping assignments selected. | Division assignments selected. | Exit assignments selected. | Lysis assignments selected. |
+|----|----|----|----|
 | ![](attachments/314948158/314961526.png) | ![](attachments/314948158/314961534.png) | ![](attachments/314948158/314961535.png) | ![](attachments/314948158/314961536.png) |
 
 You can switch assignment views using the keyboard by hitting the keys:
 
 | key | assignment type     |
-|-----|---------------------|
+|----|----|
 | 0   | optimal assignments |
 | 1   | mapping             |
 | 2   | division            |
@@ -670,8 +670,8 @@ view will change. When the mouse is outside of the assignment views, all
 assignments will be switched:
 
 | All assignment view switched to mapping assignments. | All assignment view switched to division assignments. | All assignment view switched to exit assignments. | All assignment view switched to lysis assignments. |
-|------------------------------------------------------|-------------------------------------------------------|---------------------------------------------------|----------------------------------------------------|
-| ![](attachments/314948158/314961565.png)             | ![](attachments/314948158/314961569.png)              | ![](attachments/314948158/314961572.png)          | ![](attachments/314948158/314961570.png)           |
+|----|----|----|----|
+| ![](attachments/314948158/314961565.png) | ![](attachments/314948158/314961569.png) | ![](attachments/314948158/314961572.png) | ![](attachments/314948158/314961570.png) |
 
 #### Selecting/forcing assignments to correct assignment errors
 
@@ -691,8 +691,8 @@ optimal assignment at the location of the mouse cursor, it will
 automatically highlight the assignment with minimal cost. Most of the
 time, this is the desired assignment, which it speeds up curation.
 
-|                                          |                                          |
-|------------------------------------------|------------------------------------------|
+| | |
+|----|----|
 | ![](attachments/314948158/314961589.png) | ![](attachments/314948158/314961591.png) |
 
 #### Selecting/forcing components
@@ -711,8 +711,8 @@ of the tracking solution. To do this:
 You can unselect/un-enforce a component by clicking on it.
 
 | Optimal component is highlighted in blue, when hovering the mouse over it. | A different component is highlighted with the mouse wheel and selected by left-clicking. | After reoptimizing the forced component is shown in yellow. Accordingly, the corresponding division assignment in the new tracking solution has shift by one time left to the left. | The selection of the component is reverted by left-clicking on the forced (yellow) component and reoptimizing. |
-|----------------------------------------------------------------------------|------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------|
-| ![](attachments/314948158/314961663.png)                                   | ![](attachments/314948158/314961671.png)                                                 | ![](attachments/314948158/314961672.png)                                                                                                                                            | ![](attachments/314948158/314961696.png)                                                                       |
+|----|----|----|----|
+| ![](attachments/314948158/314961663.png) | ![](attachments/314948158/314961671.png) | ![](attachments/314948158/314961672.png) | ![](attachments/314948158/314961696.png) |
 
 #### Ignoring components
 
@@ -720,8 +720,8 @@ Components are force-ignored from the solution by right-clicking on
 them. Ignored components are highlighted in red.
 
 | An incorrect division assignment occurs at the mother cell at t=449. | Left-clicking on the small target component at the top ignores it and starts optimization. | The ignored component is highlight in red. The (still incorrect) division assignment has shifted to the right by one time step. |
-|----------------------------------------------------------------------|--------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------|
-| ![](attachments/314948158/314961711.png)                             | ![](attachments/314948158/314961713.png)                                                   | ![](attachments/314948158/314961712.png)                                                                                        |
+|----|----|----|
+| ![](attachments/314948158/314961711.png) | ![](attachments/314948158/314961713.png) | ![](attachments/314948158/314961712.png) |
 
 #### Selecting and modifying multiple assignments and components (version 0.9 and above)
 
@@ -739,8 +739,8 @@ The start- and end-components and connecting components are selected as
 indicated by their blue highlighting as shown in these screenshots:
 
 | Ctrl+LeftClick: Select the start-component of the selection-range. Note the location of the mouse-cursor and the component highlighted in blue. | Ctrl+RightClick: Select the end-component of the selection-range. Note the location of the mouse-cursor and the component highlighted in blue. | Example of the highlighted range after finishing the selection Note the components highlighted in blue. |
-|-------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------|
-| ![](attachments/314948158/384441085.png)                                                                                                        | ![](attachments/314948158/384441086.png)                                                                                                       | ![](attachments/314948158/384441088.png)                                                                |
+|----|----|----|
+| ![](attachments/314948158/384441085.png) | ![](attachments/314948158/384441086.png) | ![](attachments/314948158/384441088.png) |
 
 You can deselect the highlighted hypotheses by hitting Escape (ESC):
 
@@ -764,26 +764,26 @@ You can perform the following actions on a range-selection:
 Example - Use range-selection to force-ignore components:
 
 | Ctrl+I: Ignore the components in the selection range. Note: The red highlighting is only visible, when you deselect the range by hitting ESC. | The ignored components are ignored after optimization. |
-|-----------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------|
+|----|----|
 | ![](attachments/314948158/384441109.png)                                                                                                      | ![](attachments/314948158/384441133.png)               |
 
 Example - Undo force-ignore using Ctrl+R:
 
 | Ctrl+R: With the ignored components still selected hit Ctrl+R to remove constraints. | Hitting escape to deselect the components in the range shows that the are not force-ignored anymore (they are not highlighted in red anymore). | The components are again part of the solution after optimization. |
-|--------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------|
-| ![](attachments/314948158/384441145.png)                                             | ![](attachments/314948158/384441146.png)                                                                                                       | ![](attachments/314948158/384441148.png)                          |
+|----|----|----|
+| ![](attachments/314948158/384441145.png) | ![](attachments/314948158/384441146.png) | ![](attachments/314948158/384441148.png) |
 
 Example - Use range-selection to force mapping-assignments:
 
 | Select range across the incorrect division assignment | Ctrl+M: Force mapping-assignments between selected hypotheses. Note the mapping-assignment that is force-selected in addition to the incorrect division assignment. | Result after optimization: The components in the lower branch are not part of the solution anymore, because the forced mapping- assignments prevent their selection. |
-|-------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| ![](attachments/314948158/384441121.png)              | ![](attachments/314948158/384441122.png)                                                                                                                            | ![](attachments/314948158/384441123.png)                                                                                                                             |
+|----|----|----|
+| ![](attachments/314948158/384441121.png) | ![](attachments/314948158/384441122.png) | ![](attachments/314948158/384441123.png) |
 
 Example - Use range-selection to remove incorrect division-assignment:
 
 | Select range across the incorrect division assignment | Ctrl+Shift+D: Force-ignore outgoing division assignments of selected components. Note: The active division-assignment is highlighted in red to indicate that it is now ignored. | Result after optimization: The previously active division-assignment is not selected anymore (but the tracking result is still incorrect). |
-|-------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------|
-| ![](attachments/314948158/384441158.png)              | ![](attachments/314948158/384441160.png)                                                                                                                                        | ![](attachments/314948158/384441162.png)                                                                                                   |
+|----|----|----|
+| ![](attachments/314948158/384441158.png) | ![](attachments/314948158/384441160.png) | ![](attachments/314948158/384441162.png) |
 
 #### Using deferred optimization to reduce curation time
 
@@ -799,8 +799,8 @@ optimization. After all desired modifications the user must run the
 optimization by clicking the **Optimize** button (or hitting the **O**
 key).
 
-|                                          |
-|------------------------------------------|
+| |
+|----|
 | ![](attachments/314948158/314961617.png) |
 
 #### Filtering assignments using the fluorescence intensity (version 0.9 and above)
@@ -843,16 +843,16 @@ results is significantly improved and reduces the effort of manual
 curation.
 
 | Tracking result without filtering assignments. Top: PhC channel shows the cadavers and fragments of dead cells with assignments. Bottom: FL channel shows that many of the assignments are between cells that have lost FL signal. | Tracking result when filtering assignments (using the settings shown above). Top: PhC channel shows the cadavers and fragments of dead cells (as on the left) with assignments. Bottom: FL channel as on the left. Assignment filtering removes most assignments between dead cells and fragments. This improves the tracking result and therefore requires lower curation effort. |
-|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| ![](attachments/314948158/385680075.png)                                                                                                                                                                                           | ![](attachments/314948158/385680096.png)                                                                                                                                                                                                                                                                                                                                           |
-| ![](attachments/314948158/385680076.png)                                                                                                                                                                                           | ![](attachments/314948158/385680098.png)                                                                                                                                                                                                                                                                                                                                           |
+|----|----|
+| ![](attachments/314948158/385680075.png) | ![](attachments/314948158/385680096.png) |
+| ![](attachments/314948158/385680076.png) | ![](attachments/314948158/385680098.png)|
 
 Switching the assignment views to mapping and division, we observe the
 automatically deactivated assignments outlined in red:
 
 | Mapping assignment view: Force-ignored (filtered) assignments are outlined in red. | Division assignment view: Force-ignored (filtered) assignments are outlined in red. |
-|------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------|
-| ![](attachments/314948158/385680118.png)                                           | ![](attachments/314948158/385680120.png)                                            |
+|----|----|
+| ![](attachments/314948158/385680118.png) | ![](attachments/314948158/385680120.png) |
 
 #### Exporting results
 
@@ -862,8 +862,8 @@ cell-properties (e.g. length, area, total fluorescence, etc.). Note that
 exporting can take some time to finish:
 
 | Cell statistics can be exported by clicking the Export button. | The output folder can be changed if needed. It defaults to the directory of the input image, if it was not provided using -o option from the command line (see tip below). | Exporting take a bit of time to finish, because it performs a number of calculation for each cell instance in each frame. | New files in folder after export.        |
-|----------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------|------------------------------------------|
-| ![](attachments/314948158/318254757.png)                       | ![](attachments/314948158/318254765.png)                                                                                                                                   | ![](attachments/314948158/318254763.png)                                                                                  | ![](attachments/314948158/318254792.png) |
+|----|----|----|----|
+| ![](attachments/314948158/318254757.png) | ![](attachments/314948158/318254765.png) | ![](attachments/314948158/318254763.png) | ![](attachments/314948158/318254792.png) |
 
 **TIP:** By default the MoMA will select the input directory that was
 provided with argument **-i** in the file selection dialog opens. You
