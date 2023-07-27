@@ -1,8 +1,18 @@
+## Table of contents
+
+- [Introduction](#introduction)
+- [Obtaining the mm.properties file used for an analysis](#obtaining-the-mmproperties-file-used-for-an-analysis)
+- [Explanation of individual settings](#explanation-of-individual-settings)
+  - [Graphical user interface settings](#graphical-user-interface-settings)
+  - [Settings that control the image processing and generation of tracking problem](#settings-that-control-the-image-processing-and-generation-of-tracking-problem)
+  - [Settings for optimizing the linear program](#settings-for-optimizing-the-linear-program)
+  - [Export settings](#export-settings)
+
 ## Introduction
 
 This page explains how to configure MoMA.
 
-The mm.properties config file
+**The mm.properties config file**
 
 MoMA settings are stored within a single configuration file. By default MoMA uses the configuration file located at:
 
@@ -351,7 +361,7 @@ The algorithm for merging adjacent components is run on the probability map and 
 * Description:
   * The fluorescence intensity of cells perpendicular to the Growth lane is described well by a Cauchy distribution that extends into the region of the PDMS to either side of the growth lane. MoMA can fit this distributions using using expectation maximization to estimate the fluorescence intensity. This method is described in the paper [here (see section: "Cell fluorescence estimation")](http://www.nature.com/articles/s41467-017-02505-0)
   
-    !["images/equation_cauchy_distribution.png"](images/equation_cauchy_distribution.png)
+    <img src="images/equation_cauchy_distribution.png" width="250">
   
     where `i` is the horizontal position, `imid` is the center of the peak, `w` its width, `A` the amplitude of the signal, ‘noise’ is the measurement noise, and `B` the background fluorescence.
     In this section we describe the parameters that control this fit.
