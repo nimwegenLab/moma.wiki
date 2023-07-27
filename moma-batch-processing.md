@@ -1,14 +1,15 @@
-# MoMA batch processing
+## Introduction
 
 This page describes how to process large datasets with MoMA with the `moma_batch_process`.
 
-- [MoMA batch processing](#moma-batch-processing)
-  - [Usage](#usage)
-  - [About log-file output](#about-log-file-output)
-  - [Restarting a batch-analysis from scratch](#restarting-a-batch-analysis-from-scratch)
-  - [Using Slurm](#using-slurm)
-    - [Configuration](#configuration)
-    - [Output](#output)
+## Table of contents
+
+- [Usage](#usage)
+- [About log-file output](#about-log-file-output)
+- [Restarting a batch-analysis from scratch](#restarting-a-batch-analysis-from-scratch)
+- [Using Slurm](#using-slurm)
+  - [Configuration](#configuration)
+  - [Output](#output)
 
 ## Usage
 
