@@ -1,8 +1,6 @@
-# DeepMoma: Ground truth segment generation
+## Generation of ground truth segments
 
-#### **Generation of ground truth segments**
-
-*Introduction*
+### Introduction
 
 This page describes how the ground truth segments are generated, which
 are used during training of U-Net.
@@ -20,7 +18,7 @@ The code for GT generation is written in Python and relies on the
 Scikit-Image library
 ([https://scikit-image.org/](https://scikit-image.org/)).
 
-*GT segment generation*
+### GT segment generation
 
 Segment generation is based on local thresholding and watershedding of
 the FL images and consists of the following steps, which are performed
@@ -65,7 +63,7 @@ A summary of the code is provided in the snippet below:
     each segment of each image
 
 Code summary as single Python function (this code is actually part the
-Pyton class that does the segmentation):
+Python class that does the segmentation):
 
 ``` py
 def segment_fl_image(input_fl_image, watershed_markers):
@@ -90,7 +88,7 @@ def segment_fl_image(input_fl_image, watershed_markers):
     return cell_labels_final
 ```
 
-*Generation of watershed markers:*
+### Generation of watershed markers:
 
 There are two different situations in which I generate watershed
 markers: (1) When starting from previous GT data and (2) without
@@ -272,7 +270,7 @@ pre-existing GT data.
             return markers
     ```
 
-*Filtering/Curation of GT data*
+### Filtering/Curation of GT data
 
 Again I distinguish between generation of GT data working with
 pre-existing GT data and without.
@@ -391,6 +389,6 @@ pre-existing GT data and without.
     generator.generate_datasets()
     ```
 
-*Specifics regarding generation with prior GT data:*
+### Specifics regarding generation with prior GT data:
 
-*Results from generating new training data from previous GT data:*
+### Results from generating new training data from previous GT data:
