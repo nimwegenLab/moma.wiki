@@ -1,6 +1,4 @@
-# Developer Documentation
-
-# Updating Gurobi version
+## Updating Gurobi version
 
 This describes how to update the Gurobi version used by MoMA.
 
@@ -13,15 +11,20 @@ steps need to be followed to change this version:
     Linux):
     [https://packages.gurobi.com/10.0/gurobi10.0.2_linux64.tar.gz](https://packages.gurobi.com/10.0/gurobi10.0.2_linux64.tar.gz)
 
-2. Copy gurobi10.0.2_linux64.tar.gz to /opt/ and run: tar xvfz
-    gurobi9.5.2_linux64.tar.gzFor further instructions see:
+2. Copy `gurobi10.0.2_linux64.tar.gz` to `/opt/` and run:
+
+    ``` bash
+    tar xvfz gurobi9.5.2_linux64.tar.gz
+    ```
+
+    For further instructions see:
     <https://www.gurobi.com/documentation/9.5/quickstart_linux/software_installation_guid.html>
 
-3. Copy gurobi10.0.2_linux64/gurobi1002/linux64/lib/gurobi.jar to
-    lib/gurobi.jar in the MoMA Git repository. Overwrite the previous
-    gurobi.jar.
+3. Copy `gurobi10.0.2_linux64/gurobi1002/linux64/lib/gurobi.jar` to
+    `lib/gurobi.jar` in the MoMA Git repository. Overwrite the previous
+    `gurobi.jar`.
 
-4. In pom.xml update the following entry to use 10.0.2:
+4. In `pom.xml` update the following entry to use 10.0.2:
 
     ``` xml
           <dependency>
@@ -32,8 +35,8 @@ steps need to be followed to change this version:
             </dependency>
     ```
 
-5. In deploy.sh change: GRB_VERSION="10.0.2"
+5. In deploy.sh change: `GRB_VERSION="10.0.2"`
 
 6. In Dockerfile change:  
 
-    ARG GRB_VERSION=10.0.2ARG GRB_SHORT_VERSION=10.0
+    `ARG GRB_VERSION=10.0.2ARG GRB_SHORT_VERSION=10.0`
