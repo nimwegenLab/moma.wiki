@@ -1,20 +1,18 @@
-# MoMA usage
+## Table of contents
 
-- 1 [Setting up MoMA in \`.bashrc\` on
-    Scicore](#MoMAusage-trueSettingupMoMAin%60.bashrc%60onScicore)
-- 2 [Running MoMA on GPU nodes](#MoMAusage-RunningMoMAonGPUnodes)
-  - 2.1 [Connecting](#MoMAusage-Connecting)
-  - 2.2 [Running MoMA](#MoMAusage-RunningMoMA)
-  - 2.3 [Disconnecting](#MoMAusage-Disconnecting)
-- 3 [MoMA config file](#MoMAusage-MoMAconfigfile)
-  - 3.1 [Selecting the U-Net deep-learning
-        model](#MoMAusage-SelectingtheU-Netdeep-learningmodel)
-- 4 [Gurobi](#MoMAusage-Gurobi)
+- [Setting up MoMA in \`.bashrc\` on Scicore](#setting-up-moma-in-bashrc-on-scicore)
+- [Running MoMA on GPU nodes](#running-moma-on-gpu-nodes)
+  - [Connecting](#connecting)
+  - [Running MoMA](#running-moma)
+  - [Disconnecting](#disconnecting)
+- [MoMA config file](#moma-config-file)
+  - [Selecting the U-Net deep-learning model](#selecting-the-u-net-deep-learning-model)
+- [Gurobi](#gurobi)
 
-Setting up MoMA in \`.bashrc\` on Scicore
+## Setting up MoMA in \`.bashrc\` on Scicore
 
 To use MoMA on Scicore you need to add the corresponding Modules to
-.bashrc in your home-folder. E.g. by running:
+`.bashrc` in your home-folder. E.g. by running:
 
 ``` bash
 nano ~/.bashrc
@@ -29,7 +27,7 @@ There are three MoMA-instances on Scicore:
     module use /scicore/home/nimwegen/GROUP/Moma/MM_Analysis/stable_current
     ```
 
-2. testing:  This version is intended for testing by users. I will push
+2. testing: This version is intended for testing by users. I will push
     versions with new features here for testing by users. Add:
 
     ``` bash
@@ -43,12 +41,12 @@ There are three MoMA-instances on Scicore:
     module use /scicore/home/nimwegen/GROUP/Moma/MM_Analysis/unstable_current
     ```
 
-`Remarks:`
+> Remarks:
+> - The paths above are symbolic links to folder with the particular, current version. I keep backups of the version-folders for reproducibility.
+> - I will update the versions that the symbolic links point to as they become available (e.g. a new stable version). If you need/want to continue using a particular version, you will need to point your `.bashrc` to that particular version directly. However, I would prefer that we do not do this, so that we continuously test new versions and avoid version fragmentation. If you still want to do it, let me know and we can set it up.
+> - The versions of MoMA and U-Net deep-learning model and the used configuration file are output during export along with the analysis results. We therefore know, which version was used.
 
-- `The paths above are symbolic links to folder with the particular, current version. I keep backups of the version-folders for reproducibility.`
-- `` I will update the versions that the symbolic links point to as they become available (e.g. a new stable version). If you need/want to continue using a particular version, you will need to point your `.bashrc` to that particular version directly. However, I would prefer that we do not do this, so that we continuously test new versions and avoid version fragmentation. If you still want to do it, let me know and we can set it up. ``
-- `The versions of MoMA and U-Net deep-learning model and the used configuration file are output during export along with the analysis results. We therefore know, which version was used.`
-
+:warning:
 Adding a line to load the Moma module on bash startup might create
 conflict/slow down/reduce startup-times for bash-session in all other
 uses (VNC, Rstudio, etc). You should therefore consider running the
@@ -56,6 +54,7 @@ above commands manually, when you need to use MoMA or (alternatively)
 only add them to your `~/.bashrc` when you are regularly using MoMA
 during analysis-sessions (you can comment them out in meantime).
 
+:warning:
 These Moma modules are incompatible with the "legacy" preprocessing
 module.
 
@@ -66,10 +65,8 @@ you need to run MoMA on GPU-nodes of Scicore.
 
 ### Connecting
 
-To connect to a GPU-node for MoMA by running these two commands in the
+To connect to a GPU-node for starting a MoMA session by running these two commands in the
 same terminal:
-
-**Starting a MoMA session on a GPU compute node**
 
 ``` bash
 moma_gpu_session_start
@@ -78,8 +75,6 @@ moma_gpu_session_connect
 
 A session started with \`moma_gpu_session_start\` will time out after 6
 hours. To create a session with a 24 hours timeout run:
-
-**Starting a long MoMA GPU session**
 
 ``` bash
 moma_gpu_session_start -longsession
@@ -178,13 +173,13 @@ I categorize the settings conceptually in setting that affect:
 Explanation:
 
 - graphical user interface:
-  - GUI_NUMBER_OF_SHOWN_TIMESTEPS \[\]
-  - GUI_OPTIMIZE_ON_ILP_CHANGE: Controls if optimization will be
+  - `GUI_NUMBER_OF_SHOWN_TIMESTEPS \[\]`
+  - `GUI_OPTIMIZE_ON_ILP_CHANGE`: Controls if optimization will be
         performed on each user-modification during curation.
-- GUROBI_TIME_LIMIT: Time limit for the tracking optimization.
-- EXPORT_ASSIGNMENT_COSTS: Controls if assignment costs should be
+- `GUROBI_TIME_LIMIT`: Time limit for the tracking optimization.
+- `EXPORT_ASSIGNMENT_COSTS`: Controls if assignment costs should be
     exported. This is a developer option and should not be modified.
-- THRESHOLD_FOR_COMPONENT_SPLITTING: Sets an upper threshold for
+- `THRESHOLD_FOR_COMPONENT_SPLITTING`: Sets an upper threshold for
     component generation. Pixel probabilities above this threshold will
     be set to 1. Reducing this below 1 can avoid the generation of
     spurious child components and thus reduce the depth of the component
@@ -192,20 +187,20 @@ Explanation:
     cells. However, setting this value too low can create issues, when
     correct child components are not generated. A good initial value is
     \>0.99 when using this option.
-- SPINE_MEASUREMENT_POSITION_AVERAGING_MINIMUM_WINDOWSIZE: Minimum
+- `SPINE_MEASUREMENT_POSITION_AVERAGING_MINIMUM_WINDOWSIZE`: Minimum
     windows size for the window averaging the medial line positions in
     the calculation of the spine-length measurement.
-- SPINE_MEASUREMENT_POSITION_AVERAGING_MAXIMUM_WINDOWSIZE: Maximum
+- `SPINE_MEASUREMENT_POSITION_AVERAGING_MAXIMUM_WINDOWSIZE`: Maximum
     windows size for the window averaging the medial line positions in
     the calculation of the spine-length measurement.
-- SPINE_MEASUREMENT_MEDIALLINE_OFFSET_FROM_CONTOUR_ENDS: Minimal
+- `SPINE_MEASUREMENT_MEDIALLINE_OFFSET_FROM_CONTOUR_ENDS`: Minimal
     distance between the end of the medial line and the cell contour at
     either end of the cell.
-- THRESHOLD_FOR_COMPONENT_GENERATION \[0.5; **DO NOT CHANGE**\]: The
+- `THRESHOLD_FOR_COMPONENT_GENERATION` \[0.5; **DO NOT CHANGE**\]: The
     threshold that is used to generate components.  This value should
     not be changed from the default of .5, because it affects the
     measured cell-area/-size.
-- MAXIMUM_DOWNWARD_MOVEMENT: **(added in version v0.9.3)** This
+- `MAXIMUM_DOWNWARD_MOVEMENT`: **(added in version v0.9.3)** This
     parameter sets by how many pixel a cell is allowed to move
     downwards. Assignments with a position difference larger than this
     (between source and target) will not be considered. The unit pixels.
@@ -214,7 +209,7 @@ Explanation:
 
 ### Selecting the U-Net deep-learning model
 
-The setting `SEGMENTATION_MODEL_PATH`  in `mm.properties` sets the path
+The setting `SEGMENTATION_MODEL_PATH` in `mm.properties` sets the path
 to the UNet model file:
 
 ``` bash
