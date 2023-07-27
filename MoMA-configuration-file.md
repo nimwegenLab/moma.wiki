@@ -1,10 +1,8 @@
-# MoMA configuration file
-
-# Introduction
+## Introduction
 
 This page explains how to configure MoMA.
 
-# The mm.properties config file
+## The mm.properties config file
 
 MoMA settings are stored within a single configuration file. By default
 MoMA uses the configuration file located at:
@@ -23,13 +21,11 @@ moma -i /path/to/intput/image.tiff
 Users can specify a specific configuration file using the option \`-p
 CONFIG_FILE\`:
 
-**Using\`-p\` to specify a config-file.**
-
 ``` bash
 moma -p /path/to/other/mm.properties -i /path/to/intput/image.tiff
 ```
 
-# Obtaining the mm.properties file used for an analysis
+## Obtaining the mm.properties file used for an analysis
 
 In general, it is advisable to create a configuration file specifically
 for your analysis and to use it with the option \`-o\`. This ensures
@@ -42,7 +38,7 @@ export folder during export. This copy is used, when reloading the
 curation state of a GL, and can also be used to continue the analysis of
 the experiment or similar data.
 
-# Explanation of individual settings
+## Explanation of individual settings
 
 This section explains the setting in mm.properties in detail. I
 categorize the settings conceptually in setting that affect:
@@ -52,10 +48,8 @@ categorize the settings conceptually in setting that affect:
 - generation and optimization of the tracking problem
 - exporting the results
 
-The default config file for MoMA is shown below. It lies in the
+The default config file for MoMA is shown below (template). It lies in the
 directory \`.moma\` in home folder of the user.
-
-**MoMA config template**
 
 ``` bash
 import_path=/scicore/home/nimwegen/GROUP/MM_Data/Theo/20210428/preprocess/20210428_Theo_process_positions__output__20210503-161334/Pos21/Pos21_GL17/20210428_glc_spcm_1_MMStack_Pos21_GL17.tiff   
