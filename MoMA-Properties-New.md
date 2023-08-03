@@ -1,6 +1,7 @@
 # MoMA properties
 
-- [Introduction](#introduction)
+This page explains individual settings in the `mm.properties` file that is used to configure MoMA.
+
 - [About the mm.properties config file](#about-the-mmproperties-config-file)
 - [Obtaining the mm.properties file that was used to track a GL](#obtaining-the-mmproperties-file-that-was-used-to-track-a-gl)
 - [Explanation of individual settings](#explanation-of-individual-settings)
@@ -47,10 +48,6 @@
     - [EXPORT_ORIENTED_BOUNDING_BOX_MEASUREMENT](#export_oriented_bounding_box_measurement)
     - [EXPORT_PROBABILITY_AREA_MEASUREMENT](#export_probability_area_measurement)
   - [OLD EXPLANATION](#old-explanation)
-
-## Introduction
-
-This page explains how to configure MoMA.
 
 ## About the mm.properties config file
 
