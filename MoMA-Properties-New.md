@@ -75,11 +75,23 @@ This section explains the setting in `mm.properties` in detail. The settings can
 
 #### `GUI_SHOW_GROUND_TRUTH_EXPORT_FUNCTIONALITY`
 
-- This setting controls, if the export functionality for exporting ground-truth masks is shown in the GUI. When this setting is enabled, the GUI will look like this:
-- Options:
+- This setting controls, if the export functionality for exporting ground-truth masks is shown in the GUI. When this setting is enabled, the GUI will look like this
   | `GUI_SHOW_GROUND_TRUTH_EXPORT_FUNCTIONALITY=0` hides checkboxes to select frames for ground-truth export | `GUI_SHOW_GROUND_TRUTH_EXPORT_FUNCTIONALITY=1` shows checkboxes to select frames for ground-truth export (note the 3 checkboxes with green outline) |
   |---|---|
   |!["images/moma_gui/GUI_SHOW_GROUND_TRUTH_EXPORT_FUNCTIONALITY__FALSE.png"](images/moma_gui/GUI_SHOW_GROUND_TRUTH_EXPORT_FUNCTIONALITY__FALSE.png) | !["images/moma_gui/GUI_SHOW_GROUND_TRUTH_EXPORT_FUNCTIONALITY__FALSE.png"](images/moma_gui/GUI_SHOW_GROUND_TRUTH_EXPORT_FUNCTIONALITY__TRUE.png)|
+- During export the indexes of the selected frames will be exported to a CSV file within the export folder called `GroundTruthFrames__{GL_FILE_NAME}.csv`. For the example shown in the right screenshot its contents looks like this:
+
+  ```csv
+  input_image="/home/micha/Documents/01_work/15_moma_notes/02_moma_development/documentation/20230706-document-the-settings-in-mm-properties/20211026_VNG1040_AB6min_2h_1_MMStack_Pos7_GL12.tif"
+  ground_truth_mask_image="/home/micha/Documents/01_work/15_moma_notes/02_moma_development/documentation/20230706-document-the-settings-in-mm-properties/test_batch_run/export_data__test_batch_run/CellMasks__20211026_VNG1040_AB6min_2h_1_MMStack_Pos7_GL12.tif"
+
+  time_step
+  0
+  14
+  26
+  ```
+
+  Here, `input_image` is the path to the input TIFF that was processed by MoMA, `ground_truth_mask_image` is the path to the TIFF containing the corresponding ground truth masks, and the `time_step` column contains the selected frame-indices.
 
 #### `CELL_LABELS`
 
@@ -337,7 +349,7 @@ The algorithm for merging adjacent components is run on the probability map and 
   - Optimization times can vary strongly between datasets. It is therefore to test optimization times for your experiment. These are rough estimates for picking a sane starting values:
     - For experiments with exponentially growing cells, ~8 cell per growth-lane, and ~800 frames, `GUROBI_TIME_LIMIT=60` has been found sufficient to allow optimization to finish.
     - For experiments with heavy cell lysis (e.g. as for some antibiotic treatments, that which cause cell fragments), ~8 cell per growth-lane, and ~800 frames, `GUROBI_TIME_LIMIT=180` (ie. 3 minutes) has been found as reasonable value, that allows most of the GLs to finish optimization.
-- Default value [second]: `60.0`
+- Default value \[second\]: `60.0`
 
 #### `GUROBI_TIME_LIMIT_DURING_CURATION`
 
@@ -354,7 +366,7 @@ The algorithm for merging adjacent components is run on the probability map and 
 
     In this situation, try increasing `GUROBI_TIME_LIMIT_DURING_CURATION` observing such behavior.\
     You can also try reducing the optimization range slider in the GUI to confine optimization around the time-range, where you made modification.
-- Default value [second]: `15.0`
+- Default value \[second\]: `15.0`
 
 ### Export settings
 
@@ -389,6 +401,16 @@ The algorithm for merging adjacent components is run on the probability map and 
   where `j` is the  fit iteration index (which is bounded by `INTENSITY_FIT_ITERATIONS`).
 - Default value: 1e-3
 
+#### EXPORT_ORIENTED_BOUNDING_BOX_MEASUREMENT
+
+- Description:
+  - This flag sets whether to export the length of the oriented bounding box. The oriented bounding box is the enclosing rectangle with minimal area. The method for calculating it is describe in: [H. Freeman and R. Shapira. 1975. Determining the minimum-area encasing rectangle for an arbitrary closed curve. Commun. ACM 18, 7 (July 1975), 409–413.](https://doi.org/10.1145/360881.360919). The code is based on [this code from ImageJ](https://raw.githubusercontent.com/ndefrancesco/macro-frenzy/master/geometry/fitting/fitMinRectangle.ijm).
+- Options:
+  - `0`: disable the export
+  - `1`: enable the export
+- Default value: `1`
+
+
 ### OLD EXPLANATION
 
 Explanation:
@@ -402,5 +424,5 @@ Explanation:
 - SPINE_MEASUREMENT_POSITION_AVERAGING_MINIMUM_WINDOWSIZE: Minimum windows size for the window averaging the medial line positions in the calculation of the spine-length measurement.
 - SPINE_MEASUREMENT_POSITION_AVERAGING_MAXIMUM_WINDOWSIZE: Maximum windows size for the window averaging the medial line positions in the calculation of the spine-length measurement.
 - SPINE_MEASUREMENT_MEDIALLINE_OFFSET_FROM_CONTOUR_ENDS: Minimal distance between the end of the medial line and the cell contour at either end of the cell.
-- THRESHOLD_FOR_COMPONENT_GENERATION [0.5; DO NOT CHANGE]: The threshold that is used to generate components.  This value should not be changed from the default of .5, because it affects the measured cell-area/-size.
+- THRESHOLD_FOR_COMPONENT_GENERATION \[0.5; DO NOT CHANGE\]: The threshold that is used to generate components.  This value should not be changed from the default of .5, because it affects the measured cell-area/-size.
 - MAXIMUM_DOWNWARD_MOVEMENT: (added in version v0.9.3) This parameter sets by how many pixel a cell is allowed to move downwards. Assignments with a position difference larger than this (between source and target) will not be considered. The unit pixels. If the parameter is not set in the config-file, it will default to 50.
