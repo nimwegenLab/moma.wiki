@@ -401,7 +401,7 @@ The algorithm for merging adjacent components is run on the probability map and 
   where `j` is the  fit iteration index (which is bounded by `INTENSITY_FIT_ITERATIONS`).
 - Default value: 1e-3
 
-#### EXPORT_ORIENTED_BOUNDING_BOX_MEASUREMENT
+#### `EXPORT_ORIENTED_BOUNDING_BOX_MEASUREMENT`
 
 - Description:
   - This flag sets whether to export the length of the oriented bounding box. The oriented bounding box is the enclosing rectangle with minimal area. The method for calculating it is describe in: [H. Freeman and R. Shapira. 1975. Determining the minimum-area encasing rectangle for an arbitrary closed curve. Commun. ACM 18, 7 (July 1975), 409–413.](https://doi.org/10.1145/360881.360919). The code is based on [this code from ImageJ](https://raw.githubusercontent.com/ndefrancesco/macro-frenzy/master/geometry/fitting/fitMinRectangle.ijm).
@@ -410,6 +410,24 @@ The algorithm for merging adjacent components is run on the probability map and 
   - `1`: enable the export
 - Default value: `1`
 
+#### `EXPORT_PROBABILITY_AREA_MEASUREMENT`
+
+- Description:
+  - This flag sets whether to calculate the cell area using the probability maps.
+  - This method uses the cell mask in combination with the probability map to calculate cell size. It produces cell size estimates that are less noisy than calculating cell size using only the cell mask area. It does this by performing the following steps (see also the screenshot below for illustration):
+    1. Erode the cell mask by one pixel. Calculate the number of pixels in the eroded mask. This yields the "core area" $A_c$. Let us call this set of pixels $P_C$.
+    2. Dilate the cell mask by one pixel. Let us all this set of pixels $P_D$.
+    3. Calculate the relative compliment set of pixels between the _dilated_ and the _eroded_ cell masks: $P_B=P_D \backslash P_C$. This yields a region (roughly) 2 pixels wide along border of the cell mask.
+    4. Sum up pixel values in the probability map for pixels in set $P_C$. This yields the "border area" $A_b$. Note: Pixels in $P_B$ that overlap with pixels in $\tilde{P}_B$ of a neighboring cell are counted $1/2$.
+    5. The total cell area is then defined as: $A_{cell}=A_c+A_b$
+  - These example screenshots of a probability map and cell mask undergoing the operations above (note that the probability map also shows the cell below the cell of interest):
+    | probability map | cell mask | eroded mask: $P_E$ | dilated mask: $P_D$ | relative compliment: $P_B=P_D \backslash P_C$ |
+    |:---:|:---:|:---:|:---:|:---:|
+    | ![probability map](images/probability_map.png) | ![input cell mask](images/cell_mask.png) | ![eroded cell mask](images/eroded_cell_mask.png) | ![dilated cell mask](images/dilated_cell_mask.png) | ![cell mask relative compliment](images/relative_compliment_cell_mask.png) |
+- Options:
+  - `0`: Do not export the cell size using probability maps.
+  - `1`: Export the cell size using probability maps.
+- Default value: `1`
 
 ### OLD EXPLANATION
 
