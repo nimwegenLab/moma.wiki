@@ -1,3 +1,6 @@
+> WARNING: This document is outdated. It will be updated soon.
+> - Check to what extent this document is still relevant. Compare it with the MoMA-introductiory-tutorial.md.
+
 ## Table of contents
 
 - [Setting up MoMA in \`.bashrc\` on Scicore](#setting-up-moma-in-bashrc-on-scicore)
