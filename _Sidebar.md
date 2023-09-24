@@ -8,7 +8,6 @@
 * [MoMA-usage](MoMA-usage)
 * [Preprocessing](Preprocessing)
 * [Running-deepMoMA-on-a-Scicore-GPU-node](Running-deepMoMA-on-a-Scicore-GPU-node)
-* [Test-page](Test-page)
 * [Training-U-Net-models](Training-U-Net-models)
 * [index](index)
 * [mmpreprocessingpy-documentation](mmpreprocessingpy-documentation)

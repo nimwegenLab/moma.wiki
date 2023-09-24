@@ -1,9 +1,16 @@
+> WARNING: THIS IS A DRAFT VERSION. IT IS NOT YET READY FOR USE.
+> - TODO: Ensure that no reference to `/scicore` and `/scicore/home/nimwegen` are left in the tutorial (see below for details)
+> - TODO: Update path to /scicore/home/nimwegen/GROUP/MM_Data/Lis/20211026/
+> - TODO: Update path to /scicore/home/nimwegen/GROUP/Moma/Moma_Tutorial
+> - TODO: Update/remove sections about `module use`: `/scicore/home/nimwegen/GROUP/Moma/MM_Analysis`
+>   - add the correct setup to [Prerequisites](#prerequisites) and link to setup instructions for `mome-module` and `moma-preprocessing-module`
+> - TODO: Adapt/remove sections `Setting up MoMA on SciCORE` and `Starting a rsession on a GPU node`; move scicore-specific information to private wiki
+> - TODO: Add reference to MoMA batch-run script to section `Processing in MoMA`
+
 ## Table of contents
 
 - [Prerequisites](#prerequisites)
 - [Introduction](#introduction)
-  - [Location of tutorial files on Scicore](#location-of-tutorial-files-on-scicore)
-- [Accessing the node worker-nimwegen with a VNC client](#accessing-the-node-worker-nimwegen-with-a-vnc-client)
 - [Preprocessing](#preprocessing)
   - [Generating the template image](#generating-the-template-image)
   - [Generating the template configuration](#generating-the-template-configuration)
@@ -25,113 +32,19 @@
     - [Using deferred optimization to reduce curation time](#using-deferred-optimization-to-reduce-curation-time)
     - [Filtering assignments using the fluorescence intensity (version 0.9 and above)](#filtering-assignments-using-the-fluorescence-intensity-version-09-and-above)
 
+## Introduction
+
+This tutorial explains how to use MoMA to track cells in a growth lane. It is divided into two parts:
+
+1. [Preprocessing](#preprocessing): This part explains how to preprocess the data before analyzing it with MoMA.
+2. [Processing in MoMA](#processing-in-moma): This part explains how to track cells in a growth lane with MoMA and perform manual curation.
+
 ## Prerequisites
 
 This tutorial assumes:
 
-1. You have configured MoMA and corresponding mm.properties file in your home directory.
-
-## Introduction
-
-This document gives a walk through of how to process an experiment with
-MoMA on the Scicore cluster. It explains:
-
-1. How to setup and connect to VNC session on sciCore.
-2. How to preprocess data for anlysis with MoMA.
-3. How to process that data with MoMA.
-
-The experiment/dataset that we will use is located here:
-
-``` bash
-/scicore/home/nimwegen/GROUP/MM_Data/Lis/20211026/20211026_VNG1040_AB6min_2h_1
-```
-
-with the corresponding flat-field images:
-
-``` bash
-/scicore/home/nimwegen/GROUP/MM_Data/Lis/20211026/20211026_gfpflatfield_1
-```
-
-#### Location of tutorial files on Scicore
-
-The resulting files from the following sections are located here:
-
-``` bash
-/scicore/home/nimwegen/GROUP/Moma/Moma_Tutorial/dataset_1
-```
-
- The template image and configuration of the preprocessing are located
-here:
-
-``` bash
-/scicore/home/nimwegen/GROUP/Moma/Moma_Tutorial/dataset_1/TEMPLATE
-```
-
-You can use these files for reference and as a starting point for your
-own preprocessing.
-
-## Accessing the node *worker-nimwegen* with a VNC client
-
-To follow the steps below, you need a remote graphic access to the
-*worker-nimwegen* node. We do this using
-[VNC](https://en.wikipedia.org/wiki/Virtual_Network_Computing).
-
-To start a TurboVNC server instance, first connect via SSH to the worker
-node:
-
-``` bash
-ssh YOUR_USER@worker-nimwegen.scicore.unibas.ch
-```
-
-Now start a TurboVNC server session for your user:
-
-``` bash
-/opt/TurboVNC/bin/vncserver
-```
-
-Output should look like:
-
-![VNC output](attachments/314948158/314960439.png)
-
-Note down the display number (in this case '3'). You use it to connect
-to this VNC instance.
-
-**Additional information:**
-
-- You can see a list of running sessions like so:
-
-    ``` bash
-    /opt/TurboVNC/bin/vncserver -list
-    ```
-
-- To kill a session run:
-
-    ``` bash
-    /opt/TurboVNC/bin/vncserver -kill :<DISPLAY>
-    ```
-
-Now forward the port of the VNC session. Run this on your local machine:
-
-``` bash
-ssh -L 59<DISPLAY>:127.0.0.1:59<DISPLAY> YOUR_USER@worker-nimwegen.scicore.unibas.ch
-```
-
-Here \<DISPLAY\> needs to be replaced for '03' for the session that we
-started above. So in this case:
-
-![VNC display](attachments/314948158/318275148.png)
-
-You need to install a VNC client like TurboVNC on your PC to connect to
-the VNC session. With TurboVNC you would connect to the session above
-like so:
-
-![VNC connection](attachments/314948158/314960457.png)
-
-After entering your password you have access to the VNC session. To
-launch a minimalistic windows manager, run a command `icewm` in the
-terminal:
-
-<img src="attachments/314948158/314960464.png" width="400">
+- You have correctly setup and configured MoMA and a functioning mm.properties file in your home directory.
+- You have a dataset that you want to process. An example dataset is located [here](https://github.com/nimwegenLab/moma/wiki/moma-datasets).
 
 ## Preprocessing
 

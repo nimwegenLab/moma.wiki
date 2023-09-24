@@ -1,3 +1,6 @@
+> WARNING: THIS IS A DRAFT VERSION. IT IS NOT YET READY FOR USE.
+> - TODO: merge this with MoMA-Properties-New.md
+
 ## Introduction
 
 This page explains how to configure MoMA.
