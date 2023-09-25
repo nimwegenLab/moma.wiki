@@ -1,9 +1,9 @@
 > WARNING: THIS IS A DRAFT VERSION. IT IS NOT YET READY FOR USE.
 > - DONE: Update path to /scicore/home/nimwegen/GROUP/MM_Data/Lis/20211026/
 > - DONE: Update path to /scicore/home/nimwegen/GROUP/Moma/Moma_Tutorial/dataset_1
-> - TODO: Update/remove sections about `module use`: `/scicore/home/nimwegen/GROUP/Moma/MM_Analysis`
+> - DONE: Update/remove sections about `module use`: `/scicore/home/nimwegen/GROUP/Moma/MM_Analysis`
 >   - add the correct setup to [Prerequisites](#prerequisites) and link to setup instructions for `mome-module` and `moma-preprocessing-module`
-> - TODO: Adapt/remove sections `Setting up MoMA on SciCORE` and `Starting a rsession on a GPU node`; move scicore-specific information to private wiki
+> - DONE: Adapt/remove sections `Setting up MoMA on SciCORE` and `Starting a session on a GPU node`; move scicore-specific information to private wiki
 > - TODO: Add reference to MoMA batch-run script to section `Processing in MoMA`
 > - TODO: Ensure that no reference to `/scicore` and `/scicore/home/nimwegen` are left in the tutorial (see below for details)
 > - TODO: Split tutorial into two parts: 1) Preprocessing and 2) Processing in MoMA
@@ -22,10 +22,6 @@
   - [Running the preprocessing](#running-the-preprocessing)
   - [Overview of the preprocessed data](#overview-of-the-preprocessed-data)
 - [Processing in MoMA](#processing-in-moma)
-  - [Setting up MoMA on SciCORE](#setting-up-moma-on-scicore)
-  - [Starting a session on a GPU node](#starting-a-session-on-a-gpu-node)
-    - [Connecting](#connecting)
-    - [Disconnecting](#disconnecting)
   - [Tracking and curating a growth lane with MoMA](#tracking-and-curating-a-growth-lane-with-moma)
     - [Opening a GL and running first optimization](#opening-a-gl-and-running-first-optimization)
     - [Basic GUI interaction](#basic-gui-interaction)
