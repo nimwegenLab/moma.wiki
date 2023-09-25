@@ -4,7 +4,7 @@
 * [Developer-Documentation](Developer-Documentation)
 * [MoMA batch processing](moma-batch-processing)
 * [MoMA-configuration-file](MoMA-configuration-file)
-* [MoMA-introductory-tutorial](MoMA-introductory-tutorial)
+* [MoMA-introductory-tutorial](MoMA-tutorial-introduction)
 * [MoMA-usage](MoMA-usage)
 * [Preprocessing](Preprocessing)
 * [Running-deepMoMA-on-a-Scicore-GPU-node](Running-deepMoMA-on-a-Scicore-GPU-node)

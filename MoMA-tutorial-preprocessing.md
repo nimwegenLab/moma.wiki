@@ -1,5 +1,5 @@
 :warning:
-This is **part 1** of the MoMA tutorial. It explains how to preprocess data for analysis it with MoMA. Please read the **[tutorial introduction](MoMA-introductory-tutorial)** for the tutorial overview and prerequists to follow the tutorial.
+This is **part 1** of the MoMA tutorial. It explains how to preprocess data for analysis it with MoMA. Please read the **[tutorial introduction](MoMA-tutorial-introduction)** for the tutorial overview and prerequisites to follow the tutorial.
 
 :warning:
 This section assumes that you have correctly setup the preprocessing module on your system. Please read the **[installation guide](installation-guide)** on how to setup the preprocessing.

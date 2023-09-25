@@ -5,7 +5,7 @@ Is an image analysis application for tracking rod-shaped bacteria grown in a Mot
 To get started, read our
 
 * **[Installation guide](Installation-guide)**
-* **[MoMA introductory tutorial](MoMA-introductory-tutorial)**
+* **[MoMA introductory tutorial](MoMA-tutorial-introduction)**
 
 and download
 

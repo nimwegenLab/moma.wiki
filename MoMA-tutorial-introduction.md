@@ -10,8 +10,8 @@
 
 This tutorial explains how to use MoMA to track cells in a growth lane. It is divided into two parts:
 
-1. [Preprocessing](#preprocessing): This part explains how to preprocess the data before analyzing it with MoMA.
-2. [Processing in MoMA](MoMA-tutorial): This part explains how to track cells in a growth lane with MoMA and perform manual curation.
+1. [Preprocessing](MoMA-tutorial-preprocessing): This part explains how to preprocess the data before analyzing it with MoMA.
+2. [Processing in MoMA](MoMA-tutorial-tracking): This part explains how to track cells in a growth lane with MoMA and perform manual curation.
 
 ## Prerequisites
 
