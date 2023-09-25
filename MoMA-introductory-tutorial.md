@@ -7,10 +7,10 @@
 > - DONE: Add reference to MoMA batch-run script to section `Processing in MoMA`
 > - DONE: Ensure that no reference to `/scicore` and `/scicore/home/nimwegen` are left in the tutorial (see below for details)
 > - DONE: Remove/fix all references to https://wiki.biozentrum.unibas.ch
+> - DONE: Remove all references to Scicore
+> - TODO: Add link to page on mm.properties in this sentences: "You have correctly setup and configured MoMA and a correctly configured `mm.properties` file in your home directory."
 > - TODO: Split tutorial into two parts: 1) Preprocessing and 2) Processing in MoMA
 > - TODO: Rename `introductory-tutorial` -> `tutorial`
-> - TODO: Remove all references to Scicore
-> - TODO: Add link to page on mm.properties in this sentences: "You have correctly setup and configured MoMA and a correctly configured `mm.properties` file in your home directory."
 
 ## Table of contents
 
@@ -154,9 +154,7 @@ located here:
 
 To generate a template configuration file follow these steps:
 
-1. Create a new config file in your template folder (a good graphical
-    text editor on sciCORE is Pluma; which is default) and copy the
-    following to it:
+1. Create a new config file in your template folder and copy the following to it:
 
     ``` json
     {
@@ -428,10 +426,7 @@ each position:
 |----|----|----|
 | <img src="attachments/314948158/314960269.png" width="15500"> | <img src="attachments/314948158/314960304.png" width="280"> | <img src="attachments/314948158/314960307.png" width="280"> <img src="attachments/314948158/314960321.png" width="280"> |
 
-The files in the log folder are intended for debugging. For example, the
-bash-script *slurm_Pos0.sh* is the script was run to process *Pos0* on
-the sciCORE cluster as a SLURM job. The *slurm_Pos0.log* contains the
-log-output from that bash-script.
+The files in the log folder are intended for debugging. For example, the bash-script *slurm_Pos0.sh* is the script was run to process *Pos0*. The *slurm_Pos0.log* contains the log-output from that bash-script.
 
 | Content of the log folder. | Content of *slurm_Pos0.log*. It contains information on the preprocessing settings and the shift that was measured during image registration. |
 |----|----|
