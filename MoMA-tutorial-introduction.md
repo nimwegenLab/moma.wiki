@@ -1,6 +1,3 @@
-> WARNING: THIS IS A DRAFT VERSION. IT IS NOT YET READY FOR USE.
-> - TODO: Rename `introductory-tutorial` -> `tutorial`
-
 ## Table of contents
 
 - [Introduction](#introduction)
