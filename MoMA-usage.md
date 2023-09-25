@@ -1,5 +1,6 @@
 > WARNING: This document is outdated. It will be updated soon.
 > - Check to what extent this document is still relevant. Compare it with the MoMA-introductiory-tutorial.md.
+> - TODO: Remove `module use`-commands from this document. Refer instead to the setup instructions.
 
 ## Table of contents
 

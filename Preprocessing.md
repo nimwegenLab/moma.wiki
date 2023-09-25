@@ -1,3 +1,6 @@
+> WARNING: This document is outdated. It will be updated soon.
+> - TODO: Remove `module use`-commands from this document. Refer instead to the setup instructions.
+
 ## Introduction
 
 This page is short reference on the module mmpreprocessingpy  for

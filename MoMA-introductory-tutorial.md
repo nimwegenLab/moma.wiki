@@ -1,12 +1,15 @@
 > WARNING: THIS IS A DRAFT VERSION. IT IS NOT YET READY FOR USE.
-> - TODO: Ensure that no reference to `/scicore` and `/scicore/home/nimwegen` are left in the tutorial (see below for details)
-> - TODO: Update path to /scicore/home/nimwegen/GROUP/MM_Data/Lis/20211026/
-> - TODO: Update path to /scicore/home/nimwegen/GROUP/Moma/Moma_Tutorial
+> - DONE: Update path to /scicore/home/nimwegen/GROUP/MM_Data/Lis/20211026/
+> - DONE: Update path to /scicore/home/nimwegen/GROUP/Moma/Moma_Tutorial/dataset_1
 > - TODO: Update/remove sections about `module use`: `/scicore/home/nimwegen/GROUP/Moma/MM_Analysis`
 >   - add the correct setup to [Prerequisites](#prerequisites) and link to setup instructions for `mome-module` and `moma-preprocessing-module`
 > - TODO: Adapt/remove sections `Setting up MoMA on SciCORE` and `Starting a rsession on a GPU node`; move scicore-specific information to private wiki
 > - TODO: Add reference to MoMA batch-run script to section `Processing in MoMA`
+> - TODO: Ensure that no reference to `/scicore` and `/scicore/home/nimwegen` are left in the tutorial (see below for details)
 > - TODO: Split tutorial into two parts: 1) Preprocessing and 2) Processing in MoMA
+> - TODO: Rename `introductory-tutorial` -> `tutorial`
+> - TODO: Remove/fix all references to https://wiki.biozentrum.unibas.ch
+> - TODO: Remove all references to Scicore
 
 ## Table of contents
 
@@ -47,12 +50,21 @@ This tutorial assumes:
 - You have correctly setup and configured MoMA and a functioning mm.properties file in your home directory.
 - You have a dataset that you want to process. An example dataset is located [here](https://github.com/nimwegenLab/moma/wiki/moma-datasets).
 
-It also uses the following space-holder variables that you will have to replace with the correct paths:
+### Paths used in this tutorial
 
-- `<PATH_TO_FIRST_OME_TIF_MEASUREMENT_FILE>`: This is the path to the first OME-TIFF file of the dataset that you want to process. It will be something like `/path/to/my/dataset/dataset.ome.tif`, where the folder `/path/to/my/dataset/` may contain additional files of the OME-TIFF stack, e.g.: `dataset_1.ome.tif`, `dataset_2.ome.tif`, etc.
-- `<PATH_TO_FIRST_OME_TIF_FLATFIELD_FILE>`: This is the path to the first OME-TIFF file of the flatfield images that correspond to the dataset that you want to process. It will be something like `/path/to/my/flatfield/flatfield.ome.tif`, where the folder `/path/to/my/flatfield/` may contain additional files of the OME-TIFF stack, e.g.: `flatfield_1.ome.tif`, `flatfield_2.ome.tif`, etc.
+It also uses the following space-holder variables that you will have to replace with the correct paths.
+
+:warning:
+The space-holder variables are also used in the example-scripts, commands and code-snippets in this tutorial. You will have to replace them there as well.
+
+- `<PATH_TO_FIRST_OME_TIF_MEASUREMENT_FILE>`: Path to the first OME-TIFF file of the dataset that you want to process. It will be something like `/path/to/my/dataset/dataset.ome.tif`, where the folder `/path/to/my/dataset/` may contain additional files of the OME-TIFF stack, e.g.: `dataset_1.ome.tif`, `dataset_2.ome.tif`, etc.
+- `<PATH_TO_FIRST_OME_TIF_FLATFIELD_FILE>`: Path to the first OME-TIFF file of the flatfield images that correspond to the dataset that you want to process. It will be something like `/path/to/my/flatfield/flatfield.ome.tif`, where the folder `/path/to/my/flatfield/` may contain additional files of the OME-TIFF stack, e.g.: `flatfield_1.ome.tif`, `flatfield_2.ome.tif`, etc.
+- `<ANALYSIS_DIRECTORY>`: Folder-path where the analysis results will be stored. It will contain the preprocessed-data, the template for splitting growthlanes and the final tracking results (this will become apparent during the tutorial).
 
 ## Preprocessing
+
+:warning:
+This section assumes that you have correctly setup the preprocessing module on your system. Please read the [installation guide](installation-guide) on how to setup the preprocessing.
 
 The preprocessing performs the following steps on the full frame images
 in the OME-TIFF stack that was captured with MicroManager:
@@ -140,7 +152,7 @@ parameters [here](Preprocessing_301745659.html). The reference file is
 located here:
 
 ``` bash
-/scicore/home/nimwegen/GROUP/Moma/Moma_Tutorial/dataset_1/TEMPLATE/template_config.json
+<ANALYSIS_DIRECTORY>/TEMPLATE/template_config.json
 ```
 
 To generate a template configuration file follow these steps:
@@ -262,9 +274,6 @@ do
         ROTATIONS[$f]=$ROTATION
 done
 
-module purge 
-module load MMPreproc
-
 source mm_dispatch_preprocessing.sh
 mm_dispatch_preprocessing
 ```
@@ -273,20 +282,20 @@ We adapt the template in order to process positions Pos1 and Pos7 of the
 experiment and save the preprocessed data to the folder:
 
 ``` bash
-/scicore/home/nimwegen/GROUP/Moma/Moma_Tutorial/dataset_1/preprocessed_data
+<ANALYSIS_DIRECTORY>/preprocessed_data
 ```
 
 This is the adapted bash-script (located at
-/scicore/home/nimwegen/GROUP/Moma/Moma_Tutorial/dataset_1/process_positions.sh):
+<ANALYSIS_DIRECTORY>/process_positions.sh):
 
 ``` bash
 #!/bin/bash
 
-PREPROC_DIR_TPL="/scicore/home/nimwegen/GROUP/Moma/Moma_Tutorial/dataset_1/preprocessed_data/mmpreproc_%s/"
+PREPROC_DIR_TPL="<ANALYSIS_DIRECTORY>/preprocessed_data/mmpreproc_%s/"
 RAW_PATH="<PATH_TO_FIRST_OME_TIF_MEASUREMENT_FILE>"
 FLATFIELD_PATH="<PATH_TO_FIRST_OME_TIF_FLATFIELD_FILE>"
 
-GL_DETECTION_TEMPLATE_PATH="/scicore/home/nimwegen/GROUP/Moma/Moma_Tutorial/dataset_1/TEMPLATE/template_config.json"
+GL_DETECTION_TEMPLATE_PATH="<ANALYSIS_DIRECTORY>/TEMPLATE/template_config.json"
 
 POS_NAMES=(Pos0 Pos7)
 
@@ -310,9 +319,6 @@ do
         f=`echo $f - 1 | bc`
         ROTATIONS[$f]=$ROTATION
 done
-
-module purge 
-module load MMPreproc
 
 source mm_dispatch_preprocessing.sh
 mm_dispatch_preprocessing
@@ -359,17 +365,6 @@ For an explanation of the remaining parameters please see
 
 ### Running the preprocessing
 
-To run the bash-script you have to add the preprocessing module to your
-`.bashrc`:
-
-``` bash
-module use /scicore/home/nimwegen/GROUP/Moma/MM_Analysis/preprocessing_20211105_b6d454f0
-```
-
-**Note:** You have to uncomment the corresponding MoMA module while
-using the preprocessing and readd it afterwards as explained
-[here](https://wiki.biozentrum.unibas.ch/display/BZRGEN01/Preprocessing).
-
 Open a terminal window and navigate to the location of the bash script.
 If you created a new file from scratch you will have to first make it
 executable using the command `chmod`. Then launch it:
@@ -393,7 +388,7 @@ Here will give an overview of the data that the preprocessing outputs.
 It located here:
 
 ``` bash
-/scicore/home/nimwegen/GROUP/Moma/Moma_Tutorial/dataset_1/preprocessed_data
+<ANALYSIS_DIRECTORY>/preprocessed_data
 ```
 
 This is a screenshot of that folder:
@@ -448,91 +443,15 @@ log-output from that bash-script.
 
 ## Processing in MoMA
 
+:warning:
+This section assumes that you have correctly setup the MoMA module on your system. Please read the [installation guide](installation-guide) on how to setup the preprocessing.
+
 This section explains how to track cells in GL ROI TIFF-stack. This can
 be broke down into three steps:
 
 1. load the TIFF stack and run tracking
 2. curate tracking results
 3. export tracking results to disk
-
-You should run MoMA on a GPU node of the SciCORE cluster in order to get
-optimal performance.
-
-All command below should be run within the VNC session (or terminals
-within that session) that setup at the start of this tutorial.
-
-**Notes:** You can run MoMA without GPU. However, loading the dataset
-will take much longer. Everything else will perform equally fast.
-
-### Setting up MoMA on SciCORE
-
-To use MoMA on Scicore you need to add the corresponding Modules to
-.bashrc in your home-folder. E.g. by running:
-
-``` bash
-nano ~/.bashrc
-```
-
-To run use MoMA in its most stable version add this line to your
-.bashrc.
-
-``` bash
-module use /scicore/home/nimwegen/GROUP/Moma/MM_Analysis/stable_current
-```
-
-**Important:**
-
-1. Most MoMA users run the testing version, which is intended for users
-    testing. The reason, is that new features and fixes are pushed to
-    this version. For this version add (if in doubt, ask Michael):
-
-    ``` bash
-     module use /scicore/home/nimwegen/GROUP/Moma/MM_Analysis/testing_current
-    ```
-
-2. You must comment the .bashrc entry for the preprocessing, when
-    adding this line to your .bashrc. So *comment* out this line:
-
-    ``` bash
-    module use /scicore/home/nimwegen/GROUP/Moma/MM_Analysis/preprocessing_20211105_b6d454f0
-    ```
-
-After modifying your .bashrc, either start a new bash-terminal or run
-
-``` bash
-source ~/.bashrc
-```
-
-to add the changes to your current bash-terminal.
-
-### Starting a session on a GPU node
-
-#### Connecting
-
-To connect to a GPU-node for MoMA by running these two commands in the
-same terminal:
-
-``` bash
->> moma_gpu_session_start
->> moma_gpu_session_connect
-```
-
-It should look like this:
-
-<img src="attachments/314948158/314960623.png" width="500">
-
-#### Disconnecting
-
-When you finish your analysis, disconnect simple type \`exit\` twice,
-i.e.:
-
-``` bash
->> exit
->> exit
-```
-
-The first command disconnects from the session on the GPU-node. The
-second one closes it.
 
 ### Tracking and curating a growth lane with MoMA
 
@@ -543,7 +462,7 @@ functionality. To start moma with this GL run this command in the GPU
 node terminal:
 
 ``` bash
-moma -tmax 480 -i /scicore/home/nimwegen/GROUP/Moma/Moma_Tutorial/dataset_1/preprocessed_data/Pos7/Pos7_GL12/20211026_VNG1040_AB6min_2h_1_MMStack_Pos7_GL12.tif
+moma -tmax 480 -i <ANALYSIS_DIRECTORY>/preprocessed_data/Pos7/Pos7_GL12/20211026_VNG1040_AB6min_2h_1_MMStack_Pos7_GL12.tif
 ```
 
 This will start MoMA to analyze the first 480 frames:
