@@ -6,9 +6,9 @@
 > - DONE: Adapt/remove sections `Setting up MoMA on SciCORE` and `Starting a session on a GPU node`; move scicore-specific information to private wiki
 > - DONE: Add reference to MoMA batch-run script to section `Processing in MoMA`
 > - DONE: Ensure that no reference to `/scicore` and `/scicore/home/nimwegen` are left in the tutorial (see below for details)
+> - DONE: Remove/fix all references to https://wiki.biozentrum.unibas.ch
 > - TODO: Split tutorial into two parts: 1) Preprocessing and 2) Processing in MoMA
 > - TODO: Rename `introductory-tutorial` -> `tutorial`
-> - TODO: Remove/fix all references to https://wiki.biozentrum.unibas.ch
 > - TODO: Remove all references to Scicore
 > - TODO: Add link to page on mm.properties in this sentences: "You have correctly setup and configured MoMA and a correctly configured `mm.properties` file in your home directory."
 
@@ -322,7 +322,7 @@ mm_dispatch_preprocessing
 ```
 
 The parameters that were changed/added above are (an explanation of all
-parameters can be found [here](https://wiki.biozentrum.unibas.ch/display/BZRGEN01/Preprocessing)):
+parameters can be found [here](Preprocessing)):
 
 - PREPROC_DIR_TPL: Path to the output folder where the preprocessed
     data will be stored.  
@@ -357,8 +357,7 @@ parameters can be found [here](https://wiki.biozentrum.unibas.ch/display/BZRGEN0
     the rotation angle than the preprocessing code. Hence we enter 90.0
     instead of the -90.0 that we determined before.
 
-For an explanation of the remaining parameters please see
-[here](https://wiki.biozentrum.unibas.ch/display/BZRGEN01/Preprocessing).
+For an explanation of the remaining parameters please see [here](Preprocessing).
 
 ### Running the preprocessing
 
