@@ -6,6 +6,7 @@
 >   - add the correct setup to [Prerequisites](#prerequisites) and link to setup instructions for `mome-module` and `moma-preprocessing-module`
 > - TODO: Adapt/remove sections `Setting up MoMA on SciCORE` and `Starting a rsession on a GPU node`; move scicore-specific information to private wiki
 > - TODO: Add reference to MoMA batch-run script to section `Processing in MoMA`
+> - TODO: Split tutorial into two parts: 1) Preprocessing and 2) Processing in MoMA
 
 ## Table of contents
 
@@ -45,6 +46,11 @@ This tutorial assumes:
 
 - You have correctly setup and configured MoMA and a functioning mm.properties file in your home directory.
 - You have a dataset that you want to process. An example dataset is located [here](https://github.com/nimwegenLab/moma/wiki/moma-datasets).
+
+It also uses the following space-holder variables that you will have to replace with the correct paths:
+
+- `<PATH_TO_FIRST_OME_TIF_MEASUREMENT_FILE>`: This is the path to the first OME-TIFF file of the dataset that you want to process. It will be something like `/path/to/my/dataset/dataset.ome.tif`, where the folder `/path/to/my/dataset/` may contain additional files of the OME-TIFF stack, e.g.: `dataset_1.ome.tif`, `dataset_2.ome.tif`, etc.
+- `<PATH_TO_FIRST_OME_TIF_FLATFIELD_FILE>`: This is the path to the first OME-TIFF file of the flatfield images that correspond to the dataset that you want to process. It will be something like `/path/to/my/flatfield/flatfield.ome.tif`, where the folder `/path/to/my/flatfield/` may contain additional files of the OME-TIFF stack, e.g.: `flatfield_1.ome.tif`, `flatfield_2.ome.tif`, etc.
 
 ## Preprocessing
 
@@ -277,8 +283,8 @@ This is the adapted bash-script (located at
 #!/bin/bash
 
 PREPROC_DIR_TPL="/scicore/home/nimwegen/GROUP/Moma/Moma_Tutorial/dataset_1/preprocessed_data/mmpreproc_%s/"
-RAW_PATH="/scicore/home/nimwegen/GROUP/MM_Data/Lis/20211026/20211026_VNG1040_AB6min_2h_1/20211026_VNG1040_AB6min_2h_1_MMStack.ome.tif"
-FLATFIELD_PATH="/scicore/home/nimwegen/GROUP/MM_Data/Lis/20211026/20211026_gfpflatfield_1/20211026_gfpflatfield_1_MMStack.ome.tif"   
+RAW_PATH="<PATH_TO_FIRST_OME_TIF_MEASUREMENT_FILE>"
+FLATFIELD_PATH="<PATH_TO_FIRST_OME_TIF_FLATFIELD_FILE>"
 
 GL_DETECTION_TEMPLATE_PATH="/scicore/home/nimwegen/GROUP/Moma/Moma_Tutorial/dataset_1/TEMPLATE/template_config.json"
 
