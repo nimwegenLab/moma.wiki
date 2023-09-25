@@ -11,5 +11,5 @@
 * [Training-U-Net-models](Training-U-Net-models)
 * [index](index)
 * [mmpreprocessingpy-documentation](mmpreprocessingpy-documentation)
-* [MoMA-Properties-New](MoMA-Properties-New)
+* [MoMA-Properties-New](MoMA-Properties)
 * [Requirements](Requirements)

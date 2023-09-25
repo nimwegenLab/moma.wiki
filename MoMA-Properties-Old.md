@@ -1,4 +1,4 @@
-* [MoMA-Properties-New](MoMA-Properties-New)
+* [MoMA-Properties-New](MoMA-Properties)
 
 MoMA exposes some parameters to the user in two properties files. One contains default parameters for all available parameters and will be loaded every time MoMA is started, the other can optionally be used via a command line parameter and only needs to contain those properties that should diverge from the values set in the global properties file.
 
