@@ -13,4 +13,3 @@
 - [Preprocessing](Preprocessing)
 - [How to train U-Net models](Training-U-Net-models)
 - [Preprocessing documentation](MoMA-Preprocessing-Documentation)
-- [Running-deepMoMA-on-a-Scicore-GPU-node](Running-deepMoMA-on-a-Scicore-GPU-node)
