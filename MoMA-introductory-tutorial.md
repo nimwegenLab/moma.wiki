@@ -1,14 +1,4 @@
 > WARNING: THIS IS A DRAFT VERSION. IT IS NOT YET READY FOR USE.
-> - DONE: Update path to /scicore/home/nimwegen/GROUP/MM_Data/Lis/20211026/
-> - DONE: Update path to /scicore/home/nimwegen/GROUP/Moma/Moma_Tutorial/dataset_1
-> - DONE: Update/remove sections about `module use`: `/scicore/home/nimwegen/GROUP/Moma/MM_Analysis`
->   - add the correct setup to [Prerequisites](#prerequisites) and link to setup instructions for `mome-module` and `moma-preprocessing-module`
-> - DONE: Adapt/remove sections `Setting up MoMA on SciCORE` and `Starting a session on a GPU node`; move scicore-specific information to private wiki
-> - DONE: Add reference to MoMA batch-run script to section `Processing in MoMA`
-> - DONE: Ensure that no reference to `/scicore` and `/scicore/home/nimwegen` are left in the tutorial (see below for details)
-> - DONE: Remove/fix all references to https://wiki.biozentrum.unibas.ch
-> - DONE: Remove all references to Scicore
-> - DONE: Add link to page on mm.properties in this sentences: "You have correctly setup and configured MoMA and a correctly configured `mm.properties` file in your home directory."
 > - TODO: Split tutorial into two parts: 1) Preprocessing and 2) Processing in MoMA
 > - TODO: Rename `introductory-tutorial` -> `tutorial`
 
