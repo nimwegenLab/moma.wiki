@@ -5,7 +5,7 @@
 >   - add the correct setup to [Prerequisites](#prerequisites) and link to setup instructions for `mome-module` and `moma-preprocessing-module`
 > - DONE: Adapt/remove sections `Setting up MoMA on SciCORE` and `Starting a session on a GPU node`; move scicore-specific information to private wiki
 > - DONE: Add reference to MoMA batch-run script to section `Processing in MoMA`
-> - TODO: Ensure that no reference to `/scicore` and `/scicore/home/nimwegen` are left in the tutorial (see below for details)
+> - DONE: Ensure that no reference to `/scicore` and `/scicore/home/nimwegen` are left in the tutorial (see below for details)
 > - TODO: Split tutorial into two parts: 1) Preprocessing and 2) Processing in MoMA
 > - TODO: Rename `introductory-tutorial` -> `tutorial`
 > - TODO: Remove/fix all references to https://wiki.biozentrum.unibas.ch
