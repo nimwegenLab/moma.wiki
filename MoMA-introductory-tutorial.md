@@ -4,12 +4,13 @@
 > - DONE: Update/remove sections about `module use`: `/scicore/home/nimwegen/GROUP/Moma/MM_Analysis`
 >   - add the correct setup to [Prerequisites](#prerequisites) and link to setup instructions for `mome-module` and `moma-preprocessing-module`
 > - DONE: Adapt/remove sections `Setting up MoMA on SciCORE` and `Starting a session on a GPU node`; move scicore-specific information to private wiki
-> - TODO: Add reference to MoMA batch-run script to section `Processing in MoMA`
+> - DONE: Add reference to MoMA batch-run script to section `Processing in MoMA`
 > - TODO: Ensure that no reference to `/scicore` and `/scicore/home/nimwegen` are left in the tutorial (see below for details)
 > - TODO: Split tutorial into two parts: 1) Preprocessing and 2) Processing in MoMA
 > - TODO: Rename `introductory-tutorial` -> `tutorial`
 > - TODO: Remove/fix all references to https://wiki.biozentrum.unibas.ch
 > - TODO: Remove all references to Scicore
+> - TODO: Add link to page on mm.properties in this sentences: "You have correctly setup and configured MoMA and a correctly configured `mm.properties` file in your home directory."
 
 ## Table of contents
 
@@ -43,7 +44,7 @@ This tutorial explains how to use MoMA to track cells in a growth lane. It is di
 
 This tutorial assumes:
 
-- You have correctly setup and configured MoMA and a functioning mm.properties file in your home directory.
+- You have correctly setup and configured MoMA and a correctly configured `mm.properties` file in your home directory.
 - You have a dataset that you want to process. An example dataset is located [here](https://github.com/nimwegenLab/moma/wiki/moma-datasets).
 
 ### Paths used in this tutorial
@@ -442,8 +443,10 @@ log-output from that bash-script.
 :warning:
 This section assumes that you have correctly setup the MoMA module on your system. Please read the [installation guide](installation-guide) on how to setup the preprocessing.
 
-This section explains how to track cells in GL ROI TIFF-stack. This can
-be broke down into three steps:
+:warning:
+This section explains how to run tracking, curation, and export manually for a single GL. However, this is tedious for large datasets. Therefore, we recommend using the [MoMA batch processing](moma-batch-processing) script to process large datasets. That said, the instructions below are still relevant for understanding how MoMA works and how to perform manual curation, which is identical when using batch processing. It is therefore helpful to finish this tutorial before using batch processing.
+
+This section explains how to track cells in GL ROI TIFF-stack. This can be broke down into three steps:
 
 1. load the TIFF stack and run tracking
 2. curate tracking results
