@@ -143,6 +143,17 @@ Supported arguments for topic-branches are:
 - `exploration`: branch to explore e.g. a new feature/functionality
 - `cleanup`: branch to cleanup code; e.g.: refactor or remove unused code
 
+## Using TensorFlow GPU
+
+Setup instructions:
+
+- To setup TensorFlow GPU support follow the instructions here: <https://www.tensorflow.org/install/gpu>
+- Add `/usr/local/cuda/lib64` to `LD_LIBRARY_PATH` in the configuration of the run/debug configuration in IntelliJ IDEA for your test.
+
+Note on testing code with TensorFlow GPU:
+
+- Running TensorFlow on GPU outputs slightly different numerical results for predictions from CPU. This is not a problem for the MoMA analysis, but it is a problem for some tests, which assert the output against reference data that was produced using TensorFlow on CPU and do not consider numeric imprecision. Therefore, it is recommended to not use TensorFlow on GPU during development or when running tests.
+
 <!---
 TODO: Add section on how to configure TensorFlow GPU
 
@@ -153,3 +164,4 @@ TODO: Add section on how to configure TensorFlow GPU
 	- LD_LIBRARY_PATH=/opt/gurobi811/linux64/lib:/usr/local/cuda/lib64
 	- PATH=/opt/gurobi811/linux64/bin:/home/micha/.local/bin:/home/micha/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
 --->
+
