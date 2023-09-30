@@ -119,3 +119,27 @@ module load MMPreproc
 These lines are used in the preprocessing scripts, when using the non-containerized preprocessing versions. However, the module name of the containerized preprocessing was changed. Therefore this directive will purge the containerized preprocessing module, but not reload it.
 
 The solution is to remove these lines from the preprocessing script, when using the containerized preprocessing module.
+
+### HostID mismatch
+
+#### Description
+
+You can get the following error:
+
+```sh
+gurobi.GRBException: HostID mismatch (licensed to 50df7412, hostid is c89b3cf8) - license file '/home/micha//Documents/LicenseFiles/gurobi9.lic'
+	at gurobi.GRBEnv.<init>(GRBEnv.java:47)
+	at com.jug.intialization.SetupValidator.checkGurobiInstallation(SetupValidator.java:13)
+	at com.jug.MoMA.main(MoMA.java:74)
+	at com.jug.exploration.ExplorationTestHelpers.startMoma(ExplorationTestHelpers.java:69)
+	at com.jug.bugfix.Bugfix__20230807_fix_NullPointerException_in_ComponentForestDeserializer.run_export(Bugfix__20230807_fix_NullPointerException_in_ComponentForestDeserializer.java:56)
+	at com.jug.bugfix.Bugfix__20230807_fix_NullPointerException_in_ComponentForestDeserializer.main(Bugfix__20230807_fix_NullPointerException_in_ComponentForestDeserializer.java:27)
+```
+
+#### Solution
+
+This can occur when using a non-WLS, single-user Gurobi license, which is not expired. This license is bound to a specific machine through a `HostID`, which is stored inside the Gurobi license file.
+
+The `HostID` will change, if Gurobi runs on a different machine or if you put the _same_ machine on a different network (e.g. when working from home with the laptop home).
+
+The license will then no longer be valid and you must request an additional license file for your new machine, or to work from home (see [Gurobi setup instructions](Gurobi-setup-instructions.md#obtain-a-gurobi-license) for details). Alternatively, you can use a WLS license, which is not bound to a specific machine or network (although I have not tested this personally).
