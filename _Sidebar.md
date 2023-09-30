@@ -13,4 +13,4 @@
 - [Preprocessing](Preprocessing)
 - [How to train U-Net models](Training-U-Net-models)
 - [Preprocessing documentation](MoMA-Preprocessing-Documentation)
-- [Error diagnosis](Error-diagnosis)
+- [Troubleshooting](Troubleshooting)
