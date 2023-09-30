@@ -12,6 +12,31 @@ This page explains errors that you may encounter during your usage of MoMA.
 
 ## Gurobi errors
 
+### Gurobi license error
+
+#### Description
+
+When the MoMA version is expired you will get an error message like this
+
+![Gurobi version error](images/moma_dialog_gurobi_version_error.png)
+
+along with log-output like this:
+
+```java
+Warning: Gurobi version mismatch between Java 8.1.0 and C library 8.1.1
+gurobi.GRBException: License expired 2023-07-16 - license file '/home/micha//Documents/LicenseFiles/gurobi9.lic'
+	at gurobi.GRBEnv.<init>(GRBEnv.java:47)
+	at com.jug.intialization.SetupValidator.checkGurobiInstallation(SetupValidator.java:13)
+	at com.jug.MoMA.main(MoMA.java:74)
+	at com.jug.exploration.ExplorationTestHelpers.startMoma(ExplorationTestHelpers.java:69)
+	at com.jug.feature.Feature__20230719_add_flag_to_disable_multithread.run_interactive(Feature__20230719_add_flag_to_disable_multithread.java:40)
+	at com.jug.feature.Feature__20230719_add_flag_to_disable_multithread.main(Feature__20230719_add_flag_to_disable_multithread.java:27)
+```
+
+#### Solution
+
+You need to update your Gurobi license file. See [how to obtain a gurobi license](Gurobi-setup-instructions.md#obtain-a-gurobi-license) for details.
+
 ### Gurobi library version error
 
 #### Description
