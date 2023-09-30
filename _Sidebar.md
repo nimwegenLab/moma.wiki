@@ -5,7 +5,7 @@
   - [Processing in MoMA](MoMA-tutorial-tracking)
 - [MoMA batch processing](moma-batch-processing)
 - [MoMA configuration file](MoMA-configuration-file)
-- [Developer Documentation](Developer-Documentation)
+- [Developer documentation](Developer-documentation)
 - [MoMA Properties](MoMA-Properties)
 - [Requirements](Requirements)
 - [MoMA ground truth segment generation](DeepMoma-Ground-truth-segment-generation)
