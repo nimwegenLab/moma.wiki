@@ -1,6 +1,10 @@
 ## Table of contents
 
 - [Introduction](#introduction)
+- [Gurobi errors](#gurobi-errors)
+  - [Gurobi library version error](#gurobi-library-version-error)
+  - [Gurobi license error](#gurobi-license-error)
+  - [MMPreproc module cannot be found](#mmpreproc-module-cannot-be-found)
 
 ## Introduction
 
@@ -33,27 +37,9 @@ java.lang.UnsatisfiedLinkError: no GurobiJni81 in java.library.path
 
 The problem is caused by incorrect settings for the environment variables `GUROBI_LIB_PATH` and `GUROBI_HOME`, which need to be set correctly.
 
-For MoMA versions `<=v0.9.6` (for 0.9.x branch) and `<=v0.10.1` (for 0.10.x branch), which use Gurobi 8, the following settings are correct:
+See [Gurobi setup instructions](Gurobi-setup-instructions.md) how to set these variables correctly.
 
-```sh
-export GUROBI_LIB_PATH="/opt/gurobi811/linux64/lib"
-export GUROBI_HOME="/opt/gurobi811/linux64"
-export PATH="${PATH}:${GUROBI_HOME}/bin"
-export LD_LIBRARY_PATH="${LD_LIBRARY_PATH}:${GUROBI_HOME}/lib"
-export GRB_LICENSE_FILE="/home/micha/Documents/LicenseFiles/gurobi.lic"
-```
-
-For newer versions of MoMA, which use Gurobi 10, the following settings are correct:
-
-```sh
-export GUROBI_LIB_PATH="/opt/gurobi1002/linux64/lib"
-export GUROBI_HOME="/opt/gurobi1002/linux64"
-export PATH="${PATH}:${GUROBI_HOME}/bin"
-export LD_LIBRARY_PATH="${LD_LIBRARY_PATH}:${GUROBI_HOME}/lib"
-export GRB_LICENSE_FILE="/home/micha/Documents/LicenseFiles/gurobi.lic"
-```
-
-Here are two script examples that use the setting above to execute MoMA on a local machine during development:
+Furthermore, here are example script to launch MoMA on a local machine with the correct Gurobi environment variables settings (you will need to adapt them to your local setup as described in the [Gurobi setup instructions](Gurobi-setup-instructions.md)):
 
 - [Example shell script to launch MoMA using Gurobi 8](scripts/moma__gurobi_8.sh)
 - [Example shell script to launch MoMA using Gurobi 10](scripts/moma__gurobi_10.sh)
