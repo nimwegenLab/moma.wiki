@@ -11,7 +11,21 @@
 
 MoMA uses the Gurobi optimizer. Containerized versions of MoMA include Gurobi. For these you only need to obtain a Gurobi license as described [here](https://www.github.com/nimwegenlab/moma-module). You only need to install Gurobi on your machine, if you want to run MoMA without containerization or to develop MoMA.
 
-This section describes how to obtain a Gurobi license and how to install Gurobi on your machine.
+This section describes which Gurobi versions are used by MoMA, how to obtain a Gurobi license, and how to install Gurobi on your machine.
+
+## List of used Gurobi versions
+
+Different MoMA versions use different Gurobi versions. Specifically, non-containerized MoMA versions use Gurobi 8.1, whereas containerized versions use Gurobi 10. The switch to Gurobi 10 was required to enable MoMA to run inside containers, which is not supported by Gurobi 8.
+
+The following table summarizes the mapping between MoMA versions and Gurobi versions:
+
+| MoMA version | Gurobi version | Containerized version available? |
+| :---: |:---:|:---:|
+| <=0.9.6 | 8.1 | no |
+| 0.9.8 | 10.2 | yes |
+| 0.9.9, 0.9.10 | 10.3 | yes |
+| 0.10.1 | 8.1 | no |
+| >=0.10.2 | 10.2 | yes |
 
 ## Obtain a Gurobi license
 
@@ -47,20 +61,6 @@ For Gurobi 8.1:
 For Gurobi 10.0:
 - https://www.gurobi.com/documentation/10.0/quickstart_linux/obtaining_a_grb_license.html
 - https://www.gurobi.com/documentation/10.0/quickstart_linux/retrieving_and_setting_up_.html#section:RetrieveLicense
-
-## List of used Gurobi versions
-
-Different versions of MoMA use different versions of Gurobi. Specifically, non-containerized MoMA versions use Gurobi 8.1, whereas containerized versions use Gurobi 10. The switch to Gurobi 10 was required to enable MoMA to run inside containers, which is not supported by Gurobi 8.
-
-The following table summarizes the mapping between MoMA versions and Gurobi versions:
-
-| MoMA version | Gurobi version | Containerized version available? |
-| :---: |:---:|:---:|
-| <=0.9.6 | 8.1 | no |
-| 0.9.8 | 10.2 | yes |
-| 0.9.9, 0.9.10 | 10.3 | yes |
-| 0.10.1 | 8.1 | no |
-| >=0.10.2 | 10.2 | yes |
 
 ## Gurobi setup instructions
 
