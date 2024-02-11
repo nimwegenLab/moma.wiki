@@ -13,6 +13,8 @@ You should also be able use [Eclipse IDE](https://www.eclipse.org/downloads/) fo
 
 ### Importing MoMA source-code
 
+#### Using command line Git client
+
 1. Clone the MoMA repository:
 
    ``` bash
@@ -24,7 +26,25 @@ You should also be able use [Eclipse IDE](https://www.eclipse.org/downloads/) fo
 1. Open IntelliJ IDEA and select `Import Project`. Navigate to the `moma` directory and follow the instructions for import.
 1. You can now build MoMA from within IntelliJ IDEA by selecting in the menu: `Build -> Build Project` (shortcut: `ctrl+F9`).
 
-### Developing and running MoMA on Git topic branch
+#### Importing from inside IntelliJ IDEA
+
+You can import the MoMA repository directly from inside IntelliJ IDEA. The following screenshots show the steps to do this:
+
+|Select "Project from Version Control..."|Enter Git repo URL and target project folder|
+|---|---|
+|![Screenshot 1: IntelliJ Project from Version Control](images/screenshot_intellij_project_import_1.png)|![Screenshot 2: IntelliJ Project from Version Control](images/screenshot_intellij_project_import_2.png)|
+
+## Developing MoMA code
+
+### Switch to the correct branch
+
+The MoMA repository has several branches. The `release/v0.9` branch is the current development branch. You can switch to this branch by selecting it in the bottom right corner of the IntelliJ IDEA window:
+
+```bash
+git checkout release/v0.9
+```
+
+### Starting a new git branch for development
 
 The repository includes this script in its root directory: `start_topic_branch.sh`. This script allows you to quickly setup a new topic branch for development, along with sample-data (you need to configure this) and a test-class.
 
@@ -102,6 +122,28 @@ Supported arguments for topic-branches are:
 - `bugfix`: branch to fix a bug
 - `exploration`: branch to explore e.g. a new feature/functionality
 - `cleanup`: branch to cleanup code; e.g.: refactor or remove unused code
+
+### Solving issues
+
+#### Setting build environment
+
+You may get the following error during the build:
+
+```bash
+java: Compilation failed: internal java compiler error
+```
+
+The IntelliJ IDEA build output looks like this:
+
+![screenshot build output incorrect project sdk](images/screenshot_build_output_with_incorrect_project_sdk.png)
+
+The reason is that for some branches the SDK was set correctly incorrectly (it was automatically set to Python while working on the Docker image).
+
+To fix this, go to `File -> Project Structure -> Project` and set the `Project SDK` to the correct Java SDK:
+
+| Select JAVA SDK and select OK | Rebuild project |
+|---|---|
+|![screenshot: select project sdk](images/screenshot_select_project_sdk.png)|![screenshot: start build](images/screenshot_start_build.png)|
 
 ## Releasing a new version of MoMA
 
