@@ -143,6 +143,11 @@ Supported arguments for topic-branches are:
 - `exploration`: branch to explore e.g. a new feature/functionality
 - `cleanup`: branch to cleanup code; e.g.: refactor or remove unused code
 
+## Releasing a new version of MoMA
+
+> WARNING: Work in progress. This section is not yet complete.
+> This section needs to describe how one can create a release using Docker and DockerHub.
+
 ## Using TensorFlow GPU
 
 Setup instructions:
@@ -164,4 +169,3 @@ TODO: Add section on how to configure TensorFlow GPU
 	- LD_LIBRARY_PATH=/opt/gurobi811/linux64/lib:/usr/local/cuda/lib64
 	- PATH=/opt/gurobi811/linux64/bin:/home/micha/.local/bin:/home/micha/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
 --->
-
