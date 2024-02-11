@@ -1,53 +1,13 @@
 > WARNING: THIS IS A DRAFT VERSION. IT IS NOT YET READY FOR USE.
 > - TODO: Merge with Developing-MoMA.md
 
-## Configuring Gurobi as dependency for development
-
-This describes how to update the Gurobi version used by MoMA.
-
-Gurobi LLC does not provide a Maven packages on the Maven central repository before Gurobi versions `<10.0.3`. Therefore the Gurobi dependency must be copied to a local repository in order to include it during the build. The following steps need to be followed to change this version:
-
-1. Download the desired version (here we assume version 10.0.0 for
-    Linux):
-    [https://packages.gurobi.com/10.0/gurobi10.0.2_linux64.tar.gz](https://packages.gurobi.com/10.0/gurobi10.0.2_linux64.tar.gz)
-
-2. Copy `gurobi10.0.2_linux64.tar.gz` to `/opt/` and run:
-
-    ``` bash
-    tar xvfz gurobi9.5.2_linux64.tar.gz
-    ```
-
-    For further instructions see:
-    <https://www.gurobi.com/documentation/9.5/quickstart_linux/software_installation_guid.html>
-
-3. Copy `gurobi10.0.2_linux64/gurobi1002/linux64/lib/gurobi.jar` to
-    `lib/gurobi.jar` in the MoMA Git repository. Overwrite the previous
-    `gurobi.jar`.
-
-4. In `pom.xml` update the following entry to use 10.0.2:
-
-    ``` xml
-          <dependency>
-                <groupId>gurobi</groupId>
-                <artifactId>gurobi-jar</artifactId>
-                <version>10.0.2</version>
-                <scope>compile</scope>
-            </dependency>
-    ```
-
-5. In deploy.sh change: `GRB_VERSION="10.0.2"`
-
-6. In Dockerfile change:  
-
-    `ARG GRB_VERSION=10.0.2ARG GRB_SHORT_VERSION=10.0`
-
 ## Setting up the development environment
 
 ### Installing IntelliJ IDEA
 
 MoMA was developed using [IntelliJ IDEA](https://www.jetbrains.com/help/idea/getting-started.html), which is a Java IDE. The professional edition is free for academic use. The community edition is free for all uses.
 
-You can find instructions on how to install IntelliJ IDEA [here](https://www.jetbrains.com/help/idea/installation-guide.html). Development was exclusively under Linux, so this the recommended OS for development. However, IntelliJ IDEA is also available for Windows and MacOS.
+You can find instructions on how to install IntelliJ IDEA [here](https://www.jetbrains.com/help/idea/installation-guide.html). Development was done exclusively under Linux, so this the recommended OS for development. However, IntelliJ IDEA is also available for Windows and MacOS.
 
 You should also be able use [Eclipse IDE](https://www.eclipse.org/downloads/) for development, but it is untested.
 
@@ -169,3 +129,42 @@ TODO: Add section on how to configure TensorFlow GPU
 	- LD_LIBRARY_PATH=/opt/gurobi811/linux64/lib:/usr/local/cuda/lib64
 	- PATH=/opt/gurobi811/linux64/bin:/home/micha/.local/bin:/home/micha/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
 --->
+
+## Configuring Gurobi as dependency for development
+
+This describes how to update the Gurobi version used by MoMA.
+
+Gurobi LLC does not provide a Maven packages on the Maven central repository before Gurobi versions `<10.0.3`. Therefore the Gurobi dependency must be copied to a local repository in order to include it during the build. The following steps need to be followed to change this version:
+
+1. Download the desired version (here we assume version 10.0.0 for
+    Linux):
+    [https://packages.gurobi.com/10.0/gurobi10.0.2_linux64.tar.gz](https://packages.gurobi.com/10.0/gurobi10.0.2_linux64.tar.gz)
+
+2. Copy `gurobi10.0.2_linux64.tar.gz` to `/opt/` and run:
+
+    ``` bash
+    tar xvfz gurobi10.0.2_linux64.tar.gz
+    ```
+
+    For further instructions see the Gurobi installation guide [here](https://support.gurobi.com/hc/en-us/articles/4534161999889-How-do-I-install-Gurobi-Optimizer).
+
+3. Copy `gurobi10.0.2_linux64/gurobi1002/linux64/lib/gurobi.jar` to
+    `lib/gurobi.jar` in the MoMA Git repository. Overwrite the previous
+    `gurobi.jar`.
+
+4. In `pom.xml` update the following entry to use 10.0.2:
+
+    ``` xml
+          <dependency>
+                <groupId>gurobi</groupId>
+                <artifactId>gurobi-jar</artifactId>
+                <version>10.0.2</version>
+                <scope>compile</scope>
+            </dependency>
+    ```
+
+5. In deploy.sh change: `GRB_VERSION="10.0.2"`
+
+6. In Dockerfile change:  
+
+    `ARG GRB_VERSION=10.0.2ARG GRB_SHORT_VERSION=10.0`
