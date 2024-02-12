@@ -11,6 +11,10 @@ You can find instructions on how to install IntelliJ IDEA [here](https://www.jet
 
 You should also be able use [Eclipse IDE](https://www.eclipse.org/downloads/) for development, but it is untested.
 
+### Gurobi license setup
+
+You require a Gurobi license and installation in order to develop and use MoMA. Moreover, different version of MoMA use different versions of Gurobi (the Gurobi dependency was updated with new MoMA versions). The page [Gurobi setup instructions](Gurobi-setup-instructions.md) provides information how to obtain a license, which licenses are available, and how to install Gurobi.
+
 ### Importing MoMA source-code
 
 #### Using command line Git client
@@ -49,6 +53,8 @@ git checkout release/v0.9
 The repository includes this script in its root directory: `start_topic_branch.sh`. This script allows you to quickly setup a new topic branch for development, along with sample-data (you need to configure this) and a test-class.
 
 You need to edit these paths in the script to suite your environment:
+
+TODO: CHECK THAT I DID NOT FORGET A PATH HERE!
 
 ```sh
 devel_data_folder="<DEVELOPMENT DATA DIRECTORY>"
@@ -122,6 +128,17 @@ Supported arguments for topic-branches are:
 - `bugfix`: branch to fix a bug
 - `exploration`: branch to explore e.g. a new feature/functionality
 - `cleanup`: branch to cleanup code; e.g.: refactor or remove unused code
+
+#### Running the development code
+
+You will need to set the path to the Gurobi license file in the run configuration for the test-class that you generated in the last section. To do this:
+
+- Select "Edit configurations...":
+    ![images/screenshot_edit_configuration.png](images/screenshot_edit_configuration.png)
+- Ensure your test-class is selected in left panel of Configurations window and select "Edit environment variables":
+    ![images/screenshot_edit_environment_variable.png](images/screenshot_edit_environment_variable.png)
+- Add the environment variable `GRB_LICENSE_FILE` to point to the location of your license file:
+    ![images/screenshot_add_grb_license_file_variable.png](images/screenshot_add_grb_license_file_variable.png)
 
 ### Solving issues
 
