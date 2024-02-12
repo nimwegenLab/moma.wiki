@@ -30,7 +30,7 @@ You require a Gurobi license and installation in order to develop and use MoMA. 
 1. Open IntelliJ IDEA and select `Import Project`. Navigate to the `moma` directory and follow the instructions for import.
 1. You can now build MoMA from within IntelliJ IDEA by selecting in the menu: `Build -> Build Project` (shortcut: `ctrl+F9`).
 
-#### Importing from inside IntelliJ IDEA
+#### Using IntelliJ IDEA only
 
 You can import the MoMA repository directly from inside IntelliJ IDEA. The following screenshots show the steps to do this:
 
@@ -38,11 +38,32 @@ You can import the MoMA repository directly from inside IntelliJ IDEA. The follo
 |---|---|
 |![Screenshot 1: IntelliJ Project from Version Control](images/screenshot_intellij_project_import_1.png)|![Screenshot 2: IntelliJ Project from Version Control](images/screenshot_intellij_project_import_2.png)|
 
+### Download U-Net TensorFlow segmentation model
+
+To develop MoMA you need to download the deep-learning segmentation model. The model is not included in the MoMA repository. You can download the model [here](https://github.com/nimwegenLab/moma-model/raw/main/model/model_20210715_5b27d7aa.zip). Furthermore, you will need to set the path to this zip-file in the `mm.properties` file of the test-dataset in the next step.
+
+### Download and prepare test data
+
+TODO: ADD URL TO TEST DATASET
+
+Download the developer test data here. It contains two files:
+
+- A TIFF file containing a time-lapse recording of a single growth-lane
+- A `mm.properties` config-file containing the settings used for tracking the growth-lane.
+
+After downloading and extracting the data you will need to set `SEGMENTATION_MODEL_PATH` in `mm.properties` to the location of the U-Net model that you downloaded in the previous step:
+
+```sh
+SEGMENTATION_MODEL_PATH=/home/micha/.moma/unet_models/model_20210715_5b27d7aa/current_tensorflow_model.zip
+```
+
+NOTE: The `mm.properties` file also contains the path `IMPORT_PATH` of the TIFF file that is being tracked. You do not need to change this value. During testing you will call MoMA with the correct path to the TIFF file, which will then be stored to the final `mm.properties` on export.
+
 ## Developing MoMA code
 
 ### Switch to the correct branch
 
-The MoMA repository has several branches. The `release/v0.9` branch is the current development branch. You can switch to this branch by selecting it in the bottom right corner of the IntelliJ IDEA window:
+The MoMA repository has several branches. The `release/v0.9` branch is the current stable branch, which you may want to continue developing. You can switch to it by running the following command in the root directory of the MoMA repository:
 
 ```bash
 git checkout release/v0.9
@@ -50,7 +71,7 @@ git checkout release/v0.9
 
 ### Starting a new git branch for development
 
-The repository includes this script in its root directory: `start_topic_branch.sh`. This script allows you to quickly setup a new topic branch for development, along with sample-data (you need to configure this) and a test-class.
+The repository includes this script in its root directory: `start_topic_branch.sh`. It allows you to quickly setup a new topic branch for development, along with sample-data (you need to configure this) and a test-class.
 
 You need to edit these paths in the script to suite your environment:
 
