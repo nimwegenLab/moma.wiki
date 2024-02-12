@@ -54,14 +54,14 @@ The repository includes this script in its root directory: `start_topic_branch.s
 
 You need to edit these paths in the script to suite your environment:
 
-TODO: CHECK THAT I DID NOT FORGET A PATH HERE!
-
 ```sh
 devel_data_folder="<DEVELOPMENT DATA DIRECTORY>"
 template_class_path="<MOMA GIT REPOSITORY ROOT>/src/test/java/com/jug/TEMPLATE_CLASS_FOR_INTERACTIVE_TESTING.java"
 image_file_name="20211026_VNG1040_AB6min_2h_1_MMStack_Pos7_GL12.tif"
 config_file_name="mm.properties"
-...
+
+# [ elided code ]
+
 topic_data_template_folder="$devel_data_folder/<SUBFOLDER WITH YOUR TEMPLATE DATA>"
 ```
 
