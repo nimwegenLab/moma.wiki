@@ -1,6 +1,14 @@
 > WARNING: THIS IS A DRAFT VERSION. IT IS NOT YET READY FOR USE.
 > - TODO: Merge with Developing-MoMA.md
 
+## About
+
+This page describes how to get started with developing MoMA code. It contains instructions for setting up the build environment, checking out the code with Git,
+and building the code.
+
+For instructions on how start _using_ MoMA for analyzing your data please see the
+[MoMA tutorial introduction](MoMA-tutorial-introduction.md) instead.
+
 ## Setting up the development environment
 
 ### Installing IntelliJ IDEA
