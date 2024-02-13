@@ -69,12 +69,19 @@ NOTE: The `mm.properties` file also contains the path `IMPORT_PATH` of the TIFF 
 
 ## Developing MoMA code
 
-### Switch to the correct branch
+### Available release branches
 
-The MoMA repository has several branches. The `release/v0.9` branch is the current stable branch, which you may want to continue developing. You can switch to it by running the following command in the root directory of the MoMA repository:
+There currently exist two release branches:
+
+- `release/v0.9`: Current stable release branch. The master branch currently points to this branch.
+- `release/v0.10`: Release with the addition of an entry-assignment, which allows new cells to enter a growth-lane at the top.
+
+Since `release/v0.10` has not been tested, it is recommended to continue development on `release/v0.9` and port changes to `release/v0.10` as needed.
+
+To checkout the `master` branch run:
 
 ```bash
-git checkout release/v0.9
+git checkout master
 ```
 
 ### Starting a new git branch for development
