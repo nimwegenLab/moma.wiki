@@ -23,6 +23,15 @@ You should also be able use [Eclipse IDE](https://www.eclipse.org/downloads/) fo
 
 You require a Gurobi license and installation in order to develop and use MoMA. Moreover, different version of MoMA use different versions of Gurobi (the Gurobi dependency was updated with new MoMA versions). The page [Gurobi setup instructions](Gurobi-setup-instructions.md) provides information how to obtain a license, which licenses are available, and how to install Gurobi.
 
+The final `~/.bashrc` entry for setting up Gurobi will then look like this, where you need to replace `/path/to/my/gurobi_license.lic` with the path to your license file:
+
+```sh
+export GRB_LICENSE_FILE="/path/to/my/gurobi_license.lic"
+export GUROBI_HOME="/opt/gurobi1003/linux64"
+export PATH="${PATH}:${GUROBI_HOME}/bin"
+export LD_LIBRARY_PATH="${GUROBI_HOME}/lib"
+```
+
 ### Importing MoMA source-code
 
 #### Using command line Git client
@@ -71,12 +80,12 @@ NOTE: The `mm.properties` file also contains the path `IMPORT_PATH` of the TIFF 
 
 ### Available release branches
 
-There currently exist two release branches:
+There exist two release branches:
 
 - `release/v0.9`: Current stable release branch. The master branch currently points to this branch.
 - `release/v0.10`: Release with the addition of an entry-assignment, which allows new cells to enter a growth-lane at the top.
 
-Since `release/v0.10` has not been tested, it is recommended to continue development on `release/v0.9` and port changes to `release/v0.10` as needed.
+Since `release/v0.10` has not been tested much, it is recommended to continue development on `release/v0.9` and port changes to `release/v0.10` as needed.
 
 To checkout the `master` branch run:
 
@@ -95,6 +104,10 @@ devel_data_folder="<DEVELOPMENT DATA DIRECTORY>"
 template_class_path="<MOMA GIT REPOSITORY ROOT>/src/test/java/com/jug/TEMPLATE_CLASS_FOR_INTERACTIVE_TESTING.java"
 image_file_name="20211026_VNG1040_AB6min_2h_1_MMStack_Pos7_GL12.tif"
 config_file_name="mm.properties"
+
+# [ elided code ]
+
+test_folder_path="<MOMA GIT REPOSITORY ROOT>/src/test/java/com/jug"
 
 # [ elided code ]
 
