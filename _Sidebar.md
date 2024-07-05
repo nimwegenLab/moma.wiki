@@ -7,6 +7,7 @@
 - [MoMA configuration file](MoMA-configuration-file)
 - [Developer documentation](Developer-documentation)
 - [MoMA Properties](MoMA-Properties)
+- [Exported Data](Exported-data)
 - [Requirements](Requirements)
 - [MoMA ground truth segment generation](DeepMoma-Ground-truth-segment-generation)
 - [MoMA usage](MoMA-usage)
