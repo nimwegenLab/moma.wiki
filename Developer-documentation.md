@@ -258,6 +258,14 @@ Gurobi LLC does not provide a Maven packages on the Maven central repository bef
 > WARNING: Work in progress. This section is not yet complete.
 > This section needs to describe how one can create a release using Docker and DockerHub.
 
+1. Create Git tag with annotated tag with version tag on the commit of interest: `git tag -a v0.9.9`. Annotated tags keep a history of who created that tag and you must write a commit message, where I usually just wrote "Bump version to vX.X.X" (https://git-scm.com/book/en/v2/Git-Basics-Tagging).
+  - Tag name is `v<Major>.<Minor>.<Bugfix>`. 
+  - Push this tag to Github when ready (i.e. after testing), e.g.: `git push origin tag v0.9.9` for linking the commit and docker-image for future reference.
+2. Build docker image using: docker/build_docker_image.sh
+3. Push docker image to docker hub using: docker/push_to_dockerhub.sh
+  - You will have to put in the credentials (the username is: `nimwegenlab` and the current contact email is thomas.julou@unibas.ch).
+
+
 ## Using TensorFlow GPU
 
 Setup instructions:
