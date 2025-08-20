@@ -1,5 +1,6 @@
 # Overview
 
+- [Installing MoMA](installation-guide)
 - [MoMA tutorial](MoMA-tutorial-introduction)
   - [Preprocessing](MoMA-tutorial-preprocessing)
   - [Processing in MoMA](MoMA-tutorial-tracking)
