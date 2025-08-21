@@ -1,7 +1,3 @@
-## Introduction
-
-This page describes how to process large datasets with MoMA with the `moma_batch_process`.
-
 ## Table of contents
 
 - [Usage](#usage)
@@ -10,6 +6,8 @@ This page describes how to process large datasets with MoMA with the `moma_batch
 - [Using Slurm](#using-slurm)
   - [Configuration](#configuration)
   - [Output](#output)
+
+This page describes how to process large datasets with MoMA with the `moma_batch_process`.
 
 ## Usage
 
