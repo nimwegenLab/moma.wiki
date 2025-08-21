@@ -1,8 +1,7 @@
-:warning:
-This is **part 2** of the MoMA tutorial. It explains how to track cells in a growth lane with MoMA and perform manual curation. Please read the [tutorial introduction](MoMA-tutorial-introduction) for for a general overview of the analysis workflow.
-
-:warning:
-This section assumes that you have correctly setup MoMA on your system following these **[installation instructions](https:/github.com/nimwegenlab/moma-module)**.
+> [!NOTE]
+> This is **part 2** of the MoMA tutorial. It explains how to track cells in a growth lane with MoMA and perform manual curation. Please read the [tutorial introduction](MoMA-tutorial-introduction) for a general overview of the analysis workflow.
+>
+> This section assumes that you have correctly setup MoMA on your system following these **[installation instructions](https:/github.com/nimwegenlab/moma-module)**.
 
 ## Table of contents
 
@@ -65,14 +64,15 @@ exporting can take some time to finish:
 |----|----|----|----|
 | ![](attachments/314948158/318254757.png) | ![](attachments/314948158/318254765.png) | ![](attachments/314948158/318254763.png) | <img src="attachments/314948158/318254792.png" width="2500">|
 
-**TIP:** By default the MoMA will select the input directory that was
+> [!TIP]
+> By default the MoMA will select the input directory that was
 provided with argument **-i** in the file selection dialog opens. You
 can also directly provide this path with the command-line argument
 **-o**, e.g.:
-
-``` bash
-moma -i /path/to/input/image.tiff -i /path/to/output/directory
-```
+> 
+> ``` bash
+> moma -i /path/to/input/image.tiff -i /path/to/output/directory
+> ```
 
 
 ## Curating a growth lane with MoMA
