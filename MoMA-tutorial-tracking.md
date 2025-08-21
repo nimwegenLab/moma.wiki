@@ -1,23 +1,25 @@
 :warning:
-This is **part 2** of the MoMA tutorial. It explains how to track cells in a growth lane with MoMA and perform manual curation. Please read the [tutorial introduction](MoMA-tutorial-introduction) for the tutorial overview and prerequists to follow the tutorial.
+This is **part 2** of the MoMA tutorial. It explains how to track cells in a growth lane with MoMA and perform manual curation. Please read the [tutorial introduction](MoMA-tutorial-introduction) for for a general overview of the analysis workflow.
 
 :warning:
-This section assumes that you have correctly setup the MoMA module on your system. Please read the **[installation guide](installation-guide)** on how to setup the preprocessing.
+This section assumes that you have correctly setup MoMA on your system following these **[installation instructions](https:/github.com/nimwegenlab/moma-module)**.
 
 ## Table of contents
 
-- [Processing in MoMA](#processing-in-moma)
-  - [Tracking and curating a growth lane with MoMA](#tracking-and-curating-a-growth-lane-with-moma)
-    - [Opening a GL and running first optimization](#opening-a-gl-and-running-first-optimization)
-    - [Basic GUI interaction](#basic-gui-interaction)
-    - [Selecting/forcing assignments to correct assignment errors](#selectingforcing-assignments-to-correct-assignment-errors)
-    - [Selecting/forcing components](#selectingforcing-components)
-    - [Ignoring components](#ignoring-components)
-    - [Selecting and modifying multiple assignments and components (version 0.9 and above)](#selecting-and-modifying-multiple-assignments-and-components-version-09-and-above)
-    - [Using deferred optimization to reduce curation time](#using-deferred-optimization-to-reduce-curation-time)
-    - [Filtering assignments using the fluorescence intensity (version 0.9 and above)](#filtering-assignments-using-the-fluorescence-intensity-version-09-and-above)
+- [Overview](#overview)
+- [Opening a GL and running first optimization](#opening-a-gl-and-running-first-optimization)
+- [Exporting results](#exporting-results)
+- [Curating a growth lane with MoMA](#tracking-and-curating-a-growth-lane-with-moma)
+  - [Basic GUI interaction](#basic-gui-interaction)
+  - [Selecting/forcing assignments to correct assignment errors](#selectingforcing-assignments-to-correct-assignment-errors)
+  - [Selecting/forcing components](#selectingforcing-components)
+  - [Ignoring components](#ignoring-components)
+  - [Selecting and modifying multiple assignments and components (version 0.9 and above)](#selecting-and-modifying-multiple-assignments-and-components-version-09-and-above)
+  - [Using deferred optimization to reduce curation time](#using-deferred-optimization-to-reduce-curation-time)
+  - [Filtering assignments using the fluorescence intensity (version 0.9 and above)](#filtering-assignments-using-the-fluorescence-intensity-version-09-and-above)
 
-## Processing in MoMA
+
+## Overview
 
 :warning:
 This section explains how to run tracking, curation, and export manually for a single GL. However, this is tedious for large datasets. Therefore, we recommend using the [MoMA batch processing](moma-batch-processing) script to process large datasets. That said, the instructions below are still relevant for understanding how MoMA works and how to perform manual curation, which is identical when using batch processing. It is therefore helpful to finish this tutorial before using batch processing.
@@ -28,9 +30,8 @@ This section explains how to track cells in GL ROI TIFF-stack. This can be broke
 2. curate tracking results
 3. export tracking results to disk
 
-### Tracking and curating a growth lane with MoMA
 
-#### Opening a GL and running first optimization
+## Opening a GL and running first optimization
 
 We will now track GL12 in Pos7 as an example to explain MoMA
 functionality. To start moma with this GL run this command in the GPU
@@ -52,7 +53,31 @@ Now run the optimization:
 |----|----|----|
 | <img src="attachments/314948158/314961446.png" width="3000"> | <img src="attachments/314948158/314961433.png" width="3000"> | <img src="attachments/314948158/314961432.png" width="280"> |
 
-#### Basic GUI interaction
+
+## Exporting results
+
+You can export your results by pressing the Export button. This exports
+a CSV file containing the cell-lineage information and measurements of
+cell-properties (e.g. length, area, total fluorescence, etc.). Note that
+exporting can take some time to finish:
+
+| Cell statistics can be exported by clicking the Export button. | The output folder can be changed if needed. It defaults to the directory of the input image, if it was not provided using -o option from the command line (see tip below). | Exporting take a bit of time to finish, because it performs a number of calculation for each cell instance in each frame. | New files in folder after export.        |
+|----|----|----|----|
+| ![](attachments/314948158/318254757.png) | ![](attachments/314948158/318254765.png) | ![](attachments/314948158/318254763.png) | <img src="attachments/314948158/318254792.png" width="2500">|
+
+**TIP:** By default the MoMA will select the input directory that was
+provided with argument **-i** in the file selection dialog opens. You
+can also directly provide this path with the command-line argument
+**-o**, e.g.:
+
+``` bash
+moma -i /path/to/input/image.tiff -i /path/to/output/directory
+```
+
+
+## Curating a growth lane with MoMA
+
+### Basic GUI interaction
 
 Use the slider at the bottom to scroll through time. You can also use
 the Left/Right arrow keys.
@@ -86,7 +111,7 @@ assignments will be switched:
 |----|----|----|----|
 | ![](attachments/314948158/314961565.png) | ![](attachments/314948158/314961569.png) | ![](attachments/314948158/314961572.png) | ![](attachments/314948158/314961570.png) |
 
-#### Selecting/forcing assignments to correct assignment errors
+### Selecting/forcing assignments to correct assignment errors
 
 Assignment error are fixed by selecting/forcing the correct assignment
 to be part of the solution. To do this:
@@ -108,7 +133,7 @@ time, this is the desired assignment, which it speeds up curation.
 |----|----|
 | ![](attachments/314948158/314961589.png) | ![](attachments/314948158/314961591.png) |
 
-#### Selecting/forcing components
+### Selecting/forcing components
 
 Segmentation can be corrected by selecting/forcing components to be part
 of the tracking solution. To do this:
@@ -127,7 +152,7 @@ You can unselect/un-enforce a component by clicking on it.
 |----|----|----|----|
 | ![](attachments/314948158/314961663.png) | ![](attachments/314948158/314961671.png) | ![](attachments/314948158/314961672.png) | ![](attachments/314948158/314961696.png) |
 
-#### Ignoring components
+### Ignoring components
 
 Components are force-ignored from the solution by right-clicking on
 them. Ignored components are highlighted in red.
@@ -136,7 +161,7 @@ them. Ignored components are highlighted in red.
 |----|----|----|
 | ![](attachments/314948158/314961711.png) | ![](attachments/314948158/314961713.png) | ![](attachments/314948158/314961712.png) |
 
-#### Selecting and modifying multiple assignments and components (version 0.9 and above)
+### Selecting and modifying multiple assignments and components (version 0.9 and above)
 
 MoMA 0.9 adds functionality to select ranges of hypotheses that have
 assignments between them and modify that selection. This speeds up
@@ -198,7 +223,7 @@ Example - Use range-selection to remove incorrect division-assignment:
 |----|----|----|
 | ![](attachments/314948158/384441158.png) | ![](attachments/314948158/384441160.png) | ![](attachments/314948158/384441162.png) |
 
-#### Using deferred optimization to reduce curation time
+### Using deferred optimization to reduce curation time
 
 Often it is necessary to perform multiple curation interactions at once.
 In it default setting optimization will run each time the user
@@ -216,7 +241,7 @@ key).
 |----|
 | <img src="attachments/314948158/314961617.png" width="500"> |
 
-#### Filtering assignments using the fluorescence intensity (version 0.9 and above)
+### Filtering assignments using the fluorescence intensity (version 0.9 and above)
 
 Version 0.9 and above can automatically deactivate (force-ignore)
 assignments based on the fluorescence (FL) intensity of the source and
@@ -267,22 +292,3 @@ automatically deactivated assignments outlined in red:
 |----|----|
 | ![](attachments/314948158/385680118.png) | ![](attachments/314948158/385680120.png) |
 
-#### Exporting results
-
-You can export your results by pressing the Export button. This exports
-a CSV file containing the cell-lineage information and measurements of
-cell-properties (e.g. length, area, total fluorescence, etc.). Note that
-exporting can take some time to finish:
-
-| Cell statistics can be exported by clicking the Export button. | The output folder can be changed if needed. It defaults to the directory of the input image, if it was not provided using -o option from the command line (see tip below). | Exporting take a bit of time to finish, because it performs a number of calculation for each cell instance in each frame. | New files in folder after export.        |
-|----|----|----|----|
-| ![](attachments/314948158/318254757.png) | ![](attachments/314948158/318254765.png) | ![](attachments/314948158/318254763.png) | <img src="attachments/314948158/318254792.png" width="2500">|
-
-**TIP:** By default the MoMA will select the input directory that was
-provided with argument **-i** in the file selection dialog opens. You
-can also directly provide this path with the command-line argument
-**-o**, e.g.:
-
-``` bash
-moma -i /path/to/input/image.tiff -i /path/to/output/directory
-```

@@ -1,19 +1,20 @@
 :warning:
-This is **part 1** of the MoMA tutorial. It explains how to preprocess data for analysis it with MoMA. Please read the **[tutorial introduction](MoMA-tutorial-introduction)** for the tutorial overview and prerequisites to follow the tutorial.
+This is **part 1** of the MoMA tutorial. It explains how to preprocess data for subsequent analysis with MoMA. Please refer to the **[tutorial introduction](MoMA-tutorial-introduction)** for a general overview of the analysis workflow.
 
 :warning:
-This section assumes that you have correctly setup the preprocessing module on your system. Please read the **[installation guide](installation-guide)** on how to setup the preprocessing.
+This section assumes that you have correctly setup the preprocessing software on your system following these **[installation instructions](https:/github.com/nimwegenlab/moma-preprocessing-module)**.
 
 ## Table of contents
 
-- [Preprocessing](#preprocessing)
-  - [Generating the template image](#generating-the-template-image)
-  - [Generating the template configuration](#generating-the-template-configuration)
-  - [Configuring the preprocessing bash script](#configuring-the-preprocessing-bash-script)
-  - [Running the preprocessing](#running-the-preprocessing)
-  - [Overview of the preprocessed data](#overview-of-the-preprocessed-data)
+- [Overview](#overview)
+- [Generating the template image](#generating-the-template-image)
+- [Generating the template configuration](#generating-the-template-configuration)
+- [Configuring the preprocessing bash script](#configuring-the-preprocessing-bash-script)
+- [Running the preprocessing](#running-the-preprocessing)
+- [Overview of the preprocessed data](#overview-of-the-preprocessed-data)
 
-## Preprocessing
+
+## Overview
 
 The preprocessing performs the following steps on the full frame images
 in the OME-TIFF stack that was captured with MicroManager:
@@ -29,7 +30,7 @@ in the OME-TIFF stack that was captured with MicroManager:
 
 To preprocess your data you have to perform the following steps:
 
-1. Setup the  path to the preprocessing module in your .bashrc.
+1. Setup the path to the preprocessing module in your .bashrc.
 2. Create a template image to detect GLs.
 3. Create a template configuration file for your template image.
     Template image and configuration are used to locate the GL ROIs in
@@ -39,7 +40,8 @@ To preprocess your data you have to perform the following steps:
 
 We will go through these steps in the following sections.
 
-### Generating the template image
+
+## Generating the template image
 
 The template image and configuration are used to locate the GL ROIs
 inside the full frame image. We start by creating a template image ...
@@ -71,7 +73,7 @@ inside the full frame image. We start by creating a template image ...
     positions and frames in the dataset. Ideally, the GLs in the
     template image crop *should* be empty, but template matching also
     works well with filled GLs (or a mix of filled/non-filled GLs).
-    After you identified a suitable position and frame, duplicate it to
+    After you identified a suitable position and frame, duplicate it to
     a new image (**Ctrl+Shift+D**) and save it (**Ctrl+S**).
 
     | Step 1: Zoom into image for better using either '+' key or the magnifying glass of the ImageJ. | Step 2: Open the duplicate dialog (*Ctrl+Shift+D*) and enter channel 1 (the PhC channel) and the frame of interest (in this case 54) | Step 3: Save the duplicated image to the template folder. |
@@ -80,7 +82,7 @@ inside the full frame image. We start by creating a template image ...
 
 4. Rotate the duplicated frame (referred to from here on as **template
     source**) in ***counter clockwise direction (i.e. negative
-    angle)*** and create a crop from the image, which will be used as
+    angle)*** and create a crop from the image, which will be used as
     **template image**.
 
     **Important:**
@@ -92,7 +94,7 @@ inside the full frame image. We start by creating a template image ...
     |----|----|----|----|
     | <img src="attachments/314948158/314951085.png" width="2300"> | <img src="attachments/314948158/314951089.png" width="190"> | <img src="attachments/314948158/314953081.png" width="2400"> | <img src="attachments/314948158/314953086.png" width="250">  <img src="attachments/314948158/314953090.png" width="250"> <img src="attachments/314948158/314953099.png" width="250"> |
 
-### Generating the template configuration
+## Generating the template configuration
 
 This section explains how create a template configuration file. The
 template configuration is a JSON file, which specifies where GLs are
@@ -153,7 +155,7 @@ To generate a template configuration file follow these steps:
 3. Measure the distance between GLs in the **template source image**
     and enter it into the template configuration:
 
-    | Step 1: Open the template source image and activate the line selection tool in the ImageJ window. | Step 2: Draw a line selection from the first to the last GL in the image. | Step 3: Refine start and endpoints of the line so that they are centered on their respective GL. This requires switching in the ImageJ window between the Zoom tool  (zoom in: left mouse-click; zoom out: right mouse-click) and the line selection tool for adjustments (hover over an end-point and drag it with the left mouse-button). | Step 4: Measure the line length *in pixels* by hitting *Ctrl+Shift+M* (in this case it is 1920.3). | Step 5: Calculate average space between the GLs by dividing the previous value by the number of spaces between GLs spanned by the line. Enter the value into the field *gl_spacing_vertical* for both *gl_regions*. In this case: 1920.3/18=106.683 (keep 3 decimals for sufficient precision) |
+    | Step 1: Open the template source image and activate the line selection tool in the ImageJ window. | Step 2: Draw a line selection from the first to the last GL in the image. | Step 3: Refine start and endpoints of the line so that they are centered on their respective GL. This requires switching in the ImageJ window between the Zoom tool (zoom in: left mouse-click; zoom out: right mouse-click) and the line selection tool for adjustments (hover over an end-point and drag it with the left mouse-button). | Step 4: Measure the line length *in pixels* by hitting *Ctrl+Shift+M* (in this case it is 1920.3). | Step 5: Calculate average space between the GLs by dividing the previous value by the number of spaces between GLs spanned by the line. Enter the value into the field *gl_spacing_vertical* for both *gl_regions*. In this case: 1920.3/18=106.683 (keep 3 decimals for sufficient precision) |
     |----|----|----|----|----|
     | <img src="attachments/314948158/314953700.png" width="1700"> | <img src="attachments/314948158/314953715.png" width="1700"> | start point: <img src="attachments/314948158/314953723.png" width="100"> <img src="attachments/314948158/314953724.png" width="100"> <br> end point: <br> <img src="attachments/314948158/314953738.png" width="100"> <img src="attachments/314948158/314953740.png" width="100"> | <img src="attachments/314948158/314953754.png" width="2000"> | <img src="attachments/314948158/314953764.png" width="400"> |
 
@@ -161,7 +163,7 @@ To generate a template configuration file follow these steps:
     *horizontal_range* for the left *gl_region* and add them to the
     template configuration. This is done by locating the cursor at the
     respective position, while holding the *Alt*-key. By holding the
-    *Alt*-key ImageJ will report the cursor position in *pixels* in the
+    *Alt*-key ImageJ will report the cursor position in *pixels* in the
     ImageJ window.  
     **Important:** Leave a margin of at *least* 20 pixel at the closed
     end of the GL (i.e. beyond the last possible position of the mother
@@ -188,7 +190,7 @@ To generate a template configuration file follow these steps:
     |----|
     | <img src="attachments/314948158/314955780.png" width="400"> |
 
-### Configuring the preprocessing bash script
+## Configuring the preprocessing bash script
 
 To create the bash script, we start from this template:
 
@@ -309,7 +311,7 @@ parameters can be found [here](Preprocessing)):
 
 For an explanation of the remaining parameters please see [here](Preprocessing).
 
-### Running the preprocessing
+## Running the preprocessing
 
 Open a terminal window and navigate to the location of the bash script.
 If you created a new file from scratch you will have to first make it
@@ -328,7 +330,7 @@ Which gives output like this:
 
 ![cue terminal image](attachments/314948158/314956564.png)
 
-### Overview of the preprocessed data
+## Overview of the preprocessed data
 
 Here will give an overview of the data that the preprocessing outputs.
 It located here:
