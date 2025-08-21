@@ -13,9 +13,10 @@
 
 ## Introduction
 
-MoMA uses the Gurobi optimizer. Containerized versions of MoMA include Gurobi. For these you only need to obtain a Gurobi license as described [here](https://www.github.com/nimwegenlab/moma-module). You only need to install Gurobi on your machine, if you want to run MoMA without containerization or to develop MoMA.
+MoMA uses the Gurobi optimizer. Containerized versions of MoMA include Gurobi. For these you only need to obtain a Gurobi license as described [here](https://www.github.com/nimwegenlab/moma-module). 
 
-This section describes which Gurobi versions are used by MoMA, how to obtain a Gurobi license, and how to install Gurobi on your machine.
+This page provides more details on how to install Gurobi on your machine, if you want to run MoMA without containerization or to develop MoMA.
+
 
 ## List of used Gurobi versions
 
