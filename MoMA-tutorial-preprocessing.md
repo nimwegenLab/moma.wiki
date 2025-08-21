@@ -1,7 +1,6 @@
 > [!WARNING]
 > This is **part 1** of the MoMA tutorial. It explains how to preprocess data for subsequent analysis with MoMA. Please refer to the **[tutorial introduction](MoMA-tutorial-introduction)** for a general overview of the analysis workflow.
-
-> [!WARNING]
+>
 > This section assumes that you have correctly setup the preprocessing software on your system following these **[installation instructions](https:/github.com/nimwegenlab/moma-preprocessing-module)**.
 
 ## Table of contents
