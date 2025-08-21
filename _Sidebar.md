@@ -13,7 +13,7 @@
 - [How to train U-Net models](Training-U-Net-models)
 - [Troubleshooting](Troubleshooting)
 - [Developer documentation](Developer-documentation)
-  - [Advanced Gurobi setup](Gurobi-setup-instructions)
+  - [Advanced Gurobi setup](Advanced-Gurobi-setup)
 - Outdated
   - [MoMA usage](MoMA-usage)
   - [Preprocessing](Preprocessing)
