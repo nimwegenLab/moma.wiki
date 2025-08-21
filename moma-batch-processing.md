@@ -7,6 +7,7 @@
   - [Configuration](#configuration)
   - [Output](#output)
 
+
 This page describes how to process large datasets with MoMA with the `moma_batch_process`.
 
 ## Usage
@@ -284,3 +285,4 @@ The following files will be created in the track-data folder of each GL belongin
 - `moma.log`: The log-file is the same for MoMA runs that use Slurm or not. It is continually appended to across runs, which makes possible to track changes to the tracking/curation/export of a GL.
 - `moma_slurm_script_track.sh`: The bash-script that was used to run the Slurm job for tracking.
 - `moma_slurm_script_export.sh`: The bash-script that was used to run the Slurm job for exporting.
+
