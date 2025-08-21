@@ -1,7 +1,7 @@
 > [!NOTE]
 > This is **part 2** of the MoMA tutorial. It explains how to track cells in a growth lane with MoMA and perform manual curation. Please read the [tutorial introduction](MoMA-tutorial-introduction) for a general overview of the analysis workflow.
 >
-> This section assumes that you have correctly setup MoMA on your system following these **[installation instructions](https:/github.com/nimwegenlab/moma-module)**.
+> This section assumes that you have correctly setup MoMA on your system following these [installation instructions](https:/github.com/nimwegenlab/moma-module).
 
 ## Table of contents
 
