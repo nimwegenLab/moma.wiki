@@ -1,6 +1,5 @@
 # Overview
 
-- [Requirements](Requirements)
 - [Installation guide](installation-guide)
 - [MoMA tutorial](MoMA-tutorial-introduction)
   - [Preprocessing](MoMA-tutorial-preprocessing)
