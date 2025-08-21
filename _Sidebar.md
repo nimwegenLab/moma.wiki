@@ -2,7 +2,6 @@
 
 - [Requirements](Requirements)
 - [Installation guide](installation-guide)
-  - [Gurobi setup instructions](Gurobi-setup-instructions)
 - [MoMA tutorial](MoMA-tutorial-introduction)
   - [Preprocessing](MoMA-tutorial-preprocessing)
   - [Processing in MoMA](MoMA-tutorial-tracking)
@@ -15,6 +14,7 @@
 - [How to train U-Net models](Training-U-Net-models)
 - [Troubleshooting](Troubleshooting)
 - [Developer documentation](Developer-documentation)
+  - [Advanced Gurobi setup](Gurobi-setup-instructions)
 - Outdated
   - [MoMA usage](MoMA-usage)
   - [Preprocessing](Preprocessing)
