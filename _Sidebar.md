@@ -2,9 +2,9 @@
 
 - [Installation guide](installation-guide)
 - [MoMA tutorial](MoMA-tutorial-introduction)
-  - [Preprocessing](MoMA-tutorial-preprocessing)
-  - [Processing in MoMA](MoMA-tutorial-tracking)
-  - [Batch processing](Batch-processing)
+  - [1. Preprocessing](MoMA-tutorial-preprocessing)
+  - [2. Processing in MoMA](MoMA-tutorial-tracking)
+  - [3. Batch processing](Batch-processing)
 - [Preprocessing documentation](MoMA-Preprocessing-Documentation)
 - [MoMA configuration file](MoMA-configuration-file)
 - [MoMA Properties](MoMA-Properties)
