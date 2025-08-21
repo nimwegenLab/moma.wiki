@@ -1,7 +1,7 @@
-This is **part 3** of the MoMA tutorial. It explains how to analyse large datasets by running several instances of MoMA in batches (either sequentially or in parallel. Please read the [tutorial introduction](MoMA-tutorial-introduction) for for a general overview of the analysis workflow.
-
-:warning:
-Batch processing is most useful when performed on an HPC server with the Slurm job scheduler. Please note that using MoMA with Slurm requires setting up a [Gurobi license server](Advanced-Gurobi-setup#gurobi-license-types-for-moma-usage).
+> [!NOTE]
+> This is **part 3** of the MoMA tutorial. It explains how to analyse large datasets by running several instances of MoMA in batches (either sequentially or in parallel. Please read the [tutorial introduction](MoMA-tutorial-introduction) for a general overview of the analysis workflow.
+> 
+> Batch processing is most useful when performed on an HPC server with the Slurm job scheduler. Please note that using MoMA with Slurm requires setting up a [Gurobi license server](Advanced-Gurobi-setup#gurobi-license-types-for-moma-usage).
 
 ## Table of contents
 
