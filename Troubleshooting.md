@@ -35,7 +35,7 @@ gurobi.GRBException: License expired 2023-07-16 - license file '/home/micha//Doc
 
 #### Solution
 
-You need to update your Gurobi license file. See [how to obtain a gurobi license](Gurobi-setup-instructions.md#obtain-a-gurobi-license) for details.
+You need to update your Gurobi license file. See [how to obtain a gurobi license](Gurobi-setup-instructions#obtain-a-gurobi-license) for details.
 
 ### Gurobi library version error
 
@@ -62,9 +62,9 @@ java.lang.UnsatisfiedLinkError: no GurobiJni81 in java.library.path
 
 The problem is caused by incorrect settings for the environment variables `GUROBI_LIB_PATH` and `GUROBI_HOME`, which need to be set correctly.
 
-See [Gurobi setup instructions](Gurobi-setup-instructions.md) how to set these variables correctly.
+See [Gurobi setup instructions](Gurobi-setup-instructions) how to set these variables correctly.
 
-Furthermore, here are example script to launch MoMA on a local machine with the correct Gurobi environment variables settings (you will need to adapt them to your local setup as described in the [Gurobi setup instructions](Gurobi-setup-instructions.md)):
+Furthermore, here are example script to launch MoMA on a local machine with the correct Gurobi environment variables settings (you will need to adapt them to your local setup as described in the [Gurobi setup instructions](Gurobi-setup-instructions)):
 
 - [Example shell script to launch MoMA using Gurobi 8](scripts/moma__gurobi_8.sh)
 - [Example shell script to launch MoMA using Gurobi 10](scripts/moma__gurobi_10.sh)
@@ -142,4 +142,4 @@ This can occur when using a non-WLS, single-user Gurobi license, which is not ex
 
 The `HostID` will change, if Gurobi runs on a different machine or if you put the _same_ machine on a different network (e.g. when working from home with the laptop home).
 
-The license will then no longer be valid and you must request an additional license file for your new machine, or to work from home (see [Gurobi setup instructions](Gurobi-setup-instructions.md#obtain-a-gurobi-license) for details). Alternatively, you can use a WLS license, which is not bound to a specific machine or network (although I have not tested this personally).
+The license will then no longer be valid and you must request an additional license file for your new machine, or to work from home (see [Gurobi setup instructions](Gurobi-setup-instructions#obtain-a-gurobi-license) for details). Alternatively, you can use a WLS license, which is not bound to a specific machine or network (although I have not tested this personally).
