@@ -2,6 +2,7 @@
 
 - [Requirements](Requirements)
 - [Installation guide](installation-guide)
+  - [Gurobi setup instructions](Gurobi-setup-instructions)
 - [MoMA tutorial](MoMA-tutorial-introduction)
   - [Preprocessing](MoMA-tutorial-preprocessing)
   - [Processing in MoMA](MoMA-tutorial-tracking)
