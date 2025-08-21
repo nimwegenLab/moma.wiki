@@ -4,7 +4,7 @@
 - [MoMA tutorial](MoMA-tutorial-introduction)
   - [Preprocessing](MoMA-tutorial-preprocessing)
   - [Processing in MoMA](MoMA-tutorial-tracking)
-  - [MoMA batch processing](moma-batch-processing)
+  - [MoMA batch processing](Batch-processing)
 - [Preprocessing documentation](MoMA-Preprocessing-Documentation)
 - [MoMA configuration file](MoMA-configuration-file)
 - [MoMA Properties](MoMA-Properties)
