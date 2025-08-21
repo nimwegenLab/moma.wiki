@@ -1,5 +1,3 @@
-## How to install MoMA on your computer
-
 The MoMA project consists of two parts:
 
 - MoMA preprocessing: Python tool to preprocess raw OME-TIFF image data recorded during Mother machine experiments to split the images into individual growthlanes, which are process by MoMA.
