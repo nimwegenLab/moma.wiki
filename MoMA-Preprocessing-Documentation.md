@@ -110,7 +110,7 @@ position that will be processed.
 Here we describe, how to generate an adequate template-image and setup
 up a corresponding config-file.
 
-This is an example config file for template matching which was generate
+This is an example config file for template matching which was generated
 for the experiment 20211117_VNG1040_AB2h_2h_1:
 
 ``` java
