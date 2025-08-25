@@ -62,7 +62,7 @@ Usually optimization performance improves during curation when ILP constraints a
 You can export your results by pressing the Export button. This exports a CSV file containing the cell lineage information and measurements of cell properties (e.g. length, area, total fluorescence, etc.). The default output folder is the directory of the input image and can be changed interactively if needed. Note that export can take some time to finish, because it performs a number of calculation for each cell instance in each frame. 
 
 After export, several new files are available:  
-<img src="attachments/314948158/318254792.png" width="2500">
+<img src="attachments/314948158/318254792.png" width="800">
 
 <!--
 | Cell statistics can be exported by clicking the Export button. | The output folder can be changed if needed. It defaults to the directory of the input image, if it was not provided using -o option from the command line (see tip below). | Exporting take a bit of time to finish, because it performs a number of calculation for each cell instance in each frame. | New files in folder after export.        |
