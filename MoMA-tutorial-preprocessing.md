@@ -50,7 +50,7 @@ The template image and configuration are used to locate the GL ROIs inside the f
   * Step 2: Open the duplicate dialog (*Ctrl+Shift+D*) and enter channel 1 (the PhC channel) and the frame of interest.
   * Step 3: Save the duplicated image to the template folder (we recommend using the prefix `TEMPLATE_SOURCE_`).
 
-<--
+<!--
     | <img src="attachments/314948158/314950854.png" width="250"> | <img src="attachments/314948158/314950869.png" width="250"> <img src="attachments/314948158/314950875.png" width="300"> | <img src="attachments/314948158/314950902.png" width="900"> |
 --> 
 
@@ -59,8 +59,10 @@ The template image and configuration are used to locate the GL ROIs inside the f
 > Note down the rotation angle of the template source, which is needed when editing up the preprocessing bash-script (see below).
 
   * Step 1: Open the image rotation dialog of ImageJ with the "Image > Transform > Rotate..." menu. 
-  * Step 2: Enable *Preview* and select *Bicubic interpolation*. Rotate the image in *negative* direction so that the main channel of the mother machine is in vertical direction. You can adjust the number of *Grid Lines* to aid you in aligning the main channel. The rotation angle must be precise to within 0.1 degrees. <img src="attachments/314948158/314951089.png" width="240">
-  * Step 3: Activate the rectangular selection tool in the ImageJ window and drag a rectangle selection on the rotated image, to select the region for the template image. <img src="attachments/314948158/314953081.png" width="240">
+  * Step 2: Enable *Preview* and select *Bicubic interpolation*. Rotate the image in *negative* direction so that the main channel of the mother machine is in vertical direction. You can adjust the number of *Grid Lines* to aid you in aligning the main channel. The rotation angle must be precise to within 0.1 degrees.  
+  <img src="attachments/314948158/314951089.png" width="240">
+  * Step 3: Activate the rectangular selection tool in the ImageJ window and drag a rectangle selection on the rotated image, to select the region for the template image.  
+  <img src="attachments/314948158/314953081.png" width="240">
   * Step 4: Hit *Ctrl+Shift+X* to crop the image to the selected region and save it under a different name (we recommend using the prefix `TEMPLATE_IMAGE_`). *Do not overwrite the template source image*. It is still needed for measuring the distance between GLs (see below). 
   
 <!--
@@ -113,8 +115,11 @@ To generate a template configuration file follow these steps:
 
 3. Measure the distance between GLs in the **template source image** and enter it into the template configuration:
   * Step 1: Open the template source image and activate the line selection tool in the ImageJ window. 
-  * Step 2: Draw a line selection from the first to the last GL in the image. <img src="attachments/314948158/314953715.png" width="240"> 
-  * Step 3: Refine start and endpoints of the line so that they are centered on their respective GL. This requires switching in the ImageJ window between the Zoom tool (zoom in: left mouse-click; zoom out: right mouse-click) and the line selection tool for adjustments (hover over an end-point and drag it with the left mouse-button). start point: <img src="attachments/314948158/314953723.png" width="120"> <img src="attachments/314948158/314953724.png" width="120"> 
+  * Step 2: Draw a line selection from the first to the last GL in the image.  
+  <img src="attachments/314948158/314953715.png" width="240"> 
+  * Step 3: Refine start and endpoints of the line so that they are centered on their respective GL. This requires switching in the ImageJ window between the Zoom tool (zoom in: left mouse-click; zoom out: right mouse-click) and the line selection tool for adjustments (hover over an end-point and drag it with the left mouse-button). start point:  
+  <img src="attachments/314948158/314953723.png" width="120">
+  <img src="attachments/314948158/314953724.png" width="120"> 
   * Step 4: Measure the line length *in pixels* by hitting *Ctrl+Shift+M* (in this case it is 1920.3). 
   * Step 5: Calculate average space between the GLs by dividing the previous value by the number of spaces between GLs spanned by the line. Enter the value into the field *gl_spacing_vertical* for both *gl_regions*. In this case: 1920.3/18=106.683 (keep 3 decimals for sufficient precision).
   
