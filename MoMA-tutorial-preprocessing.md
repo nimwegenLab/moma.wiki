@@ -60,9 +60,11 @@ The template image and configuration are used to locate the GL ROIs inside the f
 
   * Step 1: Open the image rotation dialog of ImageJ with the "Image > Transform > Rotate..." menu. 
   * Step 2: Enable *Preview* and select *Bicubic interpolation*. Rotate the image in *negative* direction so that the main channel of the mother machine is in vertical direction. You can adjust the number of *Grid Lines* to aid you in aligning the main channel. The rotation angle must be precise to within 0.1 degrees.  
-  <img src="attachments/314948158/314951089.png" width="240">
+<img src="attachments/314948158/314951089.png" width="240">
+
   * Step 3: Activate the rectangular selection tool in the ImageJ window and drag a rectangle selection on the rotated image, to select the region for the template image.  
-  <img src="attachments/314948158/314953081.png" width="240">
+<img src="attachments/314948158/314953081.png" width="240">
+
   * Step 4: Hit *Ctrl+Shift+X* to crop the image to the selected region and save it under a different name (we recommend using the prefix `TEMPLATE_IMAGE_`). *Do not overwrite the template source image*. It is still needed for measuring the distance between GLs (see below). 
   
 <!--
