@@ -9,7 +9,7 @@ This tutorial explains how to use MoMA to track cells in a growth lane. It is di
 This tutorial assumes:
 
 - You have correctly setup and configured MoMA and a correctly configured `mm.properties` file in your home directory (see [here](MoMA-Properties)).
-- You have a dataset that you want to process, acuired with [Mirco-Manager](https://micro-manager.org). An example dataset is located [here](https://github.com/nimwegenLab/moma/wiki/moma-datasets).
+- You have a dataset that you want to process, acquired with [Micro-Manager](https://micro-manager.org). An example dataset is located [here](https://github.com/nimwegenLab/moma/wiki/moma-datasets).
 
 ### Paths used in this tutorial
 
