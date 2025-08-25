@@ -11,6 +11,3 @@
 - [Troubleshooting](Troubleshooting)
 - [Developer documentation](Developer-documentation)
   - [Advanced Gurobi setup](Advanced-Gurobi-setup)
-- Outdated
-  - [MoMA usage](MoMA-usage)
-  - [Preprocessing](Preprocessing)
