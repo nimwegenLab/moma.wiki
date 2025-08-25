@@ -1,5 +1,8 @@
-## Parameters of the preprocessing script
+This page is short reference on the module mmpreprocessingpy for expert users. You can find a detailed step-by-step introduction on how to generated the template-config and template-image
+[here](moma-tutorial-preprocessing).
 
+
+## Parameters of the preprocessing script
 
 The script for launching the preprocessing has the following parameters:
 
@@ -107,71 +110,94 @@ position that will be processed.
 Here we describe, how to generate an adequate template-image and setup
 up a corresponding config-file.
 
-This is an example template config-file, which I generated for/from the
-dataset `16_thomas_20201229_glc_lac_1\_MMStack.ome.tiff` (stored in e.g.
-`example_template_config.json`):
+This is an example config file for template matching which was generate
+for the experiment 20211117_VNG1040_AB2h_2h_1:
 
-``` js
+``` java
 {
-  "name": "template__thomas_20201229_glc_lac_1",
-  "description": "",
-  "template_image_path": "./16_thomas_20201229_glc_lac_1_MMStack.ome-1___template_v01_2.tif",
-  "pixel_size_micron": 0.065,
-  "gl_regions": [
-    {
-      "first_gl_position_from_top": 3.38,
-      "gl_spacing_vertical": 6.87375,
-      "horizontal_range": [
-        1.95,
-        36.725
-      ]
-    },
-    {
-      "first_gl_position_from_top": 3.38,
-      "gl_spacing_vertical": 6.87375,
-      "horizontal_range": [
-        54.6,
-        91.65
-      ]
-    }
-  ],
+  "name": "template__20211117_VNG1040_AB2h_2h_1",
+  "description": "",
+  "template_image_path": "./TEMPLATE_IMAGE_pos0_frame47__20211117_VNG1040_AB2h_2h_1-1.tif"
+  "pixel_size_micron": 1.0, 
+  "gl_regions": [
+    {
+      "first_gl_position_from_top": 44,
+      "gl_spacing_vertical": 107.1176,
+      "horizontal_range": [
+        55,
+        660
+      ],
+    "gl_exit_orientation": "right"
+    },
+    {
+      "first_gl_position_from_top": 41,
+      "gl_spacing_vertical": 106.9412,
+      "horizontal_range": [
+        885,
+        1460
+      ],
+    "gl_exit_orientation": "left"
+    }
+  ], 
 }
 ```
 
+This is the corresponding template image as an example of what a
+template image can look like:
+
+<img src="attachments/301745659/301746618.png" width="700">
+
+Note that the fact that we have cells in the GLs (usually) does not
+affect registration performance ("usually" means we have not come across
+such a case).
+
 Explanation of the parameters:
 
-- `"name"` and `"description"`: These are for documentation purposes of the
-    user (they are not relevant for functionality and could be left
-    empty).
-- `"template_image_path"`: Defines the path to the template image. This
-    path can be relative or absolute (I suggest making this path
+- `name` and `description`: These are for documentation purposes
+    for the user (they are not relevant to the functionality and can be
+    left empty).
+- `template_image_path`: Defines the path to the template image.
+    This path can be relative or absolute. I suggest making this path
     relative (as shown here) and storing the template image next to the
-    corresponding config-file).
-- `"pixel_size_micron"`: The parameters horizontal_range,
+    corresponding config-file. This way they can be copied together and
+    used as is.
+- `pixel_size_micron`: The parameters horizontal_range,
     gl_spacing_vertical and first_gl_position_from_top are expected to
     be in microns. This value is needed by the program to convert into
     pixels positions.
-- `"gl_regions"`: Here we define regions in the template-image that
-    contain growth lanes. We can define multiple regions (e.g. for
-    two-sided MMs). For each region we must specify the parameters:
-  - `"horizontal_range"`: We assume the GLs to be oriented horizontally
-        in the image. This defines the range, where the GLs are located
-        (in microns; starting from the left side). You should specify a
-        slightly larger range than the actual GL-length, if you desire
-        margins before and after the GL in the output ROI-images in µm
-  - `"gl_spacing_vertical"`: Vertical distance between the centers of
-        two adjacent GLs in µm
-  - `"fist_gl_position_from_top"`: The position fo the first GL as seen
-        from the top of the image in µm
+> [!WARNING]
+> Leave the value of `pixel_size_micron` at 1.0 to avoid unnecessary conversion between microns and pixels; so all dimensions in templates are defined in pixel as basic unit (not microns).
+- `gl_regions`: Here we define regions in the template-image that
+    contain growth lanes (see screenshot below). We can define multiple
+    regions (e.g. for two-sided MMs). 
+> [!WARNING]
+> Each entry in `gl_regions` must define its own values for `horizontal_range`, `gl_spacing_vertical` and `fist_gl_position_from_top` even if they are identical.
+  - `horizontal_range`: We assume the GLs to be oriented
+        horizontally in the image (if not, image rotation needs to be
+        set in preprocessing script accordingly). This range defines,
+        where the GLs are located in the image (starting from the left
+        side in pixels). You should specify a range larger than the
+        actual GL length. In particular at the closed end of the GL you
+        should leave a margin of \>\~20px to allow for correct U-Net
+        processing. Also, you should include the bright fringes at the
+        open end of the GL, so that they will be included in the ROI.
+        These are ignored during processing with MoMA, but it is helpful
+        to see what happens at the GL exit during curation of the
+        tracking result.
+  - `gl_spacing_vertical`: Vertical distance between the centers
+        of two adjacent GLs in  pixel.
+  - `fist_gl_position_from_top`: The position fo the first GL as
+        seen from the top of the image in pixel.
 
-Each entry in `"gl_regions"` must define its own values for
-`"horizontal_range"`, `"gl_spacing_vertical"` and `"first_gl_position_from_topeven"`
-if they are identical.
+A screenshot explaining the position parameters:  
+<img src="attachments/301745659/301746576.png" width="900">
 
-Note: \* You can use ImageJ to quickly create template-image crop and
-read the positions in µm from that crop.
 
 ### Creation of template image
+
+> [!NOTE]
+> You can use ImageJ to quickly create template-image crop and
+read the positions (in pixels) from that crop.
 
 Things to consider for creating a GL template image:
 
@@ -182,9 +208,8 @@ Things to consider for creating a GL template image:
 - Make sure that the source-image is rotated so that the GLs are
     oriented horizontally in the image before making the crop. In ImageJ
     select Image -\> Transformation -\> Rotate ... to do so.
-- From my testing, all GLs in the image should ideally be completely
-    filled with cells. This suspect that this aids the
-    template-matching, because full/dark GLs will contribute less in the
+- \[to be confirmed\] it seems that all GLs in the image should ideally be completely
+    filled with cells. This may aid the template-matching, because full/dark GLs will contribute less in the
     calculation of the cross-correlation value than empty/bright GLs.
     This is preferable, since the appearance of GLs in the
     position-image will be different from position to position.
