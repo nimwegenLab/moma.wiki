@@ -4,7 +4,7 @@ This page is short reference on the module mmpreprocessingpy for expert users. 
 
 ## Parameters of the preprocessing script
 
-The script for launching the preprocessing has the following parameters:
+The script for launching the preprocessing (`process_positions.sh`) has the following parameters:
 
 - `PREPROC_DIR_TPL`: The output path of the preprocessing script. In this case we set it dynamically relative to the name/location of this script and the data. It can also be fixed. Note that the part `/mmpreproc_%s/` is ignored (this is for compatibility to the legacy preprocessing).
 - `RAW_PATH`: Path to the OME-TIFF stack containing the measurement.
