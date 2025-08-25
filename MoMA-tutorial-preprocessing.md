@@ -296,14 +296,16 @@ Each GL folder contains three files:
 <!-- <img src="attachments/314948158/314960222.png" width="500"> -->
 
 | Screenshots of the first frame in the GL ROI stack | Screenshots of PhC (left) and FL (right) kymograph images|
-|----|----|----|
+|----|----|
 | Each FL channel in the input image is output twice: The first duplicate is the flatfield-corrected signal; the second is the unaltered signal. <br/> <img src="attachments/314948158/314960236.png" width="70"> <img src="attachments/314948158/314960239.png" width="70"> <img src="attachments/314948158/314960247.png" width="70">  | Again the FL channel is duplicated for the flat-field correct and non-corrected signal. <br/> <img src="attachments/314948158/314960228.png" width="450"> <img src="attachments/314948158/314960229.png" width="450"> <img src="attachments/314948158/314960254.png" width="450"> |
 
 During preprocessing the input images are normalized. Information on the normalization can be found in the respective normalization log-folder of each position:
 
-| Screenshot of the normalization log folder of Pos0 | Screenshot of `region_indicator_images\_\_pos_0.tif` | Screenshots of intensity profiles |
-|----|----|----|
-| <img src="attachments/314948158/314960269.png" width="500"> | These images indicate the regions, which were used for the normalization of each GL region (red: start of horizontal region; green: end of horizontal region). These images can also helpful for checking if the image registration (i.e. compensating image drift) worked correctly. If so, the positions of the GLs should not change between frames. <br/> <img src="attachments/314948158/314960304.png" width="280"> | `intensity_profile\_\_pos_0\_\_region_0.tif` and `intensity_profile\_\_pos_0\_\_region_1.tif` show the intensity profile that was obtained from the normalization regions in `region_indicator_images\_\_pos_0.tif`. They help in debugging problems with the intensity normalization. <br/> <img src="attachments/314948158/314960307.png" width="280"> <img src="attachments/314948158/314960321.png" width="280"> |
+<img src="attachments/314948158/314960269.png" width="500">
+
+| Screenshot of `region_indicator_images\_\_pos_0.tif` | Screenshots of intensity profiles |
+|----|----|
+| These images indicate the regions, which were used for the normalization of each GL region (red: start of horizontal region; green: end of horizontal region). These images can also helpful for checking if the image registration (i.e. compensating image drift) worked correctly. If so, the positions of the GLs should not change between frames. <br/> <img src="attachments/314948158/314960304.png" width="280"> | `intensity_profile\_\_pos_0\_\_region_0.tif` and `intensity_profile\_\_pos_0\_\_region_1.tif` show the intensity profile that was obtained from the normalization regions in `region_indicator_images\_\_pos_0.tif`. They help in debugging problems with the intensity normalization. <br/> <img src="attachments/314948158/314960307.png" width="280"> <img src="attachments/314948158/314960321.png" width="280"> |
 
 The files in the log folder are intended for debugging. For example, the bash-script `slurm_Pos0.sh` is the script was run to process `Pos0`. The `slurm_Pos0.log` contains the log-output from that bash script, in particular  information on the preprocessing settings and the shift that was measured during image registration..
 
