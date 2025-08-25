@@ -8,8 +8,6 @@
 - [Preprocessing documentation](MoMA-Preprocessing-Documentation)
 - [MoMA Properties](MoMA-Properties)
 - [Exported Data](Exported-data)
-- [MoMA ground truth segment generation](DeepMoma-Ground-truth-segment-generation)
-- [How to train U-Net models](Training-U-Net-models)
 - [Troubleshooting](Troubleshooting)
 - [Developer documentation](Developer-documentation)
   - [Advanced Gurobi setup](Advanced-Gurobi-setup)
