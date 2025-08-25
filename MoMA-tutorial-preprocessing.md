@@ -290,10 +290,14 @@ The GL ROIs of each position are stored in the folders `Pos\*` in separate GL su
 <img src="attachments/314948158/314959327.png" width="500">
 
 Each GL folder contains three files:
+- The minimum and maximum values used for normalization are stored in: `20211026_VNG1040_AB6min_2h_1\_MMStack_Pos0_GL3.csv`. 
+- A kymograph of the GL vertical center line is stored in: `20211026_VNG1040_AB6min_2h_1\_MMStack_Pos0_GL3_kymo.tif`. 
+- The GL ROI is contained in: `20211026_VNG1040_AB6min_2h_1\_MMStack_Pos0_GL3.tif`. 
+<!-- <img src="attachments/314948158/314960222.png" width="500"> -->
 
-| Example folder content for GL3 of Pos0  | Screenshots of the first frame in the GL ROI stack | Screenshots of PhC (left) and FL (right) kymograph images|
+| Screenshots of the first frame in the GL ROI stack | Screenshots of PhC (left) and FL (right) kymograph images|
 |----|----|----|
-| The minimum and maximum values used for normalization are stored in: `20211026_VNG1040_AB6min_2h_1\_MMStack_Pos0_GL3.csv`. <br/> A kymograph of the GL vertical center line is stored in: `20211026_VNG1040_AB6min_2h_1\_MMStack_Pos0_GL3_kymo.tif`. <br/> The GL ROI is contained in: `20211026_VNG1040_AB6min_2h_1\_MMStack_Pos0_GL3.tif`. <br/> <img src="attachments/314948158/314960222.png" width="500"> | Each FL channel in the input image is output twice: The first duplicate is the flatfield-corrected signal; the second is the unaltered signal. <br/> <img src="attachments/314948158/314960236.png" width="70"> <img src="attachments/314948158/314960239.png" width="70"> <img src="attachments/314948158/314960247.png" width="70">  | Again the FL channel is duplicated for the flat-field correct and non-corrected signal. <br/> <img src="attachments/314948158/314960228.png" width="450"> <img src="attachments/314948158/314960229.png" width="450"> <img src="attachments/314948158/314960254.png" width="450"> |
+| Each FL channel in the input image is output twice: The first duplicate is the flatfield-corrected signal; the second is the unaltered signal. <br/> <img src="attachments/314948158/314960236.png" width="70"> <img src="attachments/314948158/314960239.png" width="70"> <img src="attachments/314948158/314960247.png" width="70">  | Again the FL channel is duplicated for the flat-field correct and non-corrected signal. <br/> <img src="attachments/314948158/314960228.png" width="450"> <img src="attachments/314948158/314960229.png" width="450"> <img src="attachments/314948158/314960254.png" width="450"> |
 
 During preprocessing the input images are normalized. Information on the normalization can be found in the respective normalization log-folder of each position:
 
