@@ -51,29 +51,28 @@ This page explains individual settings in the `mm.properties` file that is used 
 
 ## About the mm.properties config file
 
-MoMA settings are stored within a single configuration file. By default MoMA uses the configuration file located at:
-
-```sh
-$HOME/.moma/mm.properties
-```
-
-This file will be used, when the user does not specify a configuration file, e.g. when running:
-
-```sh
-moma -i /path/to/input/image.tiff
-```
-
-Users can specify a specific configuration file using the option `-p CONFIG_FILE`:
+MoMA settings are stored within a single configuration file. Users can specify a specific configuration file using the option `-p CONFIG_FILE`:
 
 ```sh
 moma -p /path/to/other/mm.properties -i /path/to/input/image.tiff
 ```
+
+When the user does not specify a configuration file, MoMA will look for a file called 'mm.properties' i) at `$HOME/.moma/mm.properties`, or ii) in the current folder, or iii) anywhere in the Java Classpath. 
+
+In case such a file is not found, MoMA will use (possibly not so relevant) default values for all parameters  and create such a file at termination time. The following message printed on the console will indicate this:
+
+```
+No default properties file 'mm.properties' found in current path or classpath... I will create one at termination time!
+```
+
+
 
 ## Obtaining the mm.properties file that was used to track a GL
 
 In general, it is advisable to create a configuration file specifically for your analysis and to use it with the option `-o`. This ensures that you are using the correct setting for your analysis and also allows you to keep a copy of mm.properties for later reference and to continue the analysis, if needed.
 
 Furthermore, MoMA creates a copy of the `mm.properties` file in the export folder during export. This copy is used, when reloading the curation state of a GL, and can also be used to continue the analysis of the experiment or similar data.
+
 
 ## Explanation of individual settings
 
