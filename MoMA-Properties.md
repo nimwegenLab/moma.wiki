@@ -29,6 +29,7 @@ This page explains individual settings in the `mm.properties` file that is used 
       - [SIZE_MINIMUM_FOR_LEAF_COMPONENTS](#size_minimum_for_leaf_components)
     - [Tracking problem generation](#tracking-problem-generation)
       - [MAXIMUM_GROWTH_RATE](#maximum_growth_rate)
+      - [MAXIMUM_DOWNWARD_MOVEMENT](#maximum_downward_movement)
       - [FEATURE_FLAG_MIGRATION_COSTS](#feature_flag_migration_costs)
       - [Settings for filtering assignments by component intensity](#settings-for-filtering-assignments-by-component-intensity)
         - [FEATURE_FLAG_FLUORESCENCE_ASSIGNMENT_FILTERING](#feature_flag_fluorescence_assignment_filtering)
@@ -47,7 +48,9 @@ This page explains individual settings in the `mm.properties` file that is used 
       - [INTENSITY_FIT_PRECISION](#intensity_fit_precision)
     - [EXPORT_ORIENTED_BOUNDING_BOX_MEASUREMENT](#export_oriented_bounding_box_measurement)
     - [EXPORT_PROBABILITY_AREA_MEASUREMENT](#export_probability_area_measurement)
-  - [OLD EXPLANATION](#old-explanation)
+    - [SPINE_MEASUREMENT_POSITION_AVERAGING_MINIMUM_WINDOWSIZE](#spine_measurement_position_averaging_minimum_windowsize)
+    - [SPINE_MEASUREMENT_POSITION_AVERAGING_MAXIMUM_WINDOWSIZE](#spine_measurement_position_averaging_maximum_windowsize)
+    - [SPINE_MEASUREMENT_MEDIALLINE_OFFSET_FROM_CONTOUR_ENDS](#spine_measurement_medialline_offset_from_contour_ends)
 
 ## About the mm.properties config file
 
@@ -282,6 +285,12 @@ The algorithm for merging adjacent components is run on the probability map and 
   - This setting can reduce the size of the tracking problem by removing assignments that are infeasible based on the expected maximal growth rate of cells in the experiment.
 - Default value: 1.5
 
+##### `MAXIMUM_DOWNWARD_MOVEMENT`
+
+- (added in version v0.9.3) 
+- This parameter sets by how many pixel a cell is allowed to move downwards. Assignments with a position difference larger than this (between source and target) will not be considered.
+- Default value \[pixel\]: 50
+
 ##### FEATURE_FLAG_MIGRATION_COSTS
 
 - Description:
@@ -462,3 +471,16 @@ The algorithm for merging adjacent components is run on the probability map and 
   - `0`: Do not export the cell size using probability maps.
   - `1`: Export the cell size using probability maps.
 - Default value: `1`
+
+#### `SPINE_MEASUREMENT_POSITION_AVERAGING_MINIMUM_WINDOWSIZE` 
+
+- Minimum windows size for the window averaging the medial line positions in the calculation of the spine-length measurement.
+
+#### `SPINE_MEASUREMENT_POSITION_AVERAGING_MAXIMUM_WINDOWSIZE` 
+
+- Maximum windows size for the window averaging the medial line positions in the calculation of the spine-length measurement.
+
+#### `SPINE_MEASUREMENT_MEDIALLINE_OFFSET_FROM_CONTOUR_ENDS`
+
+- Minimal distance between the end of the medial line and the cell contour at either end of the cell.
+
