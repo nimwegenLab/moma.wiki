@@ -170,8 +170,6 @@ Explanation of the parameters:
 - `gl_regions`: Here we define regions in the template-image that
     contain growth lanes (see screenshot below). We can define multiple
     regions (e.g. for two-sided MMs). 
-> [!WARNING]
-> Each entry in `gl_regions` must define its own values for `horizontal_range`, `gl_spacing_vertical` and `fist_gl_position_from_top` even if they are identical.
   - `horizontal_range`: We assume the GLs to be oriented
         horizontally in the image (if not, image rotation needs to be
         set in preprocessing script accordingly). This range defines,
@@ -188,6 +186,8 @@ Explanation of the parameters:
         of two adjacent GLs in  pixel.
   - `fist_gl_position_from_top`: The position fo the first GL as
         seen from the top of the image in pixel.
+> [!WARNING]
+> Each entry in `gl_regions` must define its own values for `horizontal_range`, `gl_spacing_vertical` and `fist_gl_position_from_top` even if they are identical.
 
 A screenshot explaining the position parameters:  
 <img src="attachments/301745659/301746576.png" width="900">
