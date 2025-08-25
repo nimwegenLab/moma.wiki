@@ -224,6 +224,5 @@ inside the SLURM script:
 GL_DETECTION_TEMPLATE_PATH="/path/to/example_template_config.json"
 ``````
 
-Note: \* Without this parameter mmpreprocessingpy will still run and
-instead use a method of detecting GLs that does not require a template
-configuration.
+> [!NOTE]
+> Without this parameter mmpreprocessingpy will still run and instead use a method of detecting GLs that does not require a template configuration.
