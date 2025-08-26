@@ -8,4 +8,4 @@ These two parts are available as Docker containers. They can be easily setup by 
 - [MoMA preprocessing](https://www.github.com/nimwegenlab/moma-preprocessing-module)
 - [MoMA](https://www.github.com/nimwegenlab/moma-module)
 
-To process large amounts of data, it is recommended to run MoMA on an HPC server with the Slurm job scheduler. 
+To process large amounts of data, it is recommended to run MoMA on an HPC server with the Slurm job scheduler (see the [tutorial on batch processing](moma-tutorial-batch-processing).
