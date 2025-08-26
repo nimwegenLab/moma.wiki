@@ -1,6 +1,6 @@
 # Overview
 
-- [Home]()
+- [Home](/)
 - [Installation guide](installation-guide)
 - [MoMA tutorial](MoMA-tutorial-introduction)
   - [1. Preprocessing](MoMA-tutorial-preprocessing)
