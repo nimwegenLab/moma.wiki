@@ -1,4 +1,4 @@
-# Overview
+# Navigation
 
 - [Home](home)
 - [Installation guide](installation-guide)
