@@ -32,10 +32,13 @@ To preprocess your data you have to perform the following steps:
 
 We will go through these steps in the following sections.
 
+> [!NOTE]
+> The [dedicated documentation section](MoMA-Preprocessing-Documentation#template-definition) covers the definition and usage of the template image and JSON configuration file which are used to locate the GL ROIs inside the full frame image. It is strongly advised to read this page carefully before following the tutorial below.
+
 
 ## Generating the template image
 
-The template image and configuration are used to locate the GL ROIs inside the full frame image. We start by creating a template image ...
+The steps for creating a template image are:
 
 1. Launch MicroManager.
 
@@ -73,7 +76,7 @@ The template image and configuration are used to locate the GL ROIs inside the f
 
 ## Generating the template configuration
 
-This section explains how create a template configuration file. The template configuration is a JSON file, which specifies where GLs are located in the template image. You can find more information about its parameters [here](MoMA-Preprocessing-Documentation#template-definition). The reference file is located here:
+The template configuration is a JSON file, which specifies where GLs are located in the template image. More information about the parameters is available in the [dedicated documentation](MoMA-Preprocessing-Documentation#template-definition). The reference file is located here:
 
 ``` bash
 <ANALYSIS_DIRECTORY>/TEMPLATE/template_config.json
@@ -81,7 +84,7 @@ This section explains how create a template configuration file. The template con
 
 To generate a template configuration file follow these steps:
 
-1. Create a new config file in your template folder and copy the following to it:
+1. Create a new config file in your template folder (at `<ANALYSIS_DIRECTORY>/TEMPLATE/template_config.json`) with the following content:
 
     ``` json
     {
