@@ -53,7 +53,7 @@ The steps for creating a template image are:
   * Step 2: Open the duplicate dialog (*Ctrl+Shift+D*) and enter channel 1 (the PhC channel) and the frame of interest.
   * Step 3: Save the duplicated image to the template folder (we recommend using the prefix `TEMPLATE_SOURCE_`).
 > [!NOTE]
-> The initial documentation stated "Ideally, the GLs in the template image crop *should* be empty". But (MoMA-Preprocessing-Documentation#template-definition) indicates that GLs entirely filled with cells may be preferable - to be confirmed.
+> The initial documentation stated "Ideally, the GLs in the template image crop *should* be empty". But the [detailed documentation](MoMA-Preprocessing-Documentation#template-definition) indicates that GLs entirely filled with cells may be preferable - to be confirmed.
 <!--
     | <img src="attachments/314948158/314950854.png" width="250"> | <img src="attachments/314948158/314950869.png" width="250"> <img src="attachments/314948158/314950875.png" width="300"> | <img src="attachments/314948158/314950902.png" width="900"> |
 --> 
@@ -138,7 +138,7 @@ To generate a template configuration file follow these steps:
 
 4. Measure the values of *first_gl_position_from_top* and *horizontal_range* for the left *gl_region* and add them to the template configuration. This is done by locating the cursor at the respective position, while holding the *Alt*-key. By holding the *Alt*-key ImageJ will report the cursor position in *pixels* in the ImageJ window.
 > [!NOTE]
-> These parameters are explained in greater details at (MoMA-Preprocessing-Documentation#template-definition).
+> These parameters are explained in greater details in the [dedicated documentation](MoMA-Preprocessing-Documentation#template-definition).
 
 > [!WARNING]
 > Leave a margin of at *least* 20 pixel at the closed end of the GL (i.e. beyond the last possible position of the mother cell). This is needed for the U-Net model to perform well when segmenting mother cells.
