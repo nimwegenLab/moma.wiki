@@ -46,11 +46,14 @@ This page explains individual settings in the `mm.properties` file that is used 
       - [INTENSITY_FIT_INITIAL_WIDTH](#intensity_fit_initial_width)
       - [INTENSITY_FIT_ITERATIONS](#intensity_fit_iterations)
       - [INTENSITY_FIT_PRECISION](#intensity_fit_precision)
+      - [INTENSITY_FIT_RANGE_IN_PIXELS](#intensity_fit_range_in_pixels)
     - [EXPORT_ORIENTED_BOUNDING_BOX_MEASUREMENT](#export_oriented_bounding_box_measurement)
     - [EXPORT_PROBABILITY_AREA_MEASUREMENT](#export_probability_area_measurement)
+    - [EXPORT_SPINE_MEASUREMENT](#export_spine_measurement)
     - [SPINE_MEASUREMENT_POSITION_AVERAGING_MINIMUM_WINDOWSIZE](#spine_measurement_position_averaging_minimum_windowsize)
     - [SPINE_MEASUREMENT_POSITION_AVERAGING_MAXIMUM_WINDOWSIZE](#spine_measurement_position_averaging_maximum_windowsize)
     - [SPINE_MEASUREMENT_MEDIALLINE_OFFSET_FROM_CONTOUR_ENDS](#spine_measurement_medialline_offset_from_contour_ends)
+    - [SPINE_MEASUREMENT_ENDPOINT_ORIENTATION_AVERAGING_WINDOWSIZE](#spine_measurement_endpoint_orientation_averaging_windowsize)
 
 ## About the mm.properties config file
 
@@ -444,6 +447,17 @@ The algorithm for merging adjacent components is run on the probability map and 
   where `j` is the  fit iteration index (which is bounded by `INTENSITY_FIT_ITERATIONS`).
 - Default value: 1e-3
 
+##### `INTENSITY_FIT_RANGE_IN_PIXELS`
+
+- Description:
+  - This sets the width of the window over which the fluorescence profile of a cell is measured and fitted.
+  - The window is centered horizontally on the GL and covers the rows of the cell. Pixel values are summed for each column of this window, which yields the horizontal profile that is fitted (see [`fluo_ampl_ch_N`](Exported-data-CellStats#fluo_ampl_ch_n)).
+  - If the GL image is narrower than this value, the full image width is used instead (MoMA shows a warning in the GUI and prints `EXPORT WARNING: intensity columns to be exported are ...` to the console).
+- Usage:
+  - The window should be wide enough to contain the fluorescence that spreads from the cell into the PDMS on both sides of the GL, as well as some background on either side, so that the background `B` can be estimated.
+  - The window cannot be wider than the GL image produced by the preprocessing, so in practice its width is often limited by the width of the GL ROIs set during preprocessing.
+- Default value \[pixel\]: `100`
+
 #### `EXPORT_ORIENTED_BOUNDING_BOX_MEASUREMENT`
 
 - Description:
@@ -472,15 +486,38 @@ The algorithm for merging adjacent components is run on the probability map and 
   - `1`: Export the cell size using probability maps.
 - Default value: `1`
 
+#### `EXPORT_SPINE_MEASUREMENT`
+
+- Description:
+  - This flag sets whether to calculate the spine length of the cells, i.e. the pole-to-pole length of the cell along its center line.
+  - The spine is calculated in three steps: (i) the medial line of the cell mask is calculated, (ii) it is smoothed with a moving average (see `SPINE_MEASUREMENT_POSITION_AVERAGING_*_WINDOWSIZE`), and (iii) it is extended at both ends, along its local orientation (see `SPINE_MEASUREMENT_ENDPOINT_ORIENTATION_AVERAGING_WINDOWSIZE`), until it reaches the cell contour.
+  - When enabled, 10 columns are added to the CellStats file; see [Spine length](Exported-data-CellStats#spine-length-optional) for their description.
+- Options:
+  - `0`: Do not calculate and export the spine length.
+  - `1`: Calculate and export the spine length.
+- Usage:
+  - The spine length is the most accurate length estimate for curved or filamentous cells. For straight rod-shaped cells, the length of the oriented bounding box (see `EXPORT_ORIENTED_BOUNDING_BOX_MEASUREMENT`) is usually sufficient.
+  - Enabling this measurement can slow down the export and makes the CellStats file considerably larger, because the coordinates of the spine and medial line are exported for every cell instance.
+- Default value: `0`
+
 #### `SPINE_MEASUREMENT_POSITION_AVERAGING_MINIMUM_WINDOWSIZE` 
 
 - Minimum windows size for the window averaging the medial line positions in the calculation of the spine-length measurement.
+- Default value: `5`
 
 #### `SPINE_MEASUREMENT_POSITION_AVERAGING_MAXIMUM_WINDOWSIZE` 
 
 - Maximum windows size for the window averaging the medial line positions in the calculation of the spine-length measurement.
+- Default value: `21`
 
 #### `SPINE_MEASUREMENT_MEDIALLINE_OFFSET_FROM_CONTOUR_ENDS`
 
 - Minimal distance between the end of the medial line and the cell contour at either end of the cell.
+- Default value \[pixel\]: `3.5`
+
+#### `SPINE_MEASUREMENT_ENDPOINT_ORIENTATION_AVERAGING_WINDOWSIZE`
+
+- Number of medial-line segments at each end of the medial line that are averaged to determine the direction along which the medial line is extended to the cell contour.
+- Must be at least `2`.
+- Default value: `5`
 

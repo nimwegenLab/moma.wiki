@@ -9,6 +9,7 @@
 - [Preprocessing documentation](MoMA-Preprocessing-Documentation)
 - [MoMA Properties](MoMA-Properties)
 - [Exported Data](Exported-data)
+  - [CellStats file](Exported-data-CellStats)
 - [Troubleshooting](Troubleshooting)
 - [Developer documentation](Developer-documentation)
   - [Advanced Gurobi setup](Advanced-Gurobi-setup)
